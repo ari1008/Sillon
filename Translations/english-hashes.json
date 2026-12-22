@@ -9062,6 +9062,26 @@
     "nl"
    ]
   },
+  "note.bookmark": {
+   "english": "1bac4007880ba129",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.bookmark.footer": {
+   "english": "5ed18c2cc0a72493",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "note.clip.end": {
    "english": "f4db1e48476f6075",
    "languages": [
@@ -9094,6 +9114,66 @@
   },
   "note.clip.start": {
    "english": "e4bb9f1ece9af926",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.add": {
+   "english": "ddfb20170837d581",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.listening": {
+   "english": "d3f85881801e5381",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.model": {
+   "english": "3a0acd987d53fd9a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.nothing": {
+   "english": "bbef2d865c1d6892",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.remove": {
+   "english": "598f67afb76f5066",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.excerpt.title": {
+   "english": "e1098352b26a647a",
    "languages": [
     "de",
     "es",
@@ -11044,6 +11124,26 @@
   },
   "settings.skip.set": {
    "english": "b6f6f3ad07b3c05f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "settings.smartResume.explanation": {
+   "english": "ce9bf08394994ed0",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "settings.smartResume.title": {
+   "english": "06785ce4368fcc20",
    "languages": [
     "de",
     "es",

@@ -531,6 +531,17 @@ struct SettingsView: View {
                                               defaultValue: "Used by shows that do not have their own speed",
                                               comment: "VoiceOver hint explaining that the default playback speed applies only to podcasts without their own speed setting."))
                     
+                    Toggle(isOn: Binding(get: { settings.smartResumeEnabled }, set: { settings.smartResumeEnabled = $0 })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(LocalizedStringResource("settings.smartResume.title", defaultValue: "Smart Resume",
+                                                         comment: "Name of the setting that goes back a few seconds when playback resumes after a pause."))
+                            Text(LocalizedStringResource("settings.smartResume.explanation", defaultValue: "After a pause, goes back 3 to 30 seconds depending on how long it lasted.",
+                                                         comment: "One-line explanation under the Smart Resume switch."))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
                     // Global defaults for both audio effects. A podcast's own
                     // override wins; nil there means inherit these.
                     Toggle("Trim Silence", isOn: Binding(
