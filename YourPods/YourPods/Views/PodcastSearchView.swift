@@ -219,6 +219,8 @@ struct PodcastSearchView: View {
                 }
             case .librivox:
                 return try await LibriVoxCatalog().search(query)
+            case .litterature:
+                return []
             case .files:
                 return LocalBookStore.shared.books(matching: query).map(\.asSearchResult)
             }

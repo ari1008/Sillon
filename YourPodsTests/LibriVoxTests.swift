@@ -106,7 +106,8 @@ final class LibriVoxTests: XCTestCase {
 
     func test_sourceSelection_keepsWhatIsOff_soANewSourceStartsOn() {
         var selection = SourceSelection()
-        XCTAssertEqual(selection.enabled, AudioSource.allCases)
+        XCTAssertEqual(selection.enabled, AudioSource.allCases.filter(\.isSearchable))
+        XCTAssertFalse(selection.enabled.contains(.litterature), "le site refuse les robots : la recherche ne l'interroge jamais")
         selection[.librivox] = false
         XCTAssertEqual(SourceSelection(rawValue: selection.rawValue), selection)
         XCTAssertFalse(selection.enabled.contains(.librivox))

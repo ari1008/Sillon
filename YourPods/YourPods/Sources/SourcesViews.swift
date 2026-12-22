@@ -35,11 +35,15 @@ struct SourceListCard: View {
                 label(source, browsable: false)
             case .librivox:
                 NavigationLink { LibriVoxBrowseView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
+            case .litterature:
+                NavigationLink { BookSiteView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
             case .files:
                 NavigationLink { LocalFilesView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
             }
-            Toggle(isOn: $selection[source]) { Text(source.title) }
-                .labelsHidden()
+            if source.isSearchable {
+                Toggle(isOn: $selection[source]) { Text(source.title) }
+                    .labelsHidden()
+            }
         }
         .padding(.horizontal)
         .padding(.vertical, 10)

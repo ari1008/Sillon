@@ -3742,6 +3742,16 @@
     "nl"
    ]
   },
+  "bookSite.adding": {
+   "english": "1a12376460449d06",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "books.chapters": {
    "english": "9831375bc65196d8",
    "languages": [
@@ -11272,6 +11282,26 @@
     "nl"
    ]
   },
+  "source.litterature": {
+   "english": "5c3be825f9528f24",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.litterature.summary": {
+   "english": "3980a104248e7ab8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "source.podcasts": {
    "english": "6ac749b31f9a09ef",
    "languages": [
@@ -17924,6 +17954,16 @@
   },
   "whatsNew.settings.showOnHome.footer": {
    "english": "e156d54f69519c44",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "zip.error.unreadable": {
+   "english": "cc35b33220e724f8",
    "languages": [
     "de",
     "es",
