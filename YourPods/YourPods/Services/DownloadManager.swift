@@ -1461,8 +1461,10 @@ final class DownloadManager: NSObject {
         }
     }
 
+    /// Un fichier importé par l'utilisateur est déjà là. Il n'entre pas dans `downloadedFiles` : ni la limite d'espace ni le
+    /// ménage automatique ne doivent pouvoir l'effacer.
     func isDownloaded(_ guid: String) -> Bool {
-        downloadedFiles[guid] != nil
+        localUrl(for: guid) != nil
     }
 
     private func advanceSettledSourceRevision() {
@@ -1471,7 +1473,7 @@ final class DownloadManager: NSObject {
     }
     
     func localUrl(for guid: String) -> URL? {
-        downloadedFiles[guid]
+        downloadedFiles[guid] ?? LocalBookStore.shared.file(forGuid: guid)
     }
 
     // MARK: - Records

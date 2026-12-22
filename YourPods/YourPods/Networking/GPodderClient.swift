@@ -525,7 +525,9 @@ extension GPodderClient: SyncClient {
     var supportsSettingsSync: Bool { false }
     
     func pushSubscriptions(add: [String], remove: [String], deviceId: String) async throws -> [URLRewrite] {
-        try await updateSubscriptions(deviceId: deviceId, add: add, remove: remove)
+        // L'adresse d'un livre fait de fichiers ne veut rien dire ailleurs que sur cet appareil.
+        let shared = { (urls: [String]) in urls.filter { LocalBook.id(fromFeedURL: $0) == nil } }
+        return try await updateSubscriptions(deviceId: deviceId, add: shared(add), remove: shared(remove))
     }
     
     func pullSubscriptionChanges(deviceId: String, since: Int) async throws -> SubscriptionDelta {

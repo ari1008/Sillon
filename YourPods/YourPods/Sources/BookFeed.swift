@@ -9,7 +9,7 @@ enum BookFeed {
     static let refreshInterval: TimeInterval = 7 * 24 * 3600
 
     static func isBook(_ feedURL: String) -> Bool {
-        ArchiveBook.identifier(fromFeedURL: feedURL) != nil
+        ArchiveBook.identifier(fromFeedURL: feedURL) != nil || LocalBook.id(fromFeedURL: feedURL) != nil
     }
 
     /// Les chapitres n'ont pas de date de parution. On leur en donne une par minute, dans l'ordre du livre : les listes,

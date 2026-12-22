@@ -30,11 +30,13 @@ struct SourceListCard: View {
 
     private func row(_ source: AudioSource) -> some View {
         HStack(spacing: 12) {
-            if source == .librivox {
-                NavigationLink { LibriVoxBrowseView() } label: { label(source, browsable: true) }
-                    .buttonStyle(.plain)
-            } else {
+            switch source {
+            case .podcasts:
                 label(source, browsable: false)
+            case .librivox:
+                NavigationLink { LibriVoxBrowseView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
+            case .files:
+                NavigationLink { LocalFilesView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
             }
             Toggle(isOn: $selection[source]) { Text(source.title) }
                 .labelsHidden()

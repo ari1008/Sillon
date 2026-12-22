@@ -5532,6 +5532,56 @@
     "nl"
    ]
   },
+  "files.error.noAudio": {
+   "english": "ddbec125bb0aa96b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "files.error.protected": {
+   "english": "fe33e6f880b5c08b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "files.error.unreadable": {
+   "english": "2658a3332865b29d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "files.help": {
+   "english": "386906386316499b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "files.import": {
+   "english": "601b00521f3bd4e4",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "follow.a11y.follow": {
    "english": "ab7d9986a9317069",
    "languages": [
@@ -11174,6 +11224,26 @@
   },
   "sleepTimer.auto.until": {
    "english": "7caf856e8015823f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.files": {
+   "english": "a1acceda30088109",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.files.summary": {
+   "english": "9cf1f3550571a842",
    "languages": [
     "de",
     "es",

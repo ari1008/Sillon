@@ -219,6 +219,8 @@ struct PodcastSearchView: View {
                 }
             case .librivox:
                 return try await LibriVoxCatalog().search(query)
+            case .files:
+                return LocalBookStore.shared.books(matching: query).map(\.asSearchResult)
             }
         }
         // A search the field has moved on from (more words, or a link) writes nothing over what the field shows now.

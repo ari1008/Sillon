@@ -158,6 +158,7 @@ actor YourPodsProClient: SyncClient, GroupsSyncCapable, AnnotationSyncCapable, T
         // A blank one (Go's strings.TrimSpace, on the server) fails its whole chunk with 400 "podcastUrl required",
         // and the next sync would resend that chunk.
         let adds = add.filter { url in
+            guard LocalBook.id(fromFeedURL: url) == nil else { return false }
             guard !url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
                 logger.error("Subscription add left out: the address is blank")
                 return false

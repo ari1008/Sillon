@@ -301,6 +301,8 @@ struct YourPodsApp: App {
             exit(EXIT_FAILURE)
         }
 
+        LocalBookProtocol.register()
+
         // Before anything can read `InstallIdentity.installId`.
         InstallIdentity.recordDeviceFacts()
 
@@ -1659,6 +1661,14 @@ struct YourPodsApp: App {
                         .onOpenURL { url in
                             // "Open in YourPods" and Mac Dock drops hand over a file.
                             if url.isFileURL {
+                                if LocalBookStore.audioExtensions.contains(url.pathExtension.lowercased()) {
+                                    Task {
+                                        guard let book = try? await podcastManager.addLocalBooks([url]).first else { return }
+                                        navigationState.searchQueryToApply = book.title
+                                        navigationState.switchToAddPodcasts()
+                                    }
+                                    return
+                                }
                                 Task { await podcastImporter.openFile(at: url) }
                                 return
                             }
