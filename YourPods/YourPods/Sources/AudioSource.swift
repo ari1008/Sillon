@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Un endroit où chercher de quoi écouter. L'écran « Sources » les liste, et la recherche les interroge toutes ensemble.
 enum AudioSource: String, CaseIterable, Identifiable, Sendable {
-    case podcasts, librivox, files
+    case podcasts, librivox, litterature, files
 
     var id: String { rawValue }
 
@@ -14,6 +14,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .librivox:
             LocalizedStringResource("source.librivox", defaultValue: "LibriVox",
                                     comment: "Name of LibriVox, the library of free public-domain audiobooks. A proper noun: do not translate.")
+        case .litterature:
+            LocalizedStringResource("source.litterature", defaultValue: "Littérature audio",
+                                    comment: "Name of Littérature audio.com, a French site of free audiobooks. A proper noun: do not translate.")
         case .files:
             LocalizedStringResource("source.files", defaultValue: "My Files",
                                     comment: "Name of the source that holds the audiobook files the user imported.")
@@ -28,6 +31,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .librivox:
             LocalizedStringResource("source.librivox.summary", defaultValue: "Free audiobooks, read by volunteers",
                                     comment: "One line under the LibriVox source.")
+        case .litterature:
+            LocalizedStringResource("source.litterature.summary", defaultValue: "French books, on the site itself",
+                                    comment: "One line under the Littérature audio source, which opens the site itself.")
         case .files:
             LocalizedStringResource("source.files.summary", defaultValue: "Your own MP3 and M4B books",
                                     comment: "One line under the My Files source.")
@@ -38,9 +44,13 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .podcasts: "dot.radiowaves.left.and.right"
         case .librivox: "books.vertical"
+        case .litterature: "book"
         case .files: "folder"
         }
     }
+
+    /// Faux pour un site que l'on ouvre soi-même : l'app ne l'interroge jamais.
+    var isSearchable: Bool { self != .litterature }
 }
 
 /// Les sources que la recherche interroge. Toutes le sont au départ ; on garde la liste de celles que l'on a coupées, pour
@@ -57,7 +67,7 @@ struct SourceSelection: RawRepresentable, Equatable, Sendable {
     }
 
     var rawValue: String { disabled.map(\.rawValue).sorted().joined(separator: ",") }
-    var enabled: [AudioSource] { AudioSource.allCases.filter { !disabled.contains($0) } }
+    var enabled: [AudioSource] { AudioSource.allCases.filter { $0.isSearchable && !disabled.contains($0) } }
 
     subscript(source: AudioSource) -> Bool {
         get { !disabled.contains(source) }

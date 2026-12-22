@@ -4600,6 +4600,48 @@
         }
       }
     },
+    "bookSite.adding": {
+      "comment": "Shown while a downloaded audiobook is being put in the library.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buch wird hinzugefügt …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Adding the book…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadiendo el libro…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajout du livre…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunta del libro…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boek toevoegen…"
+          }
+        }
+      }
+    },
     "Cancel Transcription": {
       "comment": "Button that cancels the active transcript generation job.",
       "extractionState": "manual",
@@ -23466,6 +23508,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gratis luisterboeken, voorgelezen door vrijwilligers"
+          }
+        }
+      }
+    },
+    "source.litterature": {
+      "comment": "Name of Littérature audio.com, a French site of free audiobooks. A proper noun: do not translate.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Littérature audio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Littérature audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Littérature audio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Littérature audio"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Littérature audio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Littérature audio"
+          }
+        }
+      }
+    },
+    "source.litterature.summary": {
+      "comment": "One line under the Littérature audio source, which opens the site itself.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Französische Bücher, direkt auf der Website"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "French books, on the site itself"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libros en francés, en el propio sitio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livres en français, sur le site lui-même"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libri in francese, sul sito stesso"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Franse boeken, op de site zelf"
           }
         }
       }
@@ -60439,6 +60565,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "De kaart toont wat er is veranderd in elke nieuwe versie van Sillon, en nieuws van Sillon. Zet dit uit om de kaart te verbergen."
+          }
+        }
+      }
+    },
+    "zip.error.unreadable": {
+      "comment": "Error when a downloaded ZIP archive is damaged or of an unsupported kind.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses ZIP-Archiv kann nicht geöffnet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This ZIP archive can’t be opened."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede abrir este archivo ZIP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette archive ZIP ne peut pas être ouverte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire questo archivio ZIP."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit ZIP-archief kan niet worden geopend."
           }
         }
       }
