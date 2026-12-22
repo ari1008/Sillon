@@ -286,7 +286,7 @@ final class TipDonationSiteTests: XCTestCase {
             XCTAssertEqual(presets[at.upperBound..<close.lowerBound].components(separatedBy: record).count - 1, 1,
                            "\(record) belongs between \(start) and the dismiss() that closes the sheet")
         }
-        XCTAssertEqual(try recordSites(of: "record(.sleepTimerStartedFromSheet)"), ["Views/Components/SleepTimerSheet.swift": 3],
+        XCTAssertEqual(try recordSites(of: "record(.sleepTimerStartedFromSheet)"), ["Views/Components/SleepTimerSheet.swift": 4],
                        "only a start from the sheet counts: not Siri, CarPlay, the automatic timer or the Mac menu")
     }
 

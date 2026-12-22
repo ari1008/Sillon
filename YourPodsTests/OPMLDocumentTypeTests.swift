@@ -27,7 +27,7 @@ final class OPMLDocumentTypeTests: XCTestCase {
     func test_bothApplicationPlists_openOPMLAsTheDefaultViewer() throws {
         for path in Self.plists {
             let types = try XCTUnwrap(try plist(path)["CFBundleDocumentTypes"] as? [[String: Any]], path)
-            XCTAssertEqual(types.count, 1, path)
+            // Sillon ouvre aussi des livres audio ; l'OPML reste le premier type.
             let type = try XCTUnwrap(types.first, path)
             XCTAssertEqual(type["LSItemContentTypes"] as? [String], ["org.opml.opml"], path)
             XCTAssertEqual(type["CFBundleTypeRole"] as? String, "Viewer", path)
