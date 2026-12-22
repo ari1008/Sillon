@@ -14,6 +14,7 @@ settings:
     SWIFT_VERSION: "6.0"
     # Réglé par Local.xcconfig (jamais publié) ou en ligne de commande.
     CODE_SIGN_STYLE: Automatic
+    REGISTER_APP_GROUPS: true
     # Calendar versioning from 26.8.0 onward: yy.mm.vv — year, month, and the
     # release's index within that month. Supersedes the 2.0.x semver line;
     # 26.8.0 is what 2.0.5 became. CFBundleVersion climbs monotonically WITHIN a
