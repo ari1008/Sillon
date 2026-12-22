@@ -807,6 +807,11 @@ struct YourPodsApp: App {
         }
         // A deadline that passed while paused (the app suspended) must not pause a play the listener has just started.
         sleepTimer.isMeantToPlay = { [weak player] in player?.isMeantToPlay ?? false }
+        sleepTimer.secondsLeftInChapter = { [weak player, weak audio, weak chapterCoord] in
+            guard let position = player?.currentPosition,
+                  let next = chapterCoord?.chapters.map(\.startTime).filter({ $0 > position }).min() else { return nil }
+            return (next - position) / max(0.1, Double(audio?.playbackRate ?? 1))
+        }
         _sleepTimerManager = State(initialValue: sleepTimer)
 
         // Contextual tips: bound now so the Settings switch works from the first frame; TipKit is configured by the root `.task`.
@@ -1665,6 +1670,8 @@ struct YourPodsApp: App {
                             if url.isFileURL {
                                 if LocalBookStore.audioExtensions.contains(url.pathExtension.lowercased()) {
                                     Task {
+                                        // iOS pose le fichier dans Documents/Inbox : une fois le livre rangé, cette copie est de trop.
+                                        defer { if url.path.contains("/Documents/Inbox/") { try? FileManager.default.removeItem(at: url) } }
                                         guard let book = try? await podcastManager.addLocalBooks([url]).first else { return }
                                         navigationState.searchQueryToApply = book.title
                                         navigationState.switchToAddPodcasts()

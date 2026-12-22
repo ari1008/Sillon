@@ -58,6 +58,7 @@ struct LibraryView: View {
     
     enum LibraryFilter: String, CaseIterable {
         case all = "All"
+        case books = "Books"
         case groups = "Groups"
         case downloaded = "Downloaded"
         case unplayed = "Unplayed"
@@ -82,6 +83,9 @@ struct LibraryView: View {
             case .all:
                 String(localized: "library.filter.all", defaultValue: "All",
                        comment: "Library filter chip showing every podcast, with no filtering. Sits beside Groups, Downloaded, Unplayed and In Progress; keep it short — these are small pills in a horizontal row.")
+            case .books:
+                String(localized: "library.filter.books", defaultValue: "Books",
+                       comment: "Library filter chip limiting the list to audiobooks. Keep it short — these are small pills in a horizontal row.")
             case .groups:
                 String(localized: "library.filter.groups", defaultValue: "Groups",
                        comment: "Library filter chip switching to the user's own collections of podcasts. A group is a user-made collection, not a folder and not a playlist. Keep it short — these are small pills in a horizontal row.")
@@ -138,6 +142,8 @@ struct LibraryView: View {
         switch filter {
         case .all, .groups:
             break
+        case .books:
+            podcasts = podcasts.filter { BookFeed.isBook($0.url) }
         case .downloaded, .unplayed, .inProgress, .favorites:
             podcasts = podcasts.filter { podcast in
                 podcast.episodes.contains {

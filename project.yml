@@ -124,6 +124,18 @@ targets:
             LSHandlerRank: Default
             LSItemContentTypes:
               - org.opml.opml
+          - CFBundleTypeName: Audiobook
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.mp3
+              - com.apple.m4a-audio
+              - com.apple.protected-mpeg-4-audio-b
+              - public.mpeg-4
+              - public.aac-audio
+              - public.aiff-audio
+              - com.microsoft.waveform-audio
+              - org.xiph.flac
         # The system copies an opened file into Documents/Inbox; ImportFileReader deletes the copy once read.
         LSSupportsOpeningDocumentsInPlace: false
         CFBundleDisplayName: Sillon

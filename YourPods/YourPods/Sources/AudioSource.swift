@@ -35,7 +35,7 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
             LocalizedStringResource("source.litterature.summary", defaultValue: "French books, on the site itself",
                                     comment: "One line under the Littérature audio source, which opens the site itself.")
         case .files:
-            LocalizedStringResource("source.files.summary", defaultValue: "Your own MP3 and M4B books",
+            LocalizedStringResource("source.files.summary", defaultValue: "Your own books: MP3, M4B, MP4…",
                                     comment: "One line under the My Files source.")
         }
     }
