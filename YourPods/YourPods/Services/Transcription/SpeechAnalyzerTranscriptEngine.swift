@@ -24,6 +24,22 @@ struct SpeechResultSnapshot: Sendable {
 }
 
 enum SpeechResultMapper {
+    /// Les mots d'une phrase, avec leur moment. Un bout de mot arrive parfois sans le sien : il se colle au mot d'avant.
+    static func words(_ runs: [(text: String, time: ClosedRange<Double>?)], in phrase: SpeechResultSnapshot) -> [SpeechResultSnapshot] {
+        var words: [SpeechResultSnapshot] = []
+        for run in runs {
+            let isNew = words.isEmpty || run.text.first?.isWhitespace == true
+            if isNew {
+                let start = run.time?.lowerBound ?? words.last.map { $0.start + $0.duration } ?? phrase.start
+                words.append(SpeechResultSnapshot(isFinal: true, text: run.text, start: start, duration: max(0.01, (run.time?.upperBound ?? start) - start)))
+            } else if let last = words.popLast() {
+                let end = max(last.start + last.duration, run.time?.upperBound ?? 0)
+                words.append(SpeechResultSnapshot(isFinal: true, text: last.text + run.text, start: last.start, duration: end - last.start))
+            }
+        }
+        return words
+    }
+
     /// Convert valid final results into timed transcript cues.
     static func cues(from results: [SpeechResultSnapshot]) -> [TranscriptCue] {
         results.compactMap { result in
@@ -100,6 +116,9 @@ struct SpeechAnalyzerTranscriptEngine: MacSpeechTranscribing {
         self.makeSession = makeSession
     }
 
+    /// Un repère par mot au lieu d'un par phrase, pour les sous-titres.
+    static var wordByWord: Self { Self { LiveMacSpeechSession(locale: $0, wordByWord: true) } }
+
     func languageModelInstalled(for locale: Locale) async -> Bool {
         guard let session = try? await makeSession(locale) else {
             Self.logger.debug("Speech model status unavailable: could not create a session")
@@ -155,8 +174,10 @@ private actor LiveMacSpeechSession: MacSpeechSession {
     private var collectionFailure: (any Error)?
     private var audioDuration: Double?
     private var cancelled = false
+    private let wordByWord: Bool
 
-    init(locale: Locale) {
+    init(locale: Locale, wordByWord: Bool = false) {
+        self.wordByWord = wordByWord
         transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
         analyzer = SpeechAnalyzer(modules: [transcriber], options: .init(priority: .background, modelRetention: .whileInUse))
     }
@@ -211,7 +232,7 @@ private actor LiveMacSpeechSession: MacSpeechSession {
     func startCollectingResults(progress: @escaping @Sendable (TranscriptGenerationProgress) -> Void) async {
         guard !cancelled else { return }
         let transcriber = transcriber
-        let duration = audioDuration
+        let duration = audioDuration, wordByWord = wordByWord
         collector = Task {
             var finalResults: [SpeechResultSnapshot] = []
             do {
@@ -221,7 +242,11 @@ private actor LiveMacSpeechSession: MacSpeechSession {
                     let snapshot = SpeechResultSnapshot(isFinal: result.isFinal, text: String(result.text.characters),
                                                         start: result.range.start.seconds, duration: result.range.duration.seconds)
                     guard let cue = SpeechResultMapper.cues(from: [snapshot]).first else { continue }
-                    finalResults.append(snapshot)
+                    if wordByWord {
+                        finalResults += SpeechResultMapper.words(result.text.runs.map { run in
+                            (String(result.text[run.range].characters), run.audioTimeRange.map { $0.start.seconds...max($0.start.seconds, $0.end.seconds) })
+                        }, in: snapshot)
+                    } else { finalResults.append(snapshot) }
                     let fraction = duration.flatMap { $0 > 0 ? cue.end / $0 : nil }
                     progress(.init(phase: .transcribing, fractionCompleted: fraction, completedAudioSeconds: cue.end))
                 }

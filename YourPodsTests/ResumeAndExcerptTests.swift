@@ -70,14 +70,22 @@ final class ResumeAndExcerptTests: XCTestCase {
         XCTAssertNil(NoteExcerpt(cues: cues, in: 200...230))
     }
 
-    func test_online_onlyMP3sOfAKnownLength_canBeCut() {
-        XCTAssertTrue(NoteExcerpt.canListen(to: URL(string: "https://e.org/a.mp3?x=1")!, duration: 100))
-        XCTAssertFalse(NoteExcerpt.canListen(to: URL(string: "https://e.org/a.mp3")!, duration: nil))
-        XCTAssertFalse(NoteExcerpt.canListen(to: URL(string: "https://e.org/a.m4a")!, duration: 100))
-        XCTAssertTrue(NoteExcerpt.canListen(to: URL(fileURLWithPath: "/a.m4b"), duration: nil))
-        XCTAssertEqual(NoteExcerpt.bytes(of: 10...20, duration: 100, size: 1000), 100...200)
-        XCTAssertEqual(NoteExcerpt.bytes(of: 95...130, duration: 100, size: 1000), 950...999)
-        XCTAssertEqual(NoteExcerpt.bytes(of: 500...501, duration: 100, size: 1000), 999...999)
+    func test_online_onlyMP3sOfAKnownLength_canBeCut() throws {
+        XCTAssertTrue(AudioPiece.canCut(to: URL(string: "https://e.org/a.mp3?x=1")!, duration: 100))
+        XCTAssertFalse(AudioPiece.canCut(to: URL(string: "https://e.org/a.mp3")!, duration: nil))
+        XCTAssertFalse(AudioPiece.canCut(to: URL(string: "https://e.org/a.m4a")!, duration: 100))
+        XCTAssertTrue(AudioPiece.canCut(to: URL(fileURLWithPath: "/a.m4b"), duration: nil))
+        XCTAssertEqual(AudioPiece.bytes(of: 10...20, duration: 100, size: 1000), 100...200)
+        XCTAssertEqual(AudioPiece.bytes(of: 95...130, duration: 100, size: 1000), 950...999)
+        XCTAssertEqual(AudioPiece.bytes(of: 500...501, duration: 100, size: 1000), 999...999)
+        XCTAssertEqual(AudioPiece.bytes(of: 10...20, duration: 100, size: 1500, header: 500), 600...700, "la pochette du début ne compte pas")
+        XCTAssertEqual(AudioPiece.headerSize(Data([0x49, 0x44, 0x33, 3, 0, 0, 0, 0, 2, 1])), 267)
+        XCTAssertEqual(AudioPiece.headerSize(Data([0xFF, 0xFB, 0, 0, 0, 0, 0, 0, 2, 1])), 0)
+    }
+
+    func test_variableRate_isSeenInTheFirstFrame() {
+        XCTAssertTrue(AudioPiece.isVariable(Data([0xFF, 0xFB, 0x90]) + Data(count: 33) + Data("Xing".utf8)))
+        XCTAssertFalse(AudioPiece.isVariable(Data([0xFF, 0xFB, 0x90]) + Data(count: 33) + Data("Info".utf8)))
     }
 
     private struct Ear: MacSpeechTranscribing {
