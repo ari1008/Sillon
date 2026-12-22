@@ -5440,6 +5440,258 @@
         }
       }
     },
+    "captions.download": {
+      "comment": "Button in the player that downloads Apple's speech model and starts subtitles.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache laden und starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Download the Language and Start"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar el idioma y empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger la langue et commencer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica la lingua e inizia"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taal downloaden en starten"
+          }
+        }
+      }
+    },
+    "captions.failed": {
+      "comment": "Shown in the player when transcribing the current seconds failed.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier konnten keine Untertitel erstellt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The subtitles could not be written here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron crear los subtítulos aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les sous-titres n’ont pas pu être écrits ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile creare i sottotitoli qui."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De ondertiteling kon hier niet worden gemaakt."
+          }
+        }
+      }
+    },
+    "captions.needsDownload": {
+      "comment": "Shown in the player when the audio format cannot be read piece by piece online.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade diese Folge, um Untertitel zu erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Download this episode to get its subtitles."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarga este episodio para tener subtítulos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharge cet épisode pour avoir ses sous-titres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica questo episodio per avere i sottotitoli."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download deze aflevering voor ondertiteling."
+          }
+        }
+      }
+    },
+    "captions.preparing": {
+      "comment": "Shown in the player while the device transcribes the coming seconds.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die nächsten Worte werden gehört …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Listening to the next words…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchando las próximas palabras…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J’écoute les prochains mots…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolto le prossime parole…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De volgende woorden worden beluisterd…"
+          }
+        }
+      }
+    },
+    "captions.title": {
+      "comment": "Button in the player that shows or hides subtitles that follow the voice.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untertitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Subtitles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtítulos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous-titres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sottotitoli"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ondertiteling"
+          }
+        }
+      }
+    },
+    "captions.unavailable": {
+      "comment": "Shown in the player when subtitles cannot be made for the current episode.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Untertitel für diese Folge: Sie hat kein Transkript, und dieses Gerät kann in ihrer Sprache keines erstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "No subtitles for this episode: it has no transcript, and this device cannot write one in its language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay subtítulos para este episodio: no tiene transcripción y este dispositivo no puede crearla en su idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de sous-titres pour cet épisode : il n’a pas de transcription, et cet appareil ne peut pas en écrire une dans sa langue."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun sottotitolo per questo episodio: non ha una trascrizione e questo dispositivo non può crearla nella sua lingua."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen ondertiteling voor deze aflevering: er is geen transcript en dit apparaat kan er geen maken in deze taal."
+          }
+        }
+      }
+    },
     "categories.title": {
       "comment": "Heading above the podcast categories.",
       "extractionState": "extracted_with_value",
@@ -109829,48 +110081,6 @@
         }
       }
     },
-    "captions.title": {
-      "comment": "Live captions window title.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live Captions"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Live-Untertitel"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Subtítulos en directo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sous-titres en direct"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sottotitoli in tempo reale"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Liveondertiteling"
-          }
-        }
-      }
-    },
     "captions.current": {
       "comment": "Label for the caption currently matching playback position.",
       "extractionState": "manual",
@@ -110077,48 +110287,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen ondertiteling op deze positie."
-          }
-        }
-      }
-    },
-    "captions.failed": {
-      "comment": "Caption loading failed.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Captions could not be loaded."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Untertitel konnten nicht geladen werden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se han podido cargar los subtítulos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible de charger les sous-titres."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossibile caricare i sottotitoli."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ondertiteling kon niet worden geladen."
           }
         }
       }

@@ -4032,8 +4032,18 @@
     "nl"
    ]
   },
+  "captions.download": {
+   "english": "976b31f4155aa989",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "captions.failed": {
-   "english": "e392fabf9cea1a5d",
+   "english": "7a22ded2164f94a6",
    "languages": [
     "de",
     "es",
@@ -4062,6 +4072,16 @@
     "nl"
    ]
   },
+  "captions.needsDownload": {
+   "english": "162b3b751bdaa025",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "captions.noEpisode": {
    "english": "95d29e9498d5d9b2",
    "languages": [
@@ -4082,6 +4102,16 @@
     "nl"
    ]
   },
+  "captions.preparing": {
+   "english": "5af9d1cc41c7433d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "captions.retry.hint": {
    "english": "e3e2acf93eac1d98",
    "languages": [
@@ -4093,7 +4123,17 @@
    ]
   },
   "captions.title": {
-   "english": "321cbbc5d1f7ed1d",
+   "english": "0ee695bdeb26a296",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "captions.unavailable": {
+   "english": "d51c9cad2df03625",
    "languages": [
     "de",
     "es",

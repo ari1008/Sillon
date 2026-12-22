@@ -1798,6 +1798,17 @@ final class SettingsManager: Sendable {
         }
     }
 
+    /// Les sous-titres dans le lecteur.
+    var captionsEnabled: Bool {
+        get {
+            access(keyPath: \.captionsEnabled)
+            return defaults.bool(forKey: "captionsEnabled")
+        }
+        set {
+            withMutation(keyPath: \.captionsEnabled) { defaults.set(newValue, forKey: "captionsEnabled") }
+        }
+    }
+
     enum AutoSleepMode: String {
         case minutes, endOfEpisode
     }

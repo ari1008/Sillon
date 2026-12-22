@@ -59,6 +59,8 @@ struct PlayerView: View {
         return TranscriptPresentationRequest(descriptor)
     }
 
+    private var showsCaptions: Bool { settings.captionsEnabled && !runOwnsPlayer }
+
     private var transcriptEpisode: TranscriptEpisodeDescriptor? {
         guard let request = transcriptPresentationRequest else { return nil }
         return transcriptDescriptorPresentation.descriptor(for: request)
@@ -519,6 +521,14 @@ struct PlayerView: View {
             }
             .padding(.horizontal)
 
+            if showsCaptions, let episode = transcriptEpisode {
+                CaptionsPanel(episode: episode,
+                              audio: downloadManager.localUrl(for: item.id) ?? item.localFileUrl ?? URL(string: item.audioUrl),
+                              language: podcastManager.subscriptions.first { $0.url == item.podcastUrl }?.language)
+                    .id(item.id)
+                    .padding(.horizontal, 24)
+            }
+
             // Progress: the run's joined time line while a moment or topic owns the player, the
             // episode's file scrubber otherwise.
             if let surface = runSurface() {
@@ -704,6 +714,19 @@ struct PlayerView: View {
                     }
                     .accessibilityLabel("Transcript")
                     .macTooltip("Transcript")
+                }
+
+                if !runOwnsPlayer {
+                    Button { settings.captionsEnabled.toggle() } label: {
+                        Image(systemName: settings.captionsEnabled ? "captions.bubble.fill" : "captions.bubble")
+                            .font(.title3)
+                            .foregroundStyle(settings.captionsEnabled ? Color.accentColor : .primary)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel(String(localized: "captions.title", defaultValue: "Subtitles", comment: "Button in the player that shows or hides subtitles that follow the voice."))
+                    .macTooltip(String(localized: "captions.title", defaultValue: "Subtitles", comment: "Button in the player that shows or hides subtitles that follow the voice."))
+                    .accessibilityAddTraits(settings.captionsEnabled ? .isSelected : [])
                 }
 
                 Button { showAddNote = true } label: {
