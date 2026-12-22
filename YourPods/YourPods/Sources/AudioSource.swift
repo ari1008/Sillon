@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Un endroit où chercher de quoi écouter. L'écran « Sources » les liste, et la recherche les interroge toutes ensemble.
 enum AudioSource: String, CaseIterable, Identifiable, Sendable {
-    case podcasts, librivox
+    case podcasts, librivox, files
 
     var id: String { rawValue }
 
@@ -14,6 +14,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .librivox:
             LocalizedStringResource("source.librivox", defaultValue: "LibriVox",
                                     comment: "Name of LibriVox, the library of free public-domain audiobooks. A proper noun: do not translate.")
+        case .files:
+            LocalizedStringResource("source.files", defaultValue: "My Files",
+                                    comment: "Name of the source that holds the audiobook files the user imported.")
         }
     }
 
@@ -25,6 +28,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .librivox:
             LocalizedStringResource("source.librivox.summary", defaultValue: "Free audiobooks, read by volunteers",
                                     comment: "One line under the LibriVox source.")
+        case .files:
+            LocalizedStringResource("source.files.summary", defaultValue: "Your own MP3 and M4B books",
+                                    comment: "One line under the My Files source.")
         }
     }
 
@@ -32,6 +38,7 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .podcasts: "dot.radiowaves.left.and.right"
         case .librivox: "books.vertical"
+        case .files: "folder"
         }
     }
 }

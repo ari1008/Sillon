@@ -9496,6 +9496,216 @@
         }
       }
     },
+    "files.error.noAudio": {
+      "comment": "Error after choosing files to import as an audiobook when none is an audio file.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier ist keine MP3- oder M4B-Datei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "There is no MP3 or M4B file here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí no hay ningún archivo MP3 o M4B."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il n’y a aucun fichier MP3 ou M4B ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui non c’è nessun file MP3 o M4B."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier staat geen MP3- of M4B-bestand."
+          }
+        }
+      }
+    },
+    "files.error.protected": {
+      "comment": "Error after choosing an audiobook file with DRM. The argument is the file name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist kopiergeschützt und kann hier nicht abgespielt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "“%@” is copy-protected and can’t be played here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» tiene protección anticopia y no se puede reproducir aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » est protégé contre la copie et ne peut pas être lu ici."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” è protetto dalla copia e non può essere riprodotto qui."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ is beveiligd tegen kopiëren en kan hier niet worden afgespeeld."
+          }
+        }
+      }
+    },
+    "files.error.unreadable": {
+      "comment": "Error after choosing a file that holds no readable sound. The argument is the file name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ kann nicht als Audio gelesen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "“%@” can’t be read as audio."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» no se puede leer como audio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » n’est pas un fichier audio lisible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” non può essere letto come audio."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ kan niet als audio worden gelezen."
+          }
+        }
+      }
+    },
+    "files.help": {
+      "comment": "Explains which files can be imported as an audiobook, and how several files are grouped.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP3-, M4A- und M4B-Dateien ohne Kopierschutz. Zusammen gewählte MP3-Dateien werden ein Buch, in der Reihenfolge der Titel."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MP3, M4A and M4B files without copy protection. MP3 files chosen together become one book, in track order."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos MP3, M4A y M4B sin protección anticopia. Los MP3 elegidos juntos forman un solo libro, en el orden de las pistas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers MP3, M4A et M4B sans protection. Les MP3 choisis ensemble forment un seul livre, dans l’ordre des pistes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File MP3, M4A e M4B senza protezione anticopia. Gli MP3 scelti insieme formano un solo libro, nell’ordine delle tracce."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MP3-, M4A- en M4B-bestanden zonder kopieerbeveiliging. MP3’s die je samen kiest, worden één boek, op volgorde van de tracks."
+          }
+        }
+      }
+    },
+    "files.import": {
+      "comment": "Button that opens the file picker to import the user's own audiobook files.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien oder Ordner wählen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Choose Files or a Folder"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegir archivos o una carpeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir des fichiers ou un dossier"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli file o una cartella"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies bestanden of een map"
+          }
+        }
+      }
+    },
     "follow.a11y.follow": {
       "comment": "VoiceOver label of the Follow button on a podcast search result or Top Shows card. Argument 1 is the podcast's title.",
       "extractionState": "extracted_with_value",
@@ -23088,6 +23298,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik open Sillon zodat je je podcasts kunt bekijken."
+          }
+        }
+      }
+    },
+    "source.files": {
+      "comment": "Name of the source that holds the audiobook files the user imported.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meine Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "My Files"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mis archivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mes fichiers"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I miei file"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn bestanden"
+          }
+        }
+      }
+    },
+    "source.files.summary": {
+      "comment": "One line under the My Files source.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine eigenen MP3- und M4B-Bücher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your own MP3 and M4B books"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus propios libros MP3 y M4B"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes propres livres MP3 et M4B"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi libri MP3 e M4B"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je eigen MP3- en M4B-boeken"
           }
         }
       }

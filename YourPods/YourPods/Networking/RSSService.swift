@@ -97,6 +97,10 @@ final class RSSService: Sendable {
         authHeader: String? = nil
     ) async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])? {
         let sanitizedUrl = URLSanitizer.sanitize(feedUrl)
+        if let id = LocalBook.id(fromFeedURL: sanitizedUrl) {
+            guard let book = LocalBookStore.shared.book(id: id) else { throw RSSError.emptyFeed }
+            return book.asFeed()
+        }
         if let book = ArchiveBook.identifier(fromFeedURL: sanitizedUrl) {
             return try await fetchBook(identifier: book, url: sanitizedUrl)
         }

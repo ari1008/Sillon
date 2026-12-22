@@ -2753,6 +2753,7 @@ final class PodcastManager {
             return true
         }
         guard removed else { return false }
+        if let book = LocalBook.id(fromFeedURL: url) { LocalBookStore.shared.remove(id: book) }
         // An explicit unsubscribe is a removal event. Observation only.
         onSubscriptionsLeftLibrary?([url], .userUnsubscribed)
         // This validator described rows we just deleted; do not permit a
@@ -2820,6 +2821,8 @@ final class PodcastManager {
     /// Clears a URL from the pending-add set once the server confirms it: a successful push, or the server already listing it.
     /// `profileId` names another profile's set, such as the one an import started on before a switch.
     func clearPendingSubscriptionAdd(_ url: String, forProfileId profileId: String? = nil) {
+        // Un livre fait de fichiers n'est jamais envoyé au serveur : sans cette marque, la synchronisation le croirait retiré.
+        if let id = LocalBook.id(fromFeedURL: url), LocalBookStore.shared.book(id: id) != nil { return }
         let key = pendingAddsKey(forProfileId: profileId)
         var set = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
         set.remove(url)
