@@ -4482,6 +4482,206 @@
     "nl"
    ]
   },
+  "categories.title": {
+   "english": "b8b1d894c6837252",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.arts": {
+   "english": "dac618a536e3a9a7",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.business": {
+   "english": "76f68a75f01ed76f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.comedy": {
+   "english": "85f1c8c8e324b6be",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.education": {
+   "english": "512ab3c6b9869577",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.fiction": {
+   "english": "efa9a3729d47c5c4",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.government": {
+   "english": "c71e90d2f497062b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.health": {
+   "english": "82506b9bf529d655",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.history": {
+   "english": "0e76960093379060",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.kids": {
+   "english": "172aca1e6a9f662c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.leisure": {
+   "english": "ae4dbd7e5a2df7b1",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.music": {
+   "english": "6eb00b4b2614a144",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.news": {
+   "english": "69752f2313b2f017",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.religion": {
+   "english": "829e9589bee49e61",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.science": {
+   "english": "9d948c73e0ad7a5a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.society": {
+   "english": "ca4d0d375ba40313",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.sports": {
+   "english": "9b1f5daf0a3d610e",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.technology": {
+   "english": "3169ce6442acdc81",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.trueCrime": {
+   "english": "4cfab34362d4668c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "category.tv": {
+   "english": "797ae6d7dbcdc85f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "common.done": {
    "english": "11a6767d5674c7e4",
    "languages": [

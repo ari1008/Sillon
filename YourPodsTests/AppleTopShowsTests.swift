@@ -86,6 +86,28 @@ final class AppleTopShowsTests: XCTestCase {
                                            .init(name: "country", value: "ca")])
     }
 
+    func test_categoryChart_hasItsOwnAddress_andItsOwnMemory() async throws {
+        let client = makeClient([
+            "/fr/rss/toppodcasts/limit=25/genre=1488/json": [.init(status: 200, json: """
+                {"feed":{"entry":[
+                  {"im:name":{"label":"Hondelatte Raconte"},"im:artist":{"label":"Europe 1"},"id":{"label":"x","attributes":{"im:id":"17"}},
+                   "im:image":[{"label":"https://is1-ssl.mzstatic.com/55.png"},{"label":"https://is1-ssl.mzstatic.com/170.png"}]},
+                  {"im:name":{"label":"Sans numéro"}}
+                ]}}
+                """)],
+            "/api/v2/fr/podcasts/top/25/podcasts.json": [Self.chartReply],
+            "/lookup": Array(repeating: .init(status: 200, json: #"{"results":[{"collectionId":17,"feedUrl":"https://feeds.example.com/h.xml"}]}"#), count: 2)
+        ])
+        let chart = try await client.load(region: "FR", category: .trueCrime)
+        XCTAssertEqual(chart.shows.map(\.title), ["Hondelatte Raconte"])
+        XCTAssertEqual(chart.shows.first?.author, "Europe 1")
+        XCTAssertEqual(chart.shows.first?.artworkUrl, "https://is1-ssl.mzstatic.com/170.png")
+        _ = try await client.load(region: "FR", category: .trueCrime)
+        XCTAssertEqual(AppleStub.state.withLock { $0.requests.count }, 2, "déjà en mémoire")
+        _ = try await client.load(region: "FR")
+        XCTAssertEqual(AppleStub.state.withLock { $0.requests.count }, 4, "le classement général est à part")
+    }
+
     func test_failedRegionalChartSharesTheUSFallbackBetweenSurfaces() async throws {
         let client = makeClient([
             "/api/v2/fr/podcasts/top/25/podcasts.json": [.init(status: 503, json: "")],

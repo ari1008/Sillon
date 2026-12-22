@@ -55,6 +55,7 @@ struct PodcastSearchView: View {
                     
                     if searchText.isEmpty {
                         SourceListCard()
+                        PodcastCategoriesSection()
                         if settings.showTopShowsInSearch, navigationState.searchQueryToApply == nil {
                             TopShowsSection(surface: .addPodcasts) { result in
                                 isSearchFieldFocused = false
