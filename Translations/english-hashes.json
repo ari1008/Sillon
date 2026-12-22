@@ -3742,6 +3742,156 @@
     "nl"
    ]
   },
+  "backup.confirm.action": {
+   "english": "a76e13b9839270eb",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.confirm.message": {
+   "english": "cddc3a72e7e6b905",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.confirm.title": {
+   "english": "2cc2a81ef6408caa",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.error.notABackup": {
+   "english": "9fa8be2ec5bd9e8d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.error.store": {
+   "english": "7386853edc28f210",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.error.tooRecent": {
+   "english": "f7dec55e87da6d98",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.footer": {
+   "english": "1d7389cb3849c840",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.make": {
+   "english": "9c053f76f4d1c37f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.quit": {
+   "english": "2be826a0ad56b5f8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.restore": {
+   "english": "110f9ee27b2204bc",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.restore.footer": {
+   "english": "9be24b0a1ff6e8ce",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.save": {
+   "english": "26ce0ac894481655",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.title": {
+   "english": "838557924a5cdfb2",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.undo": {
+   "english": "a3f8f639ff788c99",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "backup.waiting": {
+   "english": "8b89dc7b83a2dec5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "badge.explicit.short": {
    "english": "a9f51566bd6705f7",
    "languages": [
