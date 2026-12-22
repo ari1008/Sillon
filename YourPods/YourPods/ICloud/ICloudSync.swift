@@ -279,6 +279,7 @@ actor ICloudServer {
 }
 
 /// Fait passer par `ICloudServer` les requêtes adressées à iCloud. Elles ne quittent jamais l'app sous cette forme.
+// Concurrency-safety: aucun état ; URLSession se charge d'appeler son client sur le bon fil.
 final class ICloudSyncProtocol: URLProtocol, @unchecked Sendable {
     // Concurrency-safety: remplacé seulement par les tests, avant toute requête.
     nonisolated(unsafe) static var server = ICloudServer.live

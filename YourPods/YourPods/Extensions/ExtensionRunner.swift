@@ -152,6 +152,7 @@ struct ExtensionRunner: Sendable {
 }
 
 /// Répond une seule fois, au premier arrivé du script et du délai.
+// Concurrency-safety: son seul état est protégé par `lock`.
 private final class Once<Value: Sendable>: @unchecked Sendable {
     private let lock = NSLock()
     private var continuation: CheckedContinuation<Value, Error>?
@@ -218,12 +219,14 @@ private final class Network {
         return text
     }
 
+    // Concurrency-safety: écrite avant `signal()`, lue après `wait()` ; jamais les deux à la fois.
     private final class Box: @unchecked Sendable {
         var answer: (Data?, URLResponse?, Error?) = (nil, nil, nil)
     }
 }
 
 /// Un site déclaré ne peut pas renvoyer le script vers un site qui ne l'est pas.
+// Concurrency-safety: `domains` ne change pas, `refused` est protégé par `lock`.
 final class RedirectGuard: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
     private let domains: [String]
     private let lock = NSLock()
