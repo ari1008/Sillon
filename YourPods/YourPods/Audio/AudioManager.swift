@@ -1442,6 +1442,7 @@ final class AudioManager {
     /// event-time ordering deterministically.
     private let now: () -> Date
     private let queueDefaults: UserDefaults
+    private var resumeRewind: ResumeRewind { ResumeRewind(defaults: queueDefaults) }
     private let queueSnapshotStore: QueueSnapshotStore
     let queuePersistenceReadOnly: Bool
     private let queueTransitionProtection: @MainActor (String) -> (@Sendable () -> Void)?
@@ -2344,6 +2345,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
                 clearClip(reason: "resumed after the clip ended — continuing the full episode")
             }
         }
+        rewindAfterPause()
         wantsPlayback = true
         if currentItem?.isPlaylistSegment == true { onSegmentEvent?(.resumed) }
         // A load is in flight and has not inserted its own item yet. The engine is empty or still
@@ -2434,6 +2436,17 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
         isPlaying = true
     }
 
+    /// Reprise intelligente : une vraie reprise (rien ne jouait, rien ne se charge) repart un peu plus tôt. Un extrait garde ses bornes.
+    private func rewindAfterPause() {
+        guard !wantsPlayback, !isPlaying, !isLoadingNewEpisode, clipState == .none,
+              let item = currentItem, !item.isPlaylistSegment else { return }
+        let target = resumeRewind.position(resuming: item.id, at: currentPosition)
+        guard target < currentPosition else { return }
+        logger.info("Resuming \(Int(self.currentPosition - target))s earlier after a pause")
+        seek(to: target)
+        currentPosition = target
+    }
+
     /// Start playback without the early-rate-drop bug.
     ///
     /// Setting `player.rate` directly on an item that is not yet `.readyToPlay`
@@ -2475,6 +2488,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
         }
         pendingPlaybackRate = nil   // don't let a deferred rate kick after pause
         wantsPlayback = false
+        if changesPlayback, let item = currentItem, !item.isPlaylistSegment { resumeRewind.noteStop(of: item.id) }
         // Pausing outranks a retry that is still waiting out its backoff —
         // otherwise it wakes up seconds later and starts audio by itself.
         cancelPendingRecovery(reason: "paused")
@@ -2603,7 +2617,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
         // playing, and on backgrounding), and a remote adopt or a pause during a load leaves it
         // behind. The load stamps this device's playback clock `now`, so a stale seed would be
         // pushed as the newest word on the episode. A zero falls back to the item's own position.
-        let pos = currentPosition
+        let pos = resumeRewind.position(resuming: item.id, at: currentPosition)
         logger.info("resumePlayback: cold-starting '\(item.title)' at \(pos)s")
         await playEpisode(item, initialPosition: pos > 0 ? pos : nil, authorization: authorization)
     }
@@ -2943,6 +2957,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
            !outgoing.isPlaylistSegment, !item.isPlaylistSegment {
             onItemWillChange?(outgoing)
             completeIfLeavingImpliesIt(outgoing, applyingServerState: applyingServerState)
+            resumeRewind.noteStopIfPlaying(outgoing.id)
         }
         // After the leave hook, which reads the OUTGOING episode's clip state. A playlist
         // moment carries its own bound: the clip bound, ending in a hand-off.
@@ -2989,7 +3004,8 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
         // episode's position (or 0).
         let targetPosition = Self.loadTargetPosition(
             initialPosition: initialPosition,
-            savedPositionSeconds: item.positionSeconds,
+            savedPositionSeconds: initialPosition == nil && autoPlay && !clipState.isArmed(for: item.id)
+                ? Int(resumeRewind.position(resuming: item.id, at: Double(item.positionSeconds))) : item.positionSeconds,
             skipIntroSeconds: skipIntroSeconds,
             // Also a same-episode reload while the clip is armed (stream recovery):
             // its position is inside the clip and must not be pushed past the intro.

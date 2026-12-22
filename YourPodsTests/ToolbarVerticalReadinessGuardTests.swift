@@ -98,7 +98,7 @@ final class ToolbarVerticalReadinessGuardTests: XCTestCase {
         let note = try read("Components/AddEditNoteSheet.swift")
         XCTAssertTrue(note.contains("if saveNote()"))
         XCTAssertTrue(note.contains("showSaveFailedAlert = true"))
-        XCTAssertTrue(note.contains(".disabled(noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !canSaveDraft)"))
+        XCTAssertTrue(note.contains(".disabled(savedText.isEmpty || !canSaveDraft)"))
         let groups = try read("ManageGroupsView.swift")
         XCTAssertTrue(groups.contains("semantic: .cancel) { onCancel() }"))
         XCTAssertTrue(groups.contains("semantic: .confirm) { onSave() }"))

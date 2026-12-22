@@ -1787,6 +1787,17 @@ final class SettingsManager: Sendable {
         }
     }
 
+    /// Reprise intelligente : repartir quelques secondes plus tôt après une pause.
+    var smartResumeEnabled: Bool {
+        get {
+            access(keyPath: \.smartResumeEnabled)
+            return defaults.object(forKey: ResumeRewind.enabledKey) as? Bool ?? true
+        }
+        set {
+            withMutation(keyPath: \.smartResumeEnabled) { defaults.set(newValue, forKey: ResumeRewind.enabledKey) }
+        }
+    }
+
     enum AutoSleepMode: String {
         case minutes, endOfEpisode
     }

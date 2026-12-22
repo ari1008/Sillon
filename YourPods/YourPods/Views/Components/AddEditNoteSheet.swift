@@ -101,6 +101,8 @@ struct AddEditNoteSheet: View {
     @State private var linkedEpisode: NoteEpisodeSnapshot?
     @State private var episodeSheetItem: NoteEpisodeDisplay?
     @State private var hasInitializedDraft = false
+    /// Ce qui se disait à cet instant, pour une note que l'on crée sans avoir choisi de passage.
+    @State private var excerpt: NoteExcerpt?
     @State private var lookupRevision = 0
 
     /// `name` is the **stored** colour identifier — it is compared against
@@ -175,6 +177,14 @@ struct AddEditNoteSheet: View {
                     }
                 }
 
+                if existingAnnotation == nil, transcriptText == nil {
+                    NoteExcerptSection(
+                        episodeID: episodeGuid.map { TranscriptEpisodeID(feedURL: podcastUrl, guid: $0) },
+                        audio: episodeGuid.flatMap { downloadManager.localUrl(for: $0) } ?? URL(string: episodeUrl),
+                        language: podcastManager.subscriptions.first { $0.url == podcastUrl }?.language,
+                        moment: timestampSec, duration: durationSec, excerpt: $excerpt)
+                }
+
                 // Note text
                 Section {
                     TextEditor(text: $noteText)
@@ -182,6 +192,11 @@ struct AddEditNoteSheet: View {
                         .accessibilityLabel("Note text")
                 } header: {
                     Text("Note")
+                } footer: {
+                    if existingAnnotation == nil {
+                        Text(LocalizedStringResource("note.bookmark.footer", defaultValue: "Leave it empty to keep a simple bookmark.",
+                                                     comment: "Under the text field of a new note: saving without text keeps a bookmark."))
+                    }
                 }
 
                 // Color
@@ -312,7 +327,7 @@ struct AddEditNoteSheet: View {
                             showSaveFailedAlert = true
                         }
                     }
-                    .disabled(noteText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !canSaveDraft)
+                    .disabled(savedText.isEmpty || !canSaveDraft)
                 }
             }
             .alert("Couldn't Save Note", isPresented: $showSaveFailedAlert) {
@@ -342,6 +357,14 @@ struct AddEditNoteSheet: View {
                 }
                 originalDraft = draft
                 timeText = NoteTimeText.format(draft.timestampSec)
+                clipStartText = NoteTimeText.format(draft.clipStartSec)
+                clipEndText = NoteTimeText.format(draft.clipEndSec)
+            }
+            .onChange(of: excerpt) { _, found in
+                // L'extrait se réécoute depuis la note, sauf si l'on a déjà réglé soi-même l'heure ou le passage.
+                guard draft == originalDraft, focusedTimeField == nil else { return }
+                draft = NoteEditDraft(timestampSec: timestampSec, transcriptStartSec: found?.start, transcriptEndSec: found?.end, durationSec: draftDurationSec)
+                originalDraft = draft
                 clipStartText = NoteTimeText.format(draft.clipStartSec)
                 clipEndText = NoteTimeText.format(draft.clipEndSec)
             }
@@ -427,11 +450,18 @@ struct AddEditNoteSheet: View {
 
     // MARK: - Save
 
+    /// Une nouvelle note sans texte est un marque-page.
+    private var savedText: String {
+        let typed = noteText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard typed.isEmpty, existingAnnotation == nil else { return typed }
+        return String(localized: "note.bookmark", defaultValue: "Bookmark", comment: "Text of a note saved without any text: a simple bookmark.")
+    }
+
     /// Persist the note. Returns `false` when nothing was written — the caller
     /// keeps the sheet open and surfaces the failure rather than dismissing on
     /// a save that was skipped or failed.
     private func saveNote() -> Bool {
-        let trimmedText = noteText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedText = savedText
         guard !trimmedText.isEmpty else { return false }
 
         let parsedTags = tagsText
@@ -461,7 +491,7 @@ struct AddEditNoteSheet: View {
                 noteText: trimmedText,
                 chapterTitle: chapterTitle,
                 chapterStartSec: chapterStartSec,
-                transcriptText: transcriptText,
+                transcriptText: transcriptText ?? excerpt?.text,
                 transcriptStartSec: draft.hasClip ? draft.clipStartSec : nil,
                 transcriptEndSec: draft.hasClip ? draft.clipEndSec : nil,
                 color: selectedColor,

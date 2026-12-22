@@ -20224,6 +20224,90 @@
         }
       }
     },
+    "note.bookmark": {
+      "comment": "Text of a note saved without any text: a simple bookmark.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesezeichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Bookmark"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marque-page"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalibro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bladwijzer"
+          }
+        }
+      }
+    },
+    "note.bookmark.footer": {
+      "comment": "Under the text field of a new note: saving without text keeps a bookmark.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer lassen, um ein einfaches Lesezeichen zu behalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Leave it empty to keep a simple bookmark."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjalo vacío para guardar un simple marcador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laisse vide pour garder un simple marque-page."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lascia vuoto per tenere un semplice segnalibro."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat leeg om een gewone bladwijzer te bewaren."
+          }
+        }
+      }
+    },
     "note.clip.end": {
       "comment": "Label of the field in the note editor holding where the note's clip of the episode ends.",
       "extractionState": "extracted_with_value",
@@ -20388,6 +20472,258 @@
           "stringUnit": {
             "state": "translated",
             "value": "Begin"
+          }
+        }
+      }
+    },
+    "note.excerpt.add": {
+      "comment": "Button that transcribes the seconds around a bookmark and adds them to the note.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesagtes hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add What Was Said"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir lo que se ha dicho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter ce qui s’est dit"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi ciò che è stato detto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toevoegen wat er is gezegd"
+          }
+        }
+      }
+    },
+    "note.excerpt.listening": {
+      "comment": "Shown while the seconds around a bookmark are transcribed.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gesagte wird aufgeschrieben …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Writing down what was said…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escribiendo lo que se ha dicho…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écriture de ce qui s’est dit…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascrizione di ciò che è stato detto…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitschrijven wat er is gezegd…"
+          }
+        }
+      }
+    },
+    "note.excerpt.model": {
+      "comment": "Explains that adding the text of a bookmark downloads a speech recognition model once.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim ersten Mal lädt das Gerät das Sprachmodell von Apple für diese Sprache."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The first time, the device downloads Apple’s speech model for this language."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La primera vez, el dispositivo descarga el modelo de voz de Apple para este idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La première fois, l’appareil télécharge le modèle vocal d’Apple pour cette langue."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prima volta, il dispositivo scarica il modello vocale di Apple per questa lingua."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De eerste keer downloadt het apparaat het spraakmodel van Apple voor deze taal."
+          }
+        }
+      }
+    },
+    "note.excerpt.nothing": {
+      "comment": "Shown when the seconds around a bookmark hold no recognizable speech.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An dieser Stelle wurden keine Worte erkannt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "No words were recognized at this moment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se han reconocido palabras en este momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune parole reconnue à cet instant."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna parola riconosciuta in questo momento."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op dit moment zijn geen woorden herkend."
+          }
+        }
+      }
+    },
+    "note.excerpt.remove": {
+      "comment": "Button that removes the quoted text from a new note.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auszug entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Remove Excerpt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar el fragmento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer l’extrait"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi l’estratto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragment verwijderen"
+          }
+        }
+      }
+    },
+    "note.excerpt.title": {
+      "comment": "Heading above the text of what was being said at a bookmark.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auszug"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Excerpt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragmento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrait"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estratto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragment"
           }
         }
       }
@@ -25213,6 +25549,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Overslaan"
+          }
+        }
+      }
+    },
+    "settings.smartResume.explanation": {
+      "comment": "One-line explanation under the Smart Resume switch.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Springt nach einer Pause je nach Dauer 3 bis 30 Sekunden zurück."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "After a pause, goes back 3 to 30 seconds depending on how long it lasted."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tras una pausa, retrocede de 3 a 30 segundos según lo que haya durado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après une pause, recule de 3 à 30 secondes selon sa durée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopo una pausa, torna indietro da 3 a 30 secondi in base alla durata."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaat na een pauze 3 tot 30 seconden terug, afhankelijk van hoe lang die duurde."
+          }
+        }
+      }
+    },
+    "settings.smartResume.title": {
+      "comment": "Name of the setting that goes back a few seconds when playback resumes after a pause.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligentes Fortsetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Smart Resume"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reanudación inteligente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprise intelligente"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripresa intelligente"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slim hervatten"
           }
         }
       }
