@@ -174,7 +174,7 @@ struct ExtensionFeed: Sendable {
                 episode.imageUrl = book.cover
                 episode.durationSeconds = chapter.seconds
                 // Les plus récents d'abord : le premier chapitre est donc le plus récent de son livre.
-                episode.pubDate = book.date.addingTimeInterval(-Double(index) * 60)
+                episode.pubDate = book.date.addingTimeInterval(-Double(index))
                 episode.feedItemIndex = episodes.count
                 episodes.append(episode)
             }
@@ -212,11 +212,11 @@ struct FollowedBooks: Sendable {
         private(set) var books: [Book] = []
         var seen: Set<String> = []
 
-        /// Les chapitres se suivent d'une minute : chaque livre commence après le précédent, pour que deux livres parus le même
+        /// Les chapitres se suivent d'une seconde : chaque livre commence après le précédent, pour que deux livres parus le même
         /// jour ne se mélangent pas.
         mutating func add(_ new: [Book]) {
             for var book in new {
-                if let last = books.last { book.date = max(book.date, last.date.addingTimeInterval(Double(book.chapters.count + 1) * 60)) }
+                if let last = books.last { book.date = max(book.date, last.date.addingTimeInterval(Double(book.chapters.count))) }
                 books.append(book)
             }
             books = Array(books.suffix(ExtensionFeed.maximumBooks))

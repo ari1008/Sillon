@@ -1,10 +1,9 @@
 name: IPA
 
 # IPA non signé : aucun certificat, compte ni clé n'intervient ici.
+# À la main seulement : au 22 décembre 2026, GitHub ne fournit aucune machine macOS à ce compte, quel que soit le modèle, et
+# chaque envoi finissait en échec après 15 minutes. outils/ipa.sh fait le même IPA sur un Mac.
 on:
-  push:
-    branches: [sillon, v1, v2, v3]
-    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
@@ -17,8 +16,7 @@ concurrency:
 jobs:
   ipa:
     if: github.repository == 'ari1008/Sillon'
-    # Les machines « xcode-27 » n'arrivent pas : celles-ci ont Xcode 26, qui suffit pour iOS 18 et plus.
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     permissions:
       contents: write
@@ -27,7 +25,7 @@ jobs:
 
       - name: Choisir Xcode
         run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)/Contents/Developer"
+          sudo xcode-select -s "/Applications/Xcode_$(cat .xcode-version).app/Contents/Developer"
           xcodebuild -version
 
       - name: Créer le projet
