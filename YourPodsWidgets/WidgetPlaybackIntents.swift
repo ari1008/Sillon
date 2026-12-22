@@ -4,7 +4,7 @@ import OSLog
 
 // DIAGNOSTIC (temporary — remove once the "widget pause opens the app" root cause is
 // confirmed): records which PROCESS actually runs each intent. If `bundle` is the
-// app's (com.asecretcompany.yourpods), the intent reached the app process and the
+// app's (com.ari1008.sillon), the intent reached the app process and the
 // in-process bridge handler should be wired. If `bundle` is the widget extension's,
 // AudioPlaybackIntent did NOT route to the app — the bridge handler is nil there, the
 // audio engine is never touched, and iOS foregrounds the app to "finish" the action.

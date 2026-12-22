@@ -2667,8 +2667,9 @@ final class UltraSurfaceWiringTests: XCTestCase {
     /// Both headers (the Settings form's section header and the phone home's summary) resolve with the store's flag, and draw their
     /// title through the one `AccountHeaderTitle`, which draws the badge only when the resolved header says so. A header that passed a
     /// constant would never show the badge; one that drew `UltraBadge` itself would show it without the account having Ultra.
-    func test_bothAccountHeaders_passTheFlag_andDrawTheTitleThroughTheBadgeHelper() throws {
-        for path in [Self.settingsViewPath, Self.settingsHomePath] {
+    /// L'écran d'accueil des réglages de Sillon n'a pas d'en-tête de compte : il reste celui de `SettingsView`.
+    func test_theAccountHeader_passesTheFlag_andDrawsTheTitleThroughTheBadgeHelper() throws {
+        for path in [Self.settingsViewPath] {
             let text = try squeezed(path)
             XCTAssertEqual(count(of: "SettingsAccountHeader.resolve(", in: text), 1, path)
             XCTAssertTrue(text.contains("isUltra:ultraStore?.isEnabled??false"), "\(path): the header resolves with the dark gate's flag")

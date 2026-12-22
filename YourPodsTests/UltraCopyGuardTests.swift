@@ -591,7 +591,7 @@ final class UltraCopyGuardTests: XCTestCase {
     func test_theProductName_isTheSameInEveryLanguage() throws {
         let strings = try Self.catalog()
         for locale in ["en"] + Self.locales {
-            XCTAssertEqual(Self.text("ultra.name", locale, in: strings), "YourPods Ultra", "ultra.name (\(locale))")
+            XCTAssertEqual(Self.text("ultra.name", locale, in: strings), "Sillon Ultra", "ultra.name (\(locale))")
         }
     }
 

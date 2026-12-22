@@ -14,14 +14,14 @@
       "title": "Sync with my own server"
     },
     "sync": {
-      "line": "YourPods, Nextcloud, gpodder.net or any gPodder server.",
+      "line": "Sillon, Nextcloud, gpodder.net or any gPodder server.",
       "tag": "One-time Sync Unlock",
       "title": "Sync to other devices"
     },
     "yourpods": {
       "line": "Our private sync service, on all your devices.",
       "tag": "One-time Sync Unlock",
-      "title": "Sync with YourPods"
+      "title": "Sync with Sillon"
     }
   },
   "choose": {
@@ -85,7 +85,7 @@
         },
         {
           "id": "bridge",
-          "line": "Connect your Nextcloud gPodder Sync server to your YourPods account.",
+          "line": "Connect your Nextcloud gPodder Sync server to your Sillon account.",
           "onCard": false,
           "title": "gPodder bridge"
         },
@@ -105,7 +105,7 @@
           "id": "support",
           "line": "Built independently and funded by listeners. No ads, no tracking.",
           "onCard": false,
-          "title": "Support YourPods"
+          "title": "Support Sillon"
         }
       ],
       "headline": "Enhanced syncing and playing on the web, no ads ever.",
@@ -115,7 +115,7 @@
       "trialThenPrice": "{trial} free, then {price}/year"
     },
     "sync": {
-      "body": "A YourPods account syncs your subscriptions and listen positions. It's included with the one-time Sync Unlock: no yearly fee, no subscription.",
+      "body": "A Sillon account syncs your subscriptions and listen positions. It's included with the one-time Sync Unlock: no yearly fee, no subscription.",
       "button": "Start with Sync",
       "included": "Included with your purchase",
       "name": "Sync",
@@ -132,6 +132,6 @@
     "line": "One account, every device. Just an email and password. No analytics, no tracking.",
     "needsUnlockOrPro": "This account needs the Sync Unlock or Pro to sync. Choose one to continue.",
     "signIn": "Already have an account? Sign in",
-    "title": "YourPods Sync"
+    "title": "Sillon Sync"
   }
 }

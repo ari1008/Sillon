@@ -45,15 +45,15 @@ extension EpisodeNoteWording {
                 comment: "Exported note: heading for the episode description"),
             transcript: String(localized: "export.note.transcript", defaultValue: "Transcript", bundle: table,
                 comment: "Exported note: heading for the transcript"),
-            openIn: String(localized: "export.note.openIn", defaultValue: "Open in YourPods", bundle: table,
+            openIn: String(localized: "export.note.openIn", defaultValue: "Open in Sillon", bundle: table,
                 comment: "Exported note: link text that opens the episode in YourPods"),
-            aiNote: String(localized: "export.note.aiNote", defaultValue: "Made by YourPods Ultra with AI, not reviewed. Times can drift where ads are inserted.", bundle: table,
+            aiNote: String(localized: "export.note.aiNote", defaultValue: "Made by Sillon Ultra with AI, not reviewed. Times can drift where ads are inserted.", bundle: table,
                 comment: "Exported note: callout saying the AI sections are unreviewed"),
             sourcePublisher: String(localized: "export.note.sourcePublisher", defaultValue: "Source: publisher", bundle: table,
                 comment: "Exported note: transcript source line, from the publisher"),
             sourceDevice: String(localized: "export.note.sourceDevice", defaultValue: "Source: transcribed on device", bundle: table,
                 comment: "Exported note: transcript source line, made on this device"),
-            sourceUltra: String(localized: "export.note.sourceUltra", defaultValue: "Source: YourPods Ultra", bundle: table,
+            sourceUltra: String(localized: "export.note.sourceUltra", defaultValue: "Source: Sillon Ultra", bundle: table,
                 comment: "Exported note: transcript source line, from YourPods Ultra"),
             languageName: { names.localizedString(forLanguageCode: $0) ?? $0 })
     }

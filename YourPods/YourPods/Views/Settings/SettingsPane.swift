@@ -77,7 +77,8 @@ extension SettingsPane {
     /// The rows on the first Settings screen of iPhone and iPad. The YourPods Ultra row is there only while Ultra is on, because
     /// `phoneCategories` holds it for everyone and an account without Ultra would get an empty pane.
     static func visiblePhoneCategories(ultraEnabled: Bool) -> [SettingsPane] {
-        phoneCategories.filter { $0 != .ultra || ultraEnabled }
+        // Sillon n'a ni compte ni synchronisation en ligne : pas de rubrique pour eux.
+        phoneCategories.filter { $0 != .syncAndAccount && ($0 != .ultra || ultraEnabled) }
     }
 
     /// The Mac Settings window's tabs: Transcription only with a transcript provider, YourPods Ultra only while Ultra is on. There is no

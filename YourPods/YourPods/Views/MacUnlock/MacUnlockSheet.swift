@@ -149,10 +149,10 @@ struct MacUnlockSheet: View {
                     Text(String(localized: "macUnlock.title", defaultValue: "Mac Extras"))
                         .font(.title2.bold())
                         .accessibilityAddTraits(.isHeader)
-                    Text(String(localized: "macUnlock.description", defaultValue: "One payment unlocks extra Mac features. Local listening, your library, queue and transcripts stay free. No YourPods account is required."))
+                    Text(String(localized: "macUnlock.description", defaultValue: "One payment unlocks extra Mac features. Local listening, your library, queue and transcripts stay free. No Sillon account is required."))
                     Text(String(localized: "macUnlock.capabilities", defaultValue: "Includes the menu bar player, Transcript Search, transcript export, Live Captions and Local Agent Access."))
                         .accessibilityElement(children: .combine)
-                    Text(String(localized: "macUnlock.separate", defaultValue: "Mac Extras and Sync Unlock are separate. A YourPods account, Pro subscription or past iOS app purchase does not include Mac Extras."))
+                    Text(String(localized: "macUnlock.separate", defaultValue: "Mac Extras and Sync Unlock are separate. A Sillon account, Pro subscription or past iOS app purchase does not include Mac Extras."))
                         .foregroundStyle(.secondary)
                     syncStatus
                     if let message, state.phase != .unlocked { Text(message) }
@@ -160,7 +160,7 @@ struct MacUnlockSheet: View {
                         .font(.callout)
                         .accessibilityElement(children: .combine)
                     actions
-                    Text(String(localized: "macUnlock.purchasePrivacy", defaultValue: "RevenueCat validates purchases using purchase identity and receipt data, which can include other YourPods purchases. Purchase reporting does not include listening analytics or advertising tracking."))
+                    Text(String(localized: "macUnlock.purchasePrivacy", defaultValue: "RevenueCat validates purchases using purchase identity and receipt data, which can include other Sillon purchases. Purchase reporting does not include listening analytics or advertising tracking."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     NavigationLink {

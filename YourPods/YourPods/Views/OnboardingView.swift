@@ -17,6 +17,7 @@ struct OnboardingView: View {
     @Environment(\.podcastImporter) private var podcastImporter
 
     @State private var showSetup = false
+    @State private var isStarting = false
     @State private var showImportStep = false
     /// The profile setup made (Vault, or the account just connected). Back on the import step takes it away again.
     @State private var setupProfileID: String?
@@ -41,7 +42,7 @@ struct OnboardingView: View {
                     setupProfileID = try await createVaultProfile()
                 }) { finish in await finishSetup(finish) }
             } else {
-                WelcomePage { showSetup = true }
+                WelcomePage { startLocally() }
             }
         }
         #if os(iOS)
@@ -57,6 +58,21 @@ struct OnboardingView: View {
     }
 
     // MARK: - Finishing
+
+    /// Sillon garde tout sur l'appareil : le profil local est créé sans rien demander, puis vient l'import.
+    private func startLocally() {
+        guard !isStarting else { return }
+        isStarting = true
+        Task {
+            defer { isStarting = false }
+            do {
+                setupProfileID = try await createVaultProfile()
+                await finishSetup(.vault)
+            } catch {
+                Logger(subsystem: "com.yourpods", category: "sync-setup").error("Création du profil local impossible : \(error.localizedDescription)")
+            }
+        }
+    }
 
     /// After setup: the import step when the rule offers it, or a file is waiting (held, or already an open review), else
     /// straight in.

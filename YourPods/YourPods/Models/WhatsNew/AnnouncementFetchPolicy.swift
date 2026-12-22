@@ -22,10 +22,6 @@ enum AnnouncementFetchPolicy {
         return newsFromYourPodsOptIn
     }
 
-    /// Whether Settings shows the News from YourPods switch: only with no YourPods account (no Firebase user, no stored Ultra-only
-    /// account, an active host that is not ours), whatever the switch says, so it can always be turned off again. With an account the
-    /// files come anyway (`mayFetch`), so there is nothing to ask.
-    static func showsNewsSwitch(_ inputs: AnnouncementGateInputs) -> Bool {
-        !(inputs.firebaseSignedIn || inputs.ultraOnlyModeStored || GetStartedIsolationNote.isOurHost(inputs.activeServerHost))
-    }
+    /// L'interrupteur des nouvelles de YourPods n'est jamais montré : Sillon ne les demande pas (`mayFetch`).
+    static func showsNewsSwitch(_ inputs: AnnouncementGateInputs) -> Bool { false }
 }

@@ -14,15 +14,15 @@ final class UltraChoiceCopyTests: XCTestCase {
 
     /// Every key of "The strings", with its English and how many `%@` it carries (the listener's server host).
     private static let rows: [(key: String, english: String, hosts: Int)] = [
-        ("ultraChoice.title", "How do you want to use YourPods?", 0),
+        ("ultraChoice.title", "How do you want to use Sillon?", 0),
         ("ultraChoice.keep.server", "Keep syncing with %@", 1),
         ("ultraChoice.keep.vault.iPhone", "Keep my library on this iPhone", 0),
         ("ultraChoice.keep.vault.iPad", "Keep my library on this iPad", 0),
         ("ultraChoice.keep.vault.mac", "Keep my library on this Mac", 0),
-        ("ultraChoice.keep.detail", "Use YourPods for Ultra only. Only the episodes and podcasts you choose for Ultra are sent to YourPods.", 0),
-        ("ultraChoice.move", "Move my library to YourPods", 0),
-        ("ultraChoice.move.switchBack", "Switch back to YourPods sync", 0),
-        ("ultraChoice.move.detail", "Your podcasts and listening history are copied to your YourPods account, and YourPods becomes your sync.", 0),
+        ("ultraChoice.keep.detail", "Use Sillon for Ultra only. Only the episodes and podcasts you choose for Ultra are sent to Sillon.", 0),
+        ("ultraChoice.move", "Move my library to Sillon", 0),
+        ("ultraChoice.move.switchBack", "Switch back to Sillon sync", 0),
+        ("ultraChoice.move.detail", "Your podcasts and listening history are copied to your Sillon account, and Sillon becomes your sync.", 0),
         ("ultraChoice.move.vaultWhy", "Recommended: your library is backed up and follows you to your other devices.", 0),
         ("ultraChoice.move.serverUntouched", "Nothing on %@ is changed or deleted.", 1),
         ("ultraChoice.whatThisMeans", "What this means", 0),
@@ -30,11 +30,11 @@ final class UltraChoiceCopyTests: XCTestCase {
         ("ultraChoice.footer", "You can change this later in Settings.", 0),
         ("ultraChoice.needsUnlock", "Ultra does not include syncing with your own server. To keep syncing with %@, you need Sync Unlock.", 1),
         ("ultraChoice.unlockSync", "Get Sync Unlock", 0),
-        ("ultraChoice.onlyMove", "Your sync at %@ already keeps your library with YourPods, so Ultra works once YourPods is your sync.", 1),
+        ("ultraChoice.onlyMove", "Your sync at %@ already keeps your library with Sillon, so Ultra works once Sillon is your sync.", 1),
         ("ultraChoice.working", "Copying your library…", 0),
         ("ultraChoice.moveFailed", "Your library could not be copied, so nothing was changed. Try again, or keep your current sync.", 0),
-        ("ultraChoice.moved.title", "YourPods is now your sync", 0),
-        ("ultraChoice.moved.body", "This app no longer updates %@. To keep the two in step, connect it in YourPods on the web, under Settings.", 1),
+        ("ultraChoice.moved.title", "Sillon is now your sync", 0),
+        ("ultraChoice.moved.body", "This app no longer updates %@. To keep the two in step, connect it in Sillon on the web, under Settings.", 1),
         ("ultraChoice.selected", "Selected", 0),
         ("ultraChoice.notSelected", "Not selected", 0),
         ("ultraOnly.explain.title", "Ultra beside your own sync", 0),
@@ -42,12 +42,12 @@ final class UltraChoiceCopyTests: XCTestCase {
         ("ultraOnly.explain.library.vault.iPhone", "Your library and your listening stay on this iPhone.", 0),
         ("ultraOnly.explain.library.vault.iPad", "Your library and your listening stay on this iPad.", 0),
         ("ultraOnly.explain.library.vault.mac", "Your library and your listening stay on this Mac.", 0),
-        ("ultraOnly.explain.sent", "YourPods receives only the episodes you unlock and the podcasts you set to automatic.", 0),
+        ("ultraOnly.explain.sent", "Sillon receives only the episodes you unlock and the podcasts you set to automatic.", 0),
         ("ultraOnly.explain.twoPlaces", "Ultra and your sync do not talk to each other, so you manage two things: your library where you always have, and your automatic podcasts here.", 0),
         ("ultraOnly.explain.removed", "If you remove a podcast in another app, turn off its automatic processing here. Otherwise it keeps using your allowance until this app next syncs.", 0),
         ("ultraOnly.explain.deviceOnly", "Clips in Up Next and your Ultra settings stay on this device.", 0),
-        ("ultraOnly.explain.web", "Your YourPods account also works in the web player, which shows your Ultra episodes and automatic podcasts. It has no library there unless you add podcasts or connect your Nextcloud in its settings.", 0),
-        ("ultraOnly.explain.pro", "Pro's sync features (Up Next, settings, groups and playlists) are part of your subscription. They start working if you move your library to YourPods.", 0),
+        ("ultraOnly.explain.web", "Your Sillon account also works in the web player, which shows your Ultra episodes and automatic podcasts. It has no library there unless you add podcasts or connect your Nextcloud in its settings.", 0),
+        ("ultraOnly.explain.pro", "Pro's sync features (Up Next, settings, groups and playlists) are part of your subscription. They start working if you move your library to Sillon.", 0),
         ("ultraOnly.note.server", "Ultra only: your library stays with %@.", 1),
         ("ultraOnly.note.vault.iPhone", "Ultra only: your library stays on this iPhone.", 0),
         ("ultraOnly.note.vault.iPad", "Ultra only: your library stays on this iPad.", 0),
@@ -55,37 +55,37 @@ final class UltraChoiceCopyTests: XCTestCase {
         ("ultraOnly.note.learnMore", "Learn more", 0),
         ("ultraOnly.note.learnMore.accessibility", "Learn more about Ultra beside your own sync", 0),
         ("ultraOnly.follow.note", "Automatic processing continues until you turn it off here.", 0),
-        ("ultraAccount.header", "YourPods Ultra account", 0),
+        ("ultraAccount.header", "Sillon Ultra account", 0),
         ("ultraAccount.status", "Used for Ultra only", 0),
         ("ultraAccount.signInAgain", "Sign in again to use Ultra", 0),
         ("ultraAccount.signInAgain.title", "Sign in again", 0),
         ("ultraAccount.signInAgain.wrongPassword", "That password did not work. Try again.", 0),
-        ("ultraAccount.move", "Move my library to YourPods", 0),
-        ("ultraAccount.useForUltraOnly", "Use YourPods for Ultra only", 0),
+        ("ultraAccount.move", "Move my library to Sillon", 0),
+        ("ultraAccount.useForUltraOnly", "Use Sillon for Ultra only", 0),
         ("ultraAccount.useForUltraOnly.footer", "Keep your library on your own server or on this device, and use this account for Ultra alone.", 0),
-        ("ultraAccount.back.title", "Use YourPods for Ultra only?", 0),
+        ("ultraAccount.back.title", "Use Sillon for Ultra only?", 0),
         ("ultraAccount.back.syncWith", "Sync with", 0),
         ("ultraAccount.back.thisDevice.iPhone", "This iPhone (no sync)", 0),
         ("ultraAccount.back.thisDevice.iPad", "This iPad (no sync)", 0),
         ("ultraAccount.back.thisDevice.mac", "This Mac (no sync)", 0),
-        ("ultraAccount.back.body", "Podcasts you added while on YourPods are added to %@ at the next sync. Nothing is removed there, so a podcast you removed while on YourPods comes back. What is already in your YourPods account stays there. You can export or delete it in Manage Profiles.", 1),
+        ("ultraAccount.back.body", "Podcasts you added while on Sillon are added to %@ at the next sync. Nothing is removed there, so a podcast you removed while on Sillon comes back. What is already in your Sillon account stays there. You can export or delete it in Manage Profiles.", 1),
         ("ultraAccount.back.confirm", "Use for Ultra Only", 0),
-        ("ultraProfile.activate.title", "Make YourPods your sync?", 0),
-        ("ultraProfile.activate.body", "Your library is copied to your YourPods account and YourPods becomes your sync. Nothing on %@ is changed.", 1),
-        ("ultraProfile.activate.body.vault.iPhone", "Your library is copied to your YourPods account and YourPods becomes your sync. Nothing on this iPhone is lost.", 0),
-        ("ultraProfile.activate.body.vault.iPad", "Your library is copied to your YourPods account and YourPods becomes your sync. Nothing on this iPad is lost.", 0),
-        ("ultraProfile.activate.body.vault.mac", "Your library is copied to your YourPods account and YourPods becomes your sync. Nothing on this Mac is lost.", 0),
+        ("ultraProfile.activate.title", "Make Sillon your sync?", 0),
+        ("ultraProfile.activate.body", "Your library is copied to your Sillon account and Sillon becomes your sync. Nothing on %@ is changed.", 1),
+        ("ultraProfile.activate.body.vault.iPhone", "Your library is copied to your Sillon account and Sillon becomes your sync. Nothing on this iPhone is lost.", 0),
+        ("ultraProfile.activate.body.vault.iPad", "Your library is copied to your Sillon account and Sillon becomes your sync. Nothing on this iPad is lost.", 0),
+        ("ultraProfile.activate.body.vault.mac", "Your library is copied to your Sillon account and Sillon becomes your sync. Nothing on this Mac is lost.", 0),
         ("ultraProfile.activate.confirm", "Move My Library", 0),
-        ("ultraProfile.delete.body", "You will be signed out of this YourPods account, and Ultra stops working on this device. Your subscription is not cancelled.", 0),
+        ("ultraProfile.delete.body", "You will be signed out of this Sillon account, and Ultra stops working on this device. Your subscription is not cancelled.", 0),
         ("ultraPlan.setUp", "Set Up Ultra", 0),
-        ("ultraPlan.setUp.line", "You already have a YourPods account on this device. Choose how to use it with Ultra.", 0),
-        ("ultraPlan.proNeedsLibrary", "Pro's sync features need your library on YourPods. Move your library in Settings to use them.", 0),
-        ("privacy.ultraOnly.header", "YourPods for Ultra only", 0),
+        ("ultraPlan.setUp.line", "You already have a Sillon account on this device. Choose how to use it with Ultra.", 0),
+        ("ultraPlan.proNeedsLibrary", "Pro's sync features need your library on Sillon. Move your library in Settings to use them.", 0),
+        ("privacy.ultraOnly.header", "Sillon for Ultra only", 0),
         ("privacy.ultraOnly.sent.label", "What is sent", 0),
         ("privacy.ultraOnly.sent.detail", "Your email address, the feed address and the episode of each item you send to Ultra, your automatic podcasts, your ratings and which moments you finished.", 0),
         ("privacy.ultraOnly.notSent.label", "What is not sent", 0),
         ("privacy.ultraOnly.notSent.detail", "Your library, your listening positions, Up Next and your settings stay with your own sync or on this device.", 0),
-        ("privacy.purchases.apple", "Apple handles a purchase made in the app and holds your payment and billing details. YourPods never receives them. It receives the purchase record that shows what you bought and whether it is active.", 0),
+        ("privacy.purchases.apple", "Apple handles a purchase made in the app and holds your payment and billing details. Sillon never receives them. It receives the purchase record that shows what you bought and whether it is active.", 0),
     ]
 
     // MARK: - The catalog
@@ -160,18 +160,18 @@ final class UltraChoiceCopyTests: XCTestCase {
         return forbidden.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)).flatMap { Range($0.range, in: text).map { String(text[$0]) } }
     }
 
-    /// No English value contains a forbidden word, none names "YourPods Sync" (open decision 2; checked in the exact case the product has,
-    /// because "Switch back to YourPods sync" means syncing with YourPods, not the free tier), and "allowance" is in the one string that
-    /// says what keeps using it. No translation names "YourPods Sync" either.
+    /// No English value contains a forbidden word, none names "Sillon Sync" (open decision 2; checked in the exact case the product has,
+    /// because "Switch back to Sillon sync" means syncing with YourPods, not the free tier), and "allowance" is in the one string that
+    /// says what keeps using it. No translation names "Sillon Sync" either.
     func test_theEnglish_keepsThePublicLanguageRules() throws {
         let strings = try Self.catalogStrings()
         for row in Self.rows {
             XCTAssertNil(try Self.forbiddenWord(in: row.english), "\(row.key): \(row.english)")
-            XCTAssertFalse(row.english.contains("YourPods Sync"), "\(row.key) names the product 'YourPods Sync': \(row.english)")
+            XCTAssertFalse(row.english.contains("Sillon Sync"), "\(row.key) names the product 'Sillon Sync': \(row.english)")
             guard let entry = strings[row.key] as? [String: Any] else { continue }
             for language in Self.shippedLocales {
                 let value = Self.unit(entry, language).value ?? ""
-                XCTAssertFalse(value.contains("YourPods Sync"), "\(row.key) (\(language)) names the product 'YourPods Sync': \(value)")
+                XCTAssertFalse(value.contains("Sillon Sync"), "\(row.key) (\(language)) names the product 'Sillon Sync': \(value)")
             }
         }
         let removed = try XCTUnwrap(Self.rows.first { $0.key == "ultraOnly.explain.removed" })
@@ -185,7 +185,7 @@ final class UltraChoiceCopyTests: XCTestCase {
             XCTAssertNotNil(try Self.forbiddenWord(in: planted), planted)
         }
         for fine in ["downloads", "Upgrade", "already", "readable", "badge", "padding", "Ultra beside your own sync", "Your allowance",
-                     "Switch back to YourPods sync", "Nothing is removed there", "a podcast", "friendly", "tends"] {
+                     "Switch back to Sillon sync", "Nothing is removed there", "a podcast", "friendly", "tends"] {
             XCTAssertNil(try Self.forbiddenWord(in: fine), fine)
         }
     }
@@ -246,7 +246,7 @@ final class UltraChoiceCopyTests: XCTestCase {
     /// Folge, French vous, Dutch je.
     func test_everyTranslation_keepsTheProductNamesAndItsRegister() throws {
         let strings = try Self.catalogStrings()
-        let names = try ["YourPods", "Ultra", "Nextcloud", "Pro"].map { (text: $0, regex: try NSRegularExpression(pattern: "\\b\($0)\\b")) }
+        let names = try ["Sillon", "Ultra", "Nextcloud", "Pro"].map { (text: $0, regex: try NSRegularExpression(pattern: "\\b\($0)\\b")) }
         var compared = 0
         for row in Self.rows {
             guard let entry = strings[row.key] as? [String: Any] else { continue }

@@ -8,7 +8,7 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.asecretcompany.yourpods</string>
+		<string>group.com.ari1008.sillon</string>
 	</array>
 </dict>
 </plist>

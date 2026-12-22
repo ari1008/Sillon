@@ -34,7 +34,8 @@ struct DownloadedRecordRow: View {
     }
 
     var body: some View {
-        Button(action: onPlay) {
+        // En trois morceaux : d'un seul tenant, l'expression dépasse ce que le compilateur de Xcode 27.3 sait vérifier.
+        let row = Button(action: onPlay) {
             HStack(spacing: 12) {
                 CachedAsyncImage(url: URL(string: record.artworkUrl ?? "")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
@@ -93,31 +94,40 @@ struct DownloadedRecordRow: View {
             isDownloaded: true,
             sizeOnDisk: sizeLabel
         ))
-        .accessibilityAddTraits(isPlaying ? [.isSelected, .startsMediaSession] : .startsMediaSession)
-        .accessibilityAction(named: "Play Next", onPlayNext)
-        .accessibilityAction(named: "Add to Queue", onAddToQueue)
-        .accessibilityActions {
-            if let onAddToPlaylist {
-                Button("Add to Playlist", action: onAddToPlaylist)
+        let traits: AccessibilityTraits = isPlaying ? [.isSelected, .startsMediaSession] : .startsMediaSession
+        let queueable = row
+            .accessibilityAddTraits(traits)
+            .accessibilityAction(named: "Play Next", onPlayNext)
+            .accessibilityAction(named: "Add to Queue", onAddToQueue)
+            .accessibilityActions { playlistAction }
+        queueable
+            .accessibilityAction(named: "Mark as Played", onMarkPlayed)
+            .accessibilityAction(named: "Episode Details", onDetails)
+            .accessibilityAction(named: "Delete Download", onDelete)
+            .contextMenu { menu }
+            .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                Button(role: .destructive, action: onDelete) { Label("Delete", systemImage: "trash") }
             }
+    }
+
+    @ViewBuilder
+    private var playlistAction: some View {
+        if let onAddToPlaylist {
+            Button("Add to Playlist", action: onAddToPlaylist)
         }
-        .accessibilityAction(named: "Mark as Played", onMarkPlayed)
-        .accessibilityAction(named: "Episode Details", onDetails)
-        .accessibilityAction(named: "Delete Download", onDelete)
-        .contextMenu {
-            Button(action: onPlay) { Label("Play", systemImage: "play.fill") }
-            Button(action: onPlayNext) { Label("Play Next", systemImage: "text.insert") }
-            Button(action: onAddToQueue) { Label("Add to Queue", systemImage: "text.append") }
-            if let onAddToPlaylist {
-                Button(action: onAddToPlaylist) { Label("Add to Playlist…", systemImage: "text.badge.plus") }
-            }
-            Button(action: onMarkPlayed) { Label("Mark as Played", systemImage: "checkmark.circle") }
-            Button(action: onDetails) { Label("Episode Details", systemImage: "info.circle") }
-            Button(role: .destructive, action: onDelete) { Label("Delete Download", systemImage: "trash") }
+    }
+
+    @ViewBuilder
+    private var menu: some View {
+        Button(action: onPlay) { Label("Play", systemImage: "play.fill") }
+        Button(action: onPlayNext) { Label("Play Next", systemImage: "text.insert") }
+        Button(action: onAddToQueue) { Label("Add to Queue", systemImage: "text.append") }
+        if let onAddToPlaylist {
+            Button(action: onAddToPlaylist) { Label("Add to Playlist…", systemImage: "text.badge.plus") }
         }
-        .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            Button(role: .destructive, action: onDelete) { Label("Delete", systemImage: "trash") }
-        }
+        Button(action: onMarkPlayed) { Label("Mark as Played", systemImage: "checkmark.circle") }
+        Button(action: onDetails) { Label("Episode Details", systemImage: "info.circle") }
+        Button(role: .destructive, action: onDelete) { Label("Delete Download", systemImage: "trash") }
     }
 }
 

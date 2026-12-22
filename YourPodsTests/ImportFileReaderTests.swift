@@ -150,7 +150,7 @@ final class ImportFileReaderTests: XCTestCase {
         let container = "/var/mobile/Containers/Data/Application/X"
         let documents = URL(fileURLWithPath: "\(container)/Documents")
         let temporary = URL(fileURLWithPath: "\(container)/tmp", isDirectory: true)
-        let bundle = "com.asecretcompany.yourpods"
+        let bundle = "com.ari1008.sillon"
         let cases: [(String, Bool)] = [
             ("\(container)/Documents/Inbox/subs.opml", true),
             ("\(container)/tmp/\(bundle)-Inbox/subs.opml", true),

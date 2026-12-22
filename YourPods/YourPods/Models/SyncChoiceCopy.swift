@@ -85,7 +85,7 @@ enum SyncChoiceCopy {
         defaultValue: "Sync to other devices",
         comment: "Choice button on the first setup screen: sync the podcast library to the listener's other devices. The next screen asks which sync service.")
     static let syncLine = LocalizedStringResource("syncChoice.sync.line",
-        defaultValue: "YourPods, Nextcloud, gpodder.net or any gPodder server.",
+        defaultValue: "Sillon, Nextcloud, gpodder.net or any gPodder server.",
         comment: "Explanation under 'Sync to other devices': the sync services the listener can choose next. YourPods, Nextcloud, gpodder.net and gPodder are product names and are never translated.")
 
     // MARK: Screen 2b
@@ -98,7 +98,7 @@ enum SyncChoiceCopy {
         comment: "Under 'How do you want to sync?'. Reassures that the choice can be changed later in the app's Settings.")
 
     static let yourPodsTitle = LocalizedStringResource("syncChoice.yourpods.title",
-        defaultValue: "Sync with YourPods",
+        defaultValue: "Sync with Sillon",
         comment: "Choice button: sync the library through YourPods' own sync service. 'YourPods' is the product name and is never translated.")
     static let yourPodsLine = LocalizedStringResource("syncChoice.yourpods.line",
         defaultValue: "Our private sync service, on all your devices.",
@@ -132,7 +132,7 @@ enum SyncChoiceCopy {
     // MARK: - Screen 3a: YourPods
 
     static let yourPodsCardTitle = LocalizedStringResource("syncChoice.yourpods.cardTitle",
-        defaultValue: "YourPods Sync",
+        defaultValue: "Sillon Sync",
         comment: "Title of the screen that explains YourPods' sync service and its two tiers. Product name; keep 'YourPods' untranslated and translate 'Sync' only if the app's other screens do.")
     static let yourPodsCardLine = LocalizedStringResource("syncChoice.yourpods.cardLine",
         defaultValue: "One account, every device. Just an email and password. No analytics, no tracking.",
@@ -160,7 +160,7 @@ enum SyncChoiceCopy {
         defaultValue: "Included with your purchase",
         comment: "Price line of the Sync tier when this listener already has sync.")
     static let syncTierBody = LocalizedStringResource("syncChoice.tier.sync.body",
-        defaultValue: "A YourPods account syncs your subscriptions and listen positions. It's included with the one-time Sync Unlock: no yearly fee, no subscription.",
+        defaultValue: "A Sillon account syncs your subscriptions and listen positions. It's included with the one-time Sync Unlock: no yearly fee, no subscription.",
         comment: "Description of the Sync tier. Must not suggest the account is free of charge: it comes with the one-time Sync Unlock purchase. Translate the purchase's name with the glossary form the app already uses for it everywhere else (de Sync-Freischaltung, es desbloqueo de sincronización, fr déblocage de la synchronisation, it sblocco della sincronizzazione, nl syncontgrendeling).")
     static let syncTierButton = LocalizedStringResource("syncChoice.tier.sync.button",
         defaultValue: "Start with Sync",
@@ -242,7 +242,7 @@ enum SyncChoiceCopy {
         ProFeature(id: "bridge", symbol: "arrow.left.arrow.right",
             title: LocalizedStringResource("syncChoice.pro.feature.bridge.title", defaultValue: "gPodder bridge",
                 comment: "Pro feature: keeps a Nextcloud gPodder Sync server in step with the YourPods account. 'gPodder' is a product name."),
-            line: LocalizedStringResource("syncChoice.pro.feature.bridge.line", defaultValue: "Connect your Nextcloud gPodder Sync server to your YourPods account.",
+            line: LocalizedStringResource("syncChoice.pro.feature.bridge.line", defaultValue: "Connect your Nextcloud gPodder Sync server to your Sillon account.",
                 comment: "Line under the Pro feature 'gPodder bridge'. 'Nextcloud gPodder Sync' is a product name and is never translated."),
             onCard: false),
         ProFeature(id: "proxy", symbol: "shield.lefthalf.filled",
@@ -259,7 +259,7 @@ enum SyncChoiceCopy {
             // Off the Pro card; the Pro sheet still lists it.
             onCard: false),
         ProFeature(id: "support", symbol: "heart",
-            title: LocalizedStringResource("syncChoice.pro.feature.support.title", defaultValue: "Support YourPods",
+            title: LocalizedStringResource("syncChoice.pro.feature.support.title", defaultValue: "Support Sillon",
                 comment: "Pro row: subscribing funds the app's development."),
             line: LocalizedStringResource("syncChoice.pro.feature.support.line", defaultValue: "Built independently and funded by listeners. No ads, no tracking.",
                 comment: "Line under 'Support YourPods'. 'No ads' means the app shows none; it does not claim to remove ads inside episodes."),

@@ -225,7 +225,7 @@ enum EpisodeExportCopy {
 
     static var folderAlertMessage: String {
         String(localized: "export.error.folderUnreachable",
-               defaultValue: "YourPods can’t reach your export folder. Choose it again, or use Export… instead.",
+               defaultValue: "Sillon can’t reach your export folder. Choose it again, or use Export… instead.",
                comment: "Message of the alert shown when the chosen export folder cannot be reached. The alert's buttons are Choose Folder…, Export… and Cancel.")
     }
 
@@ -250,7 +250,7 @@ enum EpisodeExportCopy {
         case .device:
             return TranscriptDeviceCopy.generatedSource(device)
         case .ultra:
-            return "YourPods Ultra"   // a product name, never translated
+            return "Sillon Ultra"   // a product name, never translated
         }
     }
 
@@ -329,7 +329,7 @@ enum EpisodeExportCopy {
                                   comment: "Detail line of the Transcript row when this device generated the transcript.")
                     #endif
                 case .ultra:
-                    return String(localized: "export.detail.transcriptUltra", defaultValue: "Transcript (YourPods Ultra)",
+                    return String(localized: "export.detail.transcriptUltra", defaultValue: "Transcript (Sillon Ultra)",
                                   comment: "Detail line of the Transcript row when the transcript comes from YourPods Ultra. 'YourPods Ultra' is a product name: keep it untranslated.")
                 }
             },

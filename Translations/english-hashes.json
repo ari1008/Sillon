@@ -1,7 +1,7 @@
 {
  "YourPods/YourPods/InfoPlist.xcstrings": {
   "CFBundleDisplayName": {
-   "english": "4079b331e0e57651",
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -11,7 +11,7 @@
    ]
   },
   "CFBundleName": {
-   "english": "4079b331e0e57651",
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -172,6 +172,16 @@
     "nl"
    ]
   },
+  "Add YourPods Sync": {
+   "english": "a97e9935632609f4",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Another Transcript Is Being Generated": {
    "english": "a7f8aba049faf2d6",
    "languages": [
@@ -184,6 +194,16 @@
   },
   "Auto-hid %lld unplayed episodes. You can restore them from each podcast's detail page or from Settings \u2192 Auto-Hidden Episodes.": {
    "english": "7c1faf7ab16b7b93",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Background refresh runs only while YourPods is open.": {
+   "english": "6b4b2fec0cdef1ee",
    "languages": [
     "de",
     "es",
@@ -222,6 +242,16 @@
     "nl"
    ]
   },
+  "Continue with YourPods Free": {
+   "english": "c4e5b4b125800a07",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Controls AirPods double/triple-tap and lock screen previous/next. Skip durations use your Playback settings above (%llds back, %llds forward), unless a show has its own.": {
    "english": "b38ac9a8ff1ef2e5",
    "languages": [
@@ -232,8 +262,68 @@
     "nl"
    ]
   },
+  "Create YourPods Sync Account": {
+   "english": "fed077495d3a4277",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Create a YourPods Sync Account": {
+   "english": "9e52492bb1d5eb84",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Create a free account to sync subscriptions and listen positions across devices \u2014 hosted by YourPods.": {
+   "english": "c43c05b766d80f33",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Don't show YourPods Pro suggestion again": {
+   "english": "d59d3b0a9321bc7d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Double-tap to permanently delete your YourPods Sync account and all data": {
+   "english": "b7ad6b74dddaa298",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Download Episode Again": {
    "english": "0b7762f8c36c2ec3",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Enter your YourPods Sync account credentials.": {
+   "english": "d4bac9eea6177c3c",
    "languages": [
     "de",
     "es",
@@ -312,6 +402,46 @@
     "nl"
    ]
   },
+  "Hides the YourPods Pro upgrade row in Settings": {
+   "english": "f02a981768c31283",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "How long chapters and transcripts are kept before YourPods checks for a newer copy. A saved copy is still used when you're offline.": {
+   "english": "10be5847a86a6602",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "If you use a third-party gPodder-compatible service (e.g. gpodder.net), your subscription and playback data is handled by that service under its own privacy policy. YourPods does not receive or store any data from third-party sync accounts.": {
+   "english": "6aa9b36aee28f644",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Import ${links} into YourPods": {
+   "english": "2c37d0bdfeed3f5a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Installing Speech Language": {
    "english": "118cb4f3a52f8237",
    "languages": [
@@ -324,6 +454,26 @@
   },
   "Last": {
    "english": "eb970eb0951c6cde",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Learn exactly what data YourPods collects in each mode.": {
+   "english": "53e90fe5362e0194",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Learn more about account types on the YourPods website": {
+   "english": "656d751e9eaf98cb",
    "languages": [
     "de",
     "es",
@@ -384,6 +534,66 @@
   },
   "Note at %@: %@": {
    "english": "799711a382c5a789",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open ${podcast} in YourPods": {
+   "english": "c116e37604619b3a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open YourPods shortcuts in the Shortcuts app": {
+   "english": "64ad0f2e7873aa19",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open a podcast's page in YourPods.": {
+   "english": "2c8bce3416582ae1",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open my queue in YourPods": {
+   "english": "0861d7f6d595f2ae",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open the Up Next queue in YourPods.": {
+   "english": "8a8e2592a2af4d19",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Permanently deletes your YourPods Sync account and all data": {
+   "english": "e5b1a2d7cd98b9d6",
    "languages": [
     "de",
     "es",
@@ -472,6 +682,16 @@
     "nl"
    ]
   },
+  "Review a list of podcast links in YourPods, then add the ones you want.": {
+   "english": "48e115d692e3a637",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Show All %lld Results": {
    "english": "d7e2e4ea1f2d85d0",
    "languages": [
@@ -512,6 +732,16 @@
     "nl"
    ]
   },
+  "Sign In to YourPods Sync": {
+   "english": "5bbf9fb4fb2eeb9b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Skip back %lld seconds": {
    "english": "5202c27a0c16d1e3",
    "languages": [
@@ -534,6 +764,56 @@
   },
   "Speech Recognition Is Unavailable": {
    "english": "c3600bcadc3db3b1",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Subscribe to YourPods Pro": {
+   "english": "4ce6bca283a54f01",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Sync included with your YourPods account": {
+   "english": "648ebe1929b4e3f6",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "The screen YourPods opens to on launch": {
+   "english": "ae2dfd5b6966eb91",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "The third-party service's privacy policy applies \u2014 YourPods itself stores nothing from these accounts.": {
+   "english": "7a45706cbae1dd56",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "This frees up %@. These downloads have no episode details YourPods can find, so they can't be played from this list.": {
+   "english": "ef8fe193e5313cbc",
    "languages": [
     "de",
     "es",
@@ -584,6 +864,16 @@
   },
   "This will mark the %lld unplayed episodes as fully played and sync to the server. You can reverse this with Undo.": {
    "english": "6957e300e7dd0e21",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "This will permanently delete your YourPods Sync account and all synced data \u2014 subscriptions, playback history, and any other data stored on the server. This cannot be undone.": {
+   "english": "b126942c70507e11",
    "languages": [
     "de",
     "es",
@@ -692,6 +982,16 @@
     "nl"
    ]
   },
+  "Unlike Delete Profile (which only disconnects this device), deleting your account permanently removes your YourPods Sync account and all data from the server. This cannot be undone.": {
+   "english": "6d59229a56e382b3",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Unplayed episodes older than %lld days will be auto-hidden for this podcast.": {
    "english": "b4bf02362bd7e393",
    "languages": [
@@ -713,7 +1013,37 @@
    ]
   },
   "Upload your %lld subscriptions and listening history to YourPods Sync?": {
-   "english": "19df25dc7099a559",
+   "english": "5cc200f904595f47",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Use YourPods": {
+   "english": "1082627d9defad12",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Use gPodder or Nextcloud? You can still subscribe to help keep YourPods going.": {
+   "english": "11dabb7cce085d5f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "View account types on the YourPods website": {
+   "english": "c1de44ed74693931",
    "languages": [
     "de",
     "es",
@@ -732,8 +1062,198 @@
     "nl"
    ]
   },
+  "Welcome to YourPods": {
+   "english": "03b58970c32ba0b6",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "What data does YourPods Sync collect?": {
+   "english": "76b1038c7aed704f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "When adding a new podcast, hide all but the %lld most recent episodes. Unhide anytime via Show Hidden in the podcast detail.": {
    "english": "4ef460591c68fa3f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "When enabled, YourPods removes known tracking redirects from episode URLs before playback. Your device connects directly to the audio host.": {
+   "english": "afeaf9d2646b577d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "When you create a YourPods Sync account, we collect and store only the minimum data necessary for sync functionality:": {
+   "english": "cb4055841fc25b6a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "With a YourPods Sync Account": {
+   "english": "852b859ddd1f93e9",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Your listening stats will appear here once you've synced with YourPods Sync.": {
+   "english": "fae7b9edc37e0f4b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Your local podcasts and listening history will be migrated to YourPods Sync.": {
+   "english": "3f9748c3d2a2d54d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Your subscription directly funds development, keeps the servers running, and ensures YourPods stays independent and open source.": {
+   "english": "39302fb5d202aab9",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods": {
+   "english": "2219bcfd18912bde",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Cloud": {
+   "english": "58d073a698b52ddb",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Free Sync": {
+   "english": "79c80381eac6616d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Pro": {
+   "english": "148097da056b3a81",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Support": {
+   "english": "14c309278c79f477",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Sync": {
+   "english": "1548a50bde20336b",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods Sync \u00b7 %@": {
+   "english": "ea5a2990b55ab501",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods adds actions to the Shortcuts app \u2014 playback controls, downloads, bookmarks, and building blocks like Get Current Episode that return values you can use in your own automations.": {
+   "english": "edc702545867da82",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods app icon": {
+   "english": "bf91e7c454062314",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods collects no data when used without a YourPods Sync account. In Vault Mode, everything stays on your device \u2014 nothing is sent anywhere.": {
+   "english": "7478e4c5180c33dd",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods is written in English. We use AI as part of the development process to translate it into other languages, so some wording might be a bit off.": {
+   "english": "dcf86a8afa5c66b4",
    "languages": [
     "de",
     "es",
@@ -2223,7 +2743,7 @@
    ]
   },
   "account.auth.notSignedIn": {
-   "english": "e3d6a5b3002cf0da",
+   "english": "b28403a3e3f0eeac",
    "languages": [
     "de",
     "es",
@@ -2233,17 +2753,7 @@
    ]
   },
   "account.auth.unavailableInBuild": {
-   "english": "cf56cd5a3c2911f3",
-   "languages": [
-    "de",
-    "es",
-    "fr",
-    "it",
-    "nl"
-   ]
-  },
-  "account.auth.weakPassword": {
-   "english": "5338a841673a7244",
+   "english": "6ddc293ecbcbd84c",
    "languages": [
     "de",
     "es",
@@ -2333,7 +2843,7 @@
    ]
   },
   "account.error.notConnected": {
-   "english": "3bb70b32e9959581",
+   "english": "b4efaeec5a779bc8",
    "languages": [
     "de",
     "es",
@@ -2473,7 +2983,7 @@
    ]
   },
   "agentAccess.accountRequirement": {
-   "english": "a48212ede9be9789",
+   "english": "179f1b371afa121b",
    "languages": [
     "de",
     "es",
@@ -2533,7 +3043,7 @@
    ]
   },
   "agentAccess.configuration.copyFailed.message": {
-   "english": "2b1860f86afe1977",
+   "english": "854eb447f3688418",
    "languages": [
     "de",
     "es",
@@ -2593,7 +3103,7 @@
    ]
   },
   "agentAccess.configuration.regenerate": {
-   "english": "f4773c3a2eac5f22",
+   "english": "b67e4e3a5ceef019",
    "languages": [
     "de",
     "es",
@@ -2713,7 +3223,7 @@
    ]
   },
   "agentAccess.disabledDetail": {
-   "english": "b1d69a2116016451",
+   "english": "8f93e7246d323eae",
    "languages": [
     "de",
     "es",
@@ -4203,7 +4713,7 @@
    ]
   },
   "everywhere.carPlay.other": {
-   "english": "73ebb4b4b18fd5d8",
+   "english": "df92e398a6a34833",
    "languages": [
     "de",
     "es",
@@ -4323,7 +4833,7 @@
    ]
   },
   "everywhere.visual.devices": {
-   "english": "d4c5779a161bc7d9",
+   "english": "dfdd9394e486e672",
    "languages": [
     "de",
     "es",
@@ -4333,7 +4843,7 @@
    ]
   },
   "everywhere.visual.devices.withMac": {
-   "english": "6cb9494a904d2806",
+   "english": "403af1ed93c82932",
    "languages": [
     "de",
     "es",
@@ -4353,7 +4863,7 @@
    ]
   },
   "everywhere.watch.other": {
-   "english": "8227c39b1178e82c",
+   "english": "2151bdd73bd8c90f",
    "languages": [
     "de",
     "es",
@@ -4493,7 +5003,7 @@
    ]
   },
   "export.detail.transcriptUltra": {
-   "english": "64e7f7b96c176410",
+   "english": "09b0220560fe5247",
    "languages": [
     "de",
     "es",
@@ -4513,7 +5023,7 @@
    ]
   },
   "export.error.folderUnreachable": {
-   "english": "391bd0f2150e5b8b",
+   "english": "775db458d3e3ebea",
    "languages": [
     "de",
     "es",
@@ -4563,7 +5073,7 @@
    ]
   },
   "export.note.aiNote": {
-   "english": "e63052d9ca71d04e",
+   "english": "eb2179cfab54e007",
    "languages": [
     "de",
     "es",
@@ -4613,7 +5123,7 @@
    ]
   },
   "export.note.openIn": {
-   "english": "6d9d6129b954f850",
+   "english": "a67eef2138b62d24",
    "languages": [
     "de",
     "es",
@@ -4653,7 +5163,7 @@
    ]
   },
   "export.note.sourceUltra": {
-   "english": "61fff2da19d0915a",
+   "english": "f2d23647991a7bce",
    "languages": [
     "de",
     "es",
@@ -4813,7 +5323,7 @@
    ]
   },
   "export.settings.footer": {
-   "english": "62252c98aff533aa",
+   "english": "fb21a6415e62b166",
    "languages": [
     "de",
     "es",
@@ -5144,6 +5654,16 @@
   },
   "format.speed.rate": {
    "english": "ac525f5b3b728b71",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "gPodder and Nextcloud don't sync your Up Next queue between devices \u2014 only YourPods Pro syncs it across your devices and the web. Vault Mode, the local profile with no account, keeps Up Next on this device. Your listening progress still syncs with any sync account.": {
+   "english": "3e2807a9bb2259d8",
    "languages": [
     "de",
     "es",
@@ -5563,7 +6083,7 @@
    ]
   },
   "getStarted.ultra.note.iPad": {
-   "english": "b3353ad43cbc40cf",
+   "english": "5d882629f5d0d96a",
    "languages": [
     "de",
     "es",
@@ -5573,7 +6093,7 @@
    ]
   },
   "getStarted.ultra.note.iPhone": {
-   "english": "6bbc85dd20a374d9",
+   "english": "c197652cf7974879",
    "languages": [
     "de",
     "es",
@@ -5583,7 +6103,7 @@
    ]
   },
   "getStarted.ultra.note.mac": {
-   "english": "db77ae29120d13ed",
+   "english": "f8ecdb556612c862",
    "languages": [
     "de",
     "es",
@@ -6943,7 +7463,7 @@
    ]
   },
   "mac.playback.pauseDuringCalls.explanation": {
-   "english": "30b325111cb340f5",
+   "english": "fdee07990e90326f",
    "languages": [
     "de",
     "es",
@@ -7013,7 +7533,7 @@
    ]
   },
   "macUnlock.description": {
-   "english": "19f8389924611b10",
+   "english": "2ae6dea1f4caa6e5",
    "languages": [
     "de",
     "es",
@@ -7073,7 +7593,7 @@
    ]
   },
   "macUnlock.purchasePrivacy": {
-   "english": "1004b72f8ee7a174",
+   "english": "0b5dcaf40b42bbc9",
    "languages": [
     "de",
     "es",
@@ -7133,7 +7653,7 @@
    ]
   },
   "macUnlock.separate": {
-   "english": "567d1f6a19975e92",
+   "english": "2ea9004279746913",
    "languages": [
     "de",
     "es",
@@ -7273,7 +7793,7 @@
    ]
   },
   "menuBar.discovery.noShortcut": {
-   "english": "e1ffb58c623eb1c5",
+   "english": "baf52bdae4defa94",
    "languages": [
     "de",
     "es",
@@ -7283,7 +7803,7 @@
    ]
   },
   "menuBar.discovery.shortcut": {
-   "english": "9071ac0936cb0916",
+   "english": "18b1c423b4c88cac",
    "languages": [
     "de",
     "es",
@@ -7373,7 +7893,7 @@
    ]
   },
   "menuBar.loginHint": {
-   "english": "42a43881df0dd6a8",
+   "english": "0aeb4b1e6f75dac7",
    "languages": [
     "de",
     "es",
@@ -7383,7 +7903,7 @@
    ]
   },
   "menuBar.loginNeedsApproval": {
-   "english": "28b7f43c8a8cca04",
+   "english": "f813433fad14e091",
    "languages": [
     "de",
     "es",
@@ -7403,7 +7923,7 @@
    ]
   },
   "menuBar.loginOpenSettingsHint": {
-   "english": "0e49d1277b76e4b7",
+   "english": "11602f8d49ad4b02",
    "languages": [
     "de",
     "es",
@@ -7603,7 +8123,7 @@
    ]
   },
   "menuBar.showHint": {
-   "english": "e9fd9953bf6e8061",
+   "english": "d8bbfde3b1c4b6dd",
    "languages": [
     "de",
     "es",
@@ -7993,7 +8513,7 @@
    ]
   },
   "plans.doNotShow.hint": {
-   "english": "4b316021a38e27fa",
+   "english": "f20042236b1a0697",
    "languages": [
     "de",
     "es",
@@ -8003,7 +8523,7 @@
    ]
   },
   "plans.restoreBySigningIn": {
-   "english": "c0991425c5b7cb81",
+   "english": "cd03b6c45146bf18",
    "languages": [
     "de",
     "es",
@@ -8013,7 +8533,7 @@
    ]
   },
   "plans.row.hint": {
-   "english": "e5548a87a9ab5272",
+   "english": "3eb44075564fb0d7",
    "languages": [
     "de",
     "es",
@@ -8023,7 +8543,7 @@
    ]
   },
   "plans.row.title": {
-   "english": "a37521647c91ccdc",
+   "english": "cc78eae51a98a9df",
    "languages": [
     "de",
     "es",
@@ -8033,7 +8553,7 @@
    ]
   },
   "plans.title": {
-   "english": "dab06c014cad0713",
+   "english": "a441e557d77b2ae2",
    "languages": [
     "de",
     "es",
@@ -8043,7 +8563,7 @@
    ]
   },
   "plans.ultra.aiDisclosure": {
-   "english": "7e5fa5f2f0a387fa",
+   "english": "8ad4c65f739c5985",
    "languages": [
     "de",
     "es",
@@ -8073,7 +8593,7 @@
    ]
   },
   "plans.ultra.get.hint": {
-   "english": "9de85a4f4db5de89",
+   "english": "f7cb430db94481bb",
    "languages": [
     "de",
     "es",
@@ -8103,7 +8623,7 @@
    ]
   },
   "plans.ultra.notYet": {
-   "english": "19675958bf2c630b",
+   "english": "4fff607c0ff16479",
    "languages": [
     "de",
     "es",
@@ -8413,7 +8933,7 @@
    ]
   },
   "privacy.favorites.detail": {
-   "english": "5cd3cecf5d0246fa",
+   "english": "98e6bdc92e387d7f",
    "languages": [
     "de",
     "es",
@@ -8433,7 +8953,7 @@
    ]
   },
   "privacy.import.apple": {
-   "english": "77764cf23523a357",
+   "english": "c092fd4eb935da2b",
    "languages": [
     "de",
     "es",
@@ -8493,7 +9013,7 @@
    ]
   },
   "privacy.playlists.detail": {
-   "english": "a746aad1a2d88fef",
+   "english": "e3585969303fa58f",
    "languages": [
     "de",
     "es",
@@ -8513,7 +9033,7 @@
    ]
   },
   "privacy.purchases.apple": {
-   "english": "1a5b2e16eff3b7af",
+   "english": "416175fc740d3351",
    "languages": [
     "de",
     "es",
@@ -8523,7 +9043,7 @@
    ]
   },
   "privacy.purchases.identity": {
-   "english": "a18a2754d610d3aa",
+   "english": "5b21513107db45d1",
    "languages": [
     "de",
     "es",
@@ -8543,7 +9063,7 @@
    ]
   },
   "privacy.purchases.receipt": {
-   "english": "cd628171316f175a",
+   "english": "cb3ea19714a09923",
    "languages": [
     "de",
     "es",
@@ -8583,7 +9103,7 @@
    ]
   },
   "privacy.transcripts.body": {
-   "english": "aee30d2e2e5b1bf9",
+   "english": "9be3c18c3dd72f31",
    "languages": [
     "de",
     "es",
@@ -8613,7 +9133,7 @@
    ]
   },
   "privacy.ultraOnly.header": {
-   "english": "89e86347a8bfc49b",
+   "english": "f72febdc54cf61bd",
    "languages": [
     "de",
     "es",
@@ -8663,7 +9183,7 @@
    ]
   },
   "privacy.ultraShowcase.detail": {
-   "english": "2ad49a0d38ed5bf8",
+   "english": "ded1d3c471be9ed1",
    "languages": [
     "de",
     "es",
@@ -8683,7 +9203,7 @@
    ]
   },
   "privacy.whatsNew.detail": {
-   "english": "e67ec7512f3dee00",
+   "english": "2d1a6b97bb86d52e",
    "languages": [
     "de",
     "es",
@@ -8733,7 +9253,7 @@
    ]
   },
   "proSheet.needsAccount": {
-   "english": "178fcb764f3fe46f",
+   "english": "5d5acbb62753cce9",
    "languages": [
     "de",
     "es",
@@ -8753,7 +9273,7 @@
    ]
   },
   "proSheet.restoreBySigningIn": {
-   "english": "c081b7d54ff79116",
+   "english": "5978fcb30b44a899",
    "languages": [
     "de",
     "es",
@@ -8773,7 +9293,7 @@
    ]
   },
   "proSheet.switchAccount": {
-   "english": "9d27d19926ce262f",
+   "english": "6ce9a47e31cfe449",
    "languages": [
     "de",
     "es",
@@ -9503,7 +10023,7 @@
    ]
   },
   "settings.notifications.denied": {
-   "english": "e53925fa8470a89b",
+   "english": "4cd718700251f32c",
    "languages": [
     "de",
     "es",
@@ -9513,7 +10033,7 @@
    ]
   },
   "settings.notifications.openHint": {
-   "english": "08791ae6578863e8",
+   "english": "bc43a04726b0d0a0",
    "languages": [
     "de",
     "es",
@@ -9773,7 +10293,7 @@
    ]
   },
   "settings.tips.footer.nextLaunch": {
-   "english": "8112f9258302a79e",
+   "english": "3401e0cd40936866",
    "languages": [
     "de",
     "es",
@@ -9973,7 +10493,7 @@
    ]
   },
   "share.privateFeed.message": {
-   "english": "8e46f7d1004b5c85",
+   "english": "7f2e8f40eccbca21",
    "languages": [
     "de",
     "es",
@@ -10133,7 +10653,7 @@
    ]
   },
   "siri.error.notReady": {
-   "english": "c78e1147fc0050d8",
+   "english": "e50fd66fec7c57d6",
    "languages": [
     "de",
     "es",
@@ -10153,7 +10673,7 @@
    ]
   },
   "siri.import.opening": {
-   "english": "0bb66b99f980baf6",
+   "english": "8bad9b6b93202684",
    "languages": [
     "de",
     "es",
@@ -10453,7 +10973,7 @@
    ]
   },
   "siri.share.privateFeed": {
-   "english": "8e46f7d1004b5c85",
+   "english": "7f2e8f40eccbca21",
    "languages": [
     "de",
     "es",
@@ -10503,7 +11023,7 @@
    ]
   },
   "siri.stats.notReady": {
-   "english": "f2ff0c82699a66e7",
+   "english": "c4cfb95f79c55828",
    "languages": [
     "de",
     "es",
@@ -10643,7 +11163,7 @@
    ]
   },
   "stats.error.requiresAccount": {
-   "english": "0de8e54c65c0d74c",
+   "english": "14b9f363a9ce8d64",
    "languages": [
     "de",
     "es",
@@ -10743,7 +11263,7 @@
    ]
   },
   "subscription.error.sessionNotConfirmed": {
-   "english": "a2c8fcf3475c5860",
+   "english": "f1c5eefe25f7f688",
    "languages": [
     "de",
     "es",
@@ -10853,7 +11373,7 @@
    ]
   },
   "sync.conflict.side.service.a11y": {
-   "english": "4079b331e0e57651",
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -10943,7 +11463,7 @@
    ]
   },
   "sync.conflict.useService.a11y": {
-   "english": "9d225781924d35b0",
+   "english": "49e6899ff16bedb8",
    "languages": [
     "de",
     "es",
@@ -11123,7 +11643,7 @@
    ]
   },
   "syncChoice.pro.feature.bridge.line": {
-   "english": "70858e3e3a991a7d",
+   "english": "2560ea559fa2342a",
    "languages": [
     "de",
     "es",
@@ -11233,7 +11753,7 @@
    ]
   },
   "syncChoice.pro.feature.support.title": {
-   "english": "b084fa64b757f6b2",
+   "english": "924109f260bfcc7a",
    "languages": [
     "de",
     "es",
@@ -11343,7 +11863,7 @@
    ]
   },
   "syncChoice.sync.line": {
-   "english": "73aa7d70ef989631",
+   "english": "91998b7ec77121fb",
    "languages": [
     "de",
     "es",
@@ -11463,7 +11983,7 @@
    ]
   },
   "syncChoice.tier.sync.body": {
-   "english": "0bdb8fda144a5172",
+   "english": "906a18347391f783",
    "languages": [
     "de",
     "es",
@@ -11563,7 +12083,7 @@
    ]
   },
   "syncChoice.yourpods.cardTitle": {
-   "english": "4b52df5271dedbb9",
+   "english": "1548a50bde20336b",
    "languages": [
     "de",
     "es",
@@ -11603,7 +12123,7 @@
    ]
   },
   "syncChoice.yourpods.title": {
-   "english": "8ef66bf819fec074",
+   "english": "22ed3ed371094205",
    "languages": [
     "de",
     "es",
@@ -11613,7 +12133,7 @@
    ]
   },
   "syncError.accountLocked": {
-   "english": "afc731a2294781da",
+   "english": "88f0b6fbf32cf9cd",
    "languages": [
     "de",
     "es",
@@ -11673,7 +12193,7 @@
    ]
   },
   "syncError.notAuthorized": {
-   "english": "e78af56b7035676a",
+   "english": "140714ca5374cfc9",
    "languages": [
     "de",
     "es",
@@ -11773,7 +12293,7 @@
    ]
   },
   "syncError.subscriptionRequired": {
-   "english": "b55d442f9ac0a541",
+   "english": "bdc7513bc2d5bebb",
    "languages": [
     "de",
     "es",
@@ -11803,7 +12323,7 @@
    ]
   },
   "syncError.ultraRequired": {
-   "english": "2315889e2e1f82f6",
+   "english": "dd6fb46287e184e0",
    "languages": [
     "de",
     "es",
@@ -11813,7 +12333,7 @@
    ]
   },
   "syncSetup.account.createTitle": {
-   "english": "afabe7b48926f820",
+   "english": "c02b0070bcd0f3f4",
    "languages": [
     "de",
     "es",
@@ -11833,7 +12353,7 @@
    ]
   },
   "syncSetup.account.signInTitle": {
-   "english": "3f783638cfd43840",
+   "english": "6ccb891f372de927",
    "languages": [
     "de",
     "es",
@@ -11903,7 +12423,7 @@
    ]
   },
   "syncSetup.error.yourPodsAccountOnDevice": {
-   "english": "eee4e8c5ceaef93e",
+   "english": "e56bc14c2e62e6fb",
    "languages": [
     "de",
     "es",
@@ -11953,7 +12473,7 @@
    ]
   },
   "syncUnlock.proof.limitReached": {
-   "english": "f9524288a5450b46",
+   "english": "4e5d4ad46ecd4173",
    "languages": [
     "de",
     "es",
@@ -11963,7 +12483,7 @@
    ]
   },
   "syncUnlock.proof.notDelivered": {
-   "english": "c2d09b5ec3aa04e6",
+   "english": "a16b4275d98329da",
    "languages": [
     "de",
     "es",
@@ -11983,7 +12503,7 @@
    ]
   },
   "syncUnlock.sheet.body": {
-   "english": "da727da740c34a86",
+   "english": "baad455c8544e50f",
    "languages": [
     "de",
     "es",
@@ -12193,7 +12713,7 @@
    ]
   },
   "tips.groups.message": {
-   "english": "3972a406838d9d13",
+   "english": "bb83c9298174a738",
    "languages": [
     "de",
     "es",
@@ -12413,7 +12933,7 @@
    ]
   },
   "topShows.privacy.detail": {
-   "english": "d61acff2325e92a6",
+   "english": "a9bce61920584726",
    "languages": [
     "de",
     "es",
@@ -13423,7 +13943,7 @@
    ]
   },
   "translation.settings.footer": {
-   "english": "6d2a9c3c5ccab87e",
+   "english": "edb6e56756de1440",
    "languages": [
     "de",
     "es",
@@ -14573,7 +15093,7 @@
    ]
   },
   "ultra.name": {
-   "english": "34fa2a4ca0774c66",
+   "english": "bbc60f2dde59288c",
    "languages": [
     "de",
     "es",
@@ -14663,7 +15183,7 @@
    ]
   },
   "ultra.offer.buy.a11y": {
-   "english": "c7fcb03f5eac27f3",
+   "english": "94975562b058b21d",
    "languages": [
     "de",
     "es",
@@ -14673,7 +15193,7 @@
    ]
   },
   "ultra.offer.buy.a11y.yearly": {
-   "english": "7730ca6faf773f53",
+   "english": "473523600cd7269c",
    "languages": [
     "de",
     "es",
@@ -14683,7 +15203,7 @@
    ]
   },
   "ultra.offer.confirmed": {
-   "english": "37441070a939372f",
+   "english": "417994343ab73d2a",
    "languages": [
     "de",
     "es",
@@ -14733,7 +15253,7 @@
    ]
   },
   "ultra.offer.doNotShowAgain.hint": {
-   "english": "00ec51abd7841a90",
+   "english": "ee3508db7c3c0c35",
    "languages": [
     "de",
     "es",
@@ -14753,7 +15273,7 @@
    ]
   },
   "ultra.offer.otherAccount": {
-   "english": "d7a98e0365290a14",
+   "english": "abfab50a99f0f9fc",
    "languages": [
     "de",
     "es",
@@ -14813,7 +15333,7 @@
    ]
   },
   "ultra.offer.point.includesPro": {
-   "english": "87c81c705071616f",
+   "english": "7c3579926671bb11",
    "languages": [
     "de",
     "es",
@@ -14923,7 +15443,7 @@
    ]
   },
   "ultra.offer.row.title": {
-   "english": "34fa2a4ca0774c66",
+   "english": "bbc60f2dde59288c",
    "languages": [
     "de",
     "es",
@@ -14943,7 +15463,7 @@
    ]
   },
   "ultra.offer.title": {
-   "english": "34fa2a4ca0774c66",
+   "english": "bbc60f2dde59288c",
    "languages": [
     "de",
     "es",
@@ -14973,7 +15493,7 @@
    ]
   },
   "ultra.offer.webBilled.add": {
-   "english": "2ec7eefcf0b1ddf3",
+   "english": "e1dc8fc5998139fd",
    "languages": [
     "de",
     "es",
@@ -14983,7 +15503,7 @@
    ]
   },
   "ultra.offer.webBilled.link": {
-   "english": "bf675f3d629d8428",
+   "english": "a8657c4fb378db1e",
    "languages": [
     "de",
     "es",
@@ -16043,7 +16563,7 @@
    ]
   },
   "ultra.showcase.what": {
-   "english": "e8f9290e98d85b58",
+   "english": "fc35cfbf904a8300",
    "languages": [
     "de",
     "es",
@@ -16423,7 +16943,7 @@
    ]
   },
   "ultraAccount.back.body": {
-   "english": "cf59cbb1cc7c2965",
+   "english": "f2f2f80d1b7f7636",
    "languages": [
     "de",
     "es",
@@ -16483,7 +17003,7 @@
    ]
   },
   "ultraAccount.back.title": {
-   "english": "76663bb7f4069c2b",
+   "english": "b38bd53d64bfb553",
    "languages": [
     "de",
     "es",
@@ -16493,7 +17013,7 @@
    ]
   },
   "ultraAccount.header": {
-   "english": "7122aa2f87a70ddd",
+   "english": "75b70858aafcb495",
    "languages": [
     "de",
     "es",
@@ -16503,7 +17023,7 @@
    ]
   },
   "ultraAccount.move": {
-   "english": "e2d5e75f31e369c5",
+   "english": "88ce0b3a8aa5c882",
    "languages": [
     "de",
     "es",
@@ -16553,7 +17073,7 @@
    ]
   },
   "ultraAccount.useForUltraOnly": {
-   "english": "401fb558866749a7",
+   "english": "8e4041c7a78dc7d2",
    "languages": [
     "de",
     "es",
@@ -16593,7 +17113,7 @@
    ]
   },
   "ultraChoice.keep.detail": {
-   "english": "4ff08e7ec00bcca3",
+   "english": "ca409a6fef7b5aea",
    "languages": [
     "de",
     "es",
@@ -16643,7 +17163,7 @@
    ]
   },
   "ultraChoice.move": {
-   "english": "e2d5e75f31e369c5",
+   "english": "88ce0b3a8aa5c882",
    "languages": [
     "de",
     "es",
@@ -16653,7 +17173,7 @@
    ]
   },
   "ultraChoice.move.detail": {
-   "english": "6a4af9b999011da7",
+   "english": "7b8605126c6ce606",
    "languages": [
     "de",
     "es",
@@ -16673,7 +17193,7 @@
    ]
   },
   "ultraChoice.move.switchBack": {
-   "english": "3e23cfed759592ac",
+   "english": "1e1e69e30b8871d6",
    "languages": [
     "de",
     "es",
@@ -16703,7 +17223,7 @@
    ]
   },
   "ultraChoice.moved.body": {
-   "english": "7e17fa9162bf7eea",
+   "english": "58b1e7ae1d21cb52",
    "languages": [
     "de",
     "es",
@@ -16713,7 +17233,7 @@
    ]
   },
   "ultraChoice.moved.title": {
-   "english": "728271fedfa27feb",
+   "english": "bdcd2baefe4f9c8f",
    "languages": [
     "de",
     "es",
@@ -16743,7 +17263,7 @@
    ]
   },
   "ultraChoice.onlyMove": {
-   "english": "c52dec42d93ffa6f",
+   "english": "085743468d3e71fa",
    "languages": [
     "de",
     "es",
@@ -16763,7 +17283,7 @@
    ]
   },
   "ultraChoice.title": {
-   "english": "d6196c00fbf897ec",
+   "english": "af0727914f847eeb",
    "languages": [
     "de",
     "es",
@@ -16853,7 +17373,7 @@
    ]
   },
   "ultraOnly.explain.pro": {
-   "english": "3efbf33f5862aad9",
+   "english": "974bec6438a45c50",
    "languages": [
     "de",
     "es",
@@ -16873,7 +17393,7 @@
    ]
   },
   "ultraOnly.explain.sent": {
-   "english": "03389d6303e1e8c5",
+   "english": "728f329f8e1aebbe",
    "languages": [
     "de",
     "es",
@@ -16903,7 +17423,7 @@
    ]
   },
   "ultraOnly.explain.web": {
-   "english": "8b7a21c493d86650",
+   "english": "4d99f4ff8a4bb776",
    "languages": [
     "de",
     "es",
@@ -16983,7 +17503,7 @@
    ]
   },
   "ultraPlan.proNeedsLibrary": {
-   "english": "cd9434c645352cc1",
+   "english": "5b7605a5e96add84",
    "languages": [
     "de",
     "es",
@@ -17003,7 +17523,7 @@
    ]
   },
   "ultraPlan.setUp.line": {
-   "english": "3b01fd7762a9d5a2",
+   "english": "b18636449a8c0fb9",
    "languages": [
     "de",
     "es",
@@ -17013,7 +17533,7 @@
    ]
   },
   "ultraProfile.activate.body": {
-   "english": "182d9cc422951509",
+   "english": "e3b92f45aed78fb4",
    "languages": [
     "de",
     "es",
@@ -17023,7 +17543,7 @@
    ]
   },
   "ultraProfile.activate.body.vault.iPad": {
-   "english": "04ce51ffa2395bca",
+   "english": "c6951abc2bac2e14",
    "languages": [
     "de",
     "es",
@@ -17033,7 +17553,7 @@
    ]
   },
   "ultraProfile.activate.body.vault.iPhone": {
-   "english": "179fd6c7ebb803bb",
+   "english": "fb6cd3d95a4fe4b4",
    "languages": [
     "de",
     "es",
@@ -17043,7 +17563,7 @@
    ]
   },
   "ultraProfile.activate.body.vault.mac": {
-   "english": "42995069e69f72f6",
+   "english": "2a8f5dead94fe19f",
    "languages": [
     "de",
     "es",
@@ -17063,7 +17583,7 @@
    ]
   },
   "ultraProfile.activate.title": {
-   "english": "c4b61887b22a6e93",
+   "english": "9e7bd82209889adb",
    "languages": [
     "de",
     "es",
@@ -17073,7 +17593,7 @@
    ]
   },
   "ultraProfile.delete.body": {
-   "english": "4c3564ea9fe3801e",
+   "english": "243f5fdae5a51111",
    "languages": [
     "de",
     "es",
@@ -17133,7 +17653,7 @@
    ]
   },
   "whatsNew.card.subtitle": {
-   "english": "873978e402ee5082",
+   "english": "3cc7b7dd62224767",
    "languages": [
     "de",
     "es",
@@ -17193,7 +17713,7 @@
    ]
   },
   "whatsNew.settings.news": {
-   "english": "4a3d36d1370dcf44",
+   "english": "02f2a4e21246d923",
    "languages": [
     "de",
     "es",
@@ -17203,7 +17723,7 @@
    ]
   },
   "whatsNew.settings.news.footer": {
-   "english": "b45b7dee50057f82",
+   "english": "3acbee9fc2607956",
    "languages": [
     "de",
     "es",
@@ -17213,7 +17733,7 @@
    ]
   },
   "whatsNew.settings.showOnHome.footer": {
-   "english": "77797343afe7fe85",
+   "english": "e156d54f69519c44",
    "languages": [
     "de",
     "es",
@@ -17225,7 +17745,7 @@
  },
  "YourPodsComplication/InfoPlist.xcstrings": {
   "CFBundleDisplayName": {
-   "english": "00756e28a8cc5b03",
+   "english": "eff4a2efcf80b386",
    "languages": [
     "de",
     "es",
@@ -17235,7 +17755,19 @@
    ]
   },
   "CFBundleName": {
-   "english": "7c2730d0a184be23",
+   "english": "428b37a75391777a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  }
+ },
+ "YourPodsComplication/Localizable.xcstrings": {
+  "YourPods": {
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -17879,7 +18411,7 @@
  },
  "YourPodsWatch/InfoPlist.xcstrings": {
   "CFBundleDisplayName": {
-   "english": "4079b331e0e57651",
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -17889,7 +18421,7 @@
    ]
   },
   "CFBundleName": {
-   "english": "f8c21bc77c35c6e2",
+   "english": "26eaed98c60bdf3e",
    "languages": [
     "de",
     "es",
@@ -17922,6 +18454,16 @@
   },
   "Now Playing on iPhone, %@, %@, %@": {
    "english": "81a466c6f781b87f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Open YourPods on your iPhone to browse episodes.": {
+   "english": "cb519da1cdc567cf",
    "languages": [
     "de",
     "es",
@@ -17982,6 +18524,16 @@
   },
   "Ungrouped": {
    "english": "674b38cae72bb0c8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods": {
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",
@@ -18743,7 +19295,7 @@
  },
  "YourPodsWidgets/InfoPlist.xcstrings": {
   "CFBundleDisplayName": {
-   "english": "82d6b984ca170595",
+   "english": "8c8e2177c19df4fd",
    "languages": [
     "de",
     "es",
@@ -18753,7 +19305,7 @@
    ]
   },
   "CFBundleName": {
-   "english": "04a12f36fe331015",
+   "english": "1b64a8b3ea4055fb",
    "languages": [
     "de",
     "es",
@@ -18764,6 +19316,16 @@
   }
  },
  "YourPodsWidgets/Localizable.xcstrings": {
+  "Open YourPods to start listening": {
+   "english": "6610a1bd4d5d51cf",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Skip back %lld seconds": {
    "english": "5202c27a0c16d1e3",
    "languages": [
@@ -18776,6 +19338,16 @@
   },
   "Skip forward %lld seconds": {
    "english": "5ad3216c2324ad62",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "YourPods": {
+   "english": "2219bcfd18912bde",
    "languages": [
     "de",
     "es",

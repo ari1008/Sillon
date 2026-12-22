@@ -26,8 +26,8 @@ struct AnnouncementGateInputs: Equatable, Sendable {
     }
 
     var mayFetch: Bool {
-        AnnouncementFetchPolicy.mayFetch(firebaseSignedIn: firebaseSignedIn, ultraOnlyModeStored: ultraOnlyModeStored,
-                                         activeServerHost: activeServerHost, newsFromYourPodsOptIn: newsFromYourPodsOptIn)
+        // Les nouvelles venaient du site de l'application d'origine : Sillon ne l'interroge jamais.
+        false
     }
 }
 

@@ -6,7 +6,7 @@ import XCTest
 ///
 /// The row sits after Favorites and before the Ultra gate: it is drawn without the flag, because an account without Ultra makes these
 /// reads too. Its keys carry the `privacy.` prefix, not `ultra.privacy.`, which keeps them out of the "Ultra accounts only" rows
-/// (`DataTransparencyUltraRowsTests`). Its closing sentence is "YourPods accounts only.", since any YourPods account may read a
+/// (`DataTransparencyUltraRowsTests`). Its closing sentence is "Sillon accounts only.", since any YourPods account may read a
 /// showcase podcast, and the text names Ultra so it never reads as a Sync feature.
 final class DataTransparencyShowcaseRowTests: XCTestCase {
 
@@ -80,15 +80,15 @@ final class DataTransparencyShowcaseRowTests: XCTestCase {
 
     private static let english = (
         label: "Free examples of Ultra",
-        detail: "When the app checks your account, it also asks which podcasts are free examples of Ultra. When you open such a podcast or one of its episodes, or play one, the app sends the podcast's feed address and the episode's identifier to fetch the results. Ultra's transcript and chapter files for such a podcast are downloaded from cdn.yourpods.app. YourPods accounts only.")
+        detail: "When the app checks your account, it also asks which podcasts are free examples of Ultra. When you open such a podcast or one of its episodes, or play one, the app sends the podcast's feed address and the episode's identifier to fetch the results. Ultra's transcript and chapter files for such a podcast are downloaded from cdn.yourpods.app. Sillon accounts only.")
 
     private static let closing: [String: String] = [
-        "en": "YourPods accounts only.",
-        "de": "Nur für YourPods-Accounts.",
-        "es": "Solo para cuentas de YourPods.",
-        "fr": "Réservé aux comptes YourPods.",
-        "it": "Solo per gli account YourPods.",
-        "nl": "Alleen voor YourPods-accounts.",
+        "en": "Sillon accounts only.",
+        "de": "Nur für Sillon-Accounts.",
+        "es": "Solo para cuentas de Sillon.",
+        "fr": "Réservé aux comptes Sillon.",
+        "it": "Solo per gli account Sillon.",
+        "nl": "Alleen voor Sillon-accounts.",
     ]
 
     private static let labels: [String: String] = [

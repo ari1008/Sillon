@@ -33,7 +33,7 @@ struct GroupsTip: YourPodsTip {
 
     var message: Text? {
         Text(String(localized: "tips.groups.message",
-                    defaultValue: "Group shows your way, or let YourPods sort them by genre.",
+                    defaultValue: "Group shows your way, or let Sillon sort them by genre.",
                     comment: "Body of the groups tip. 'Group' is the app's word for a podcast group (a glossary term). 'By genre' uses each podcast's own feed genre."))
     }
 

@@ -285,7 +285,7 @@ enum ShareRefusalCopy {
 
     static var message: String {
         String(localized: "share.privateFeed.message",
-               defaultValue: "YourPods doesn't share private or paid feeds.",
+               defaultValue: "Sillon doesn't share private or paid feeds.",
                comment: "Message of the alert shown in place of the share sheet when the listener shares from a private or paid feed that has no public web page to share instead; it follows the title 'Can't Share', and VoiceOver reads it after the title. A private feed needs a password or a personal address; a paid feed comes with a membership, such as Patreon. 'Feed' is the technical word for the address a podcast is subscribed by. Keep YourPods untranslated.")
     }
 }

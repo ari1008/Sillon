@@ -49,7 +49,7 @@ final class DataTransparencyWhatsNewRowTests: XCTestCase {
     /// The meaning that may not drift, in English and in all five languages.
     func test_theWords_keepTheirMeaning_inEveryLanguage() throws {
         let english = try XCTUnwrap(try value(Self.detailKey, "en"))
-        for part in ["YourPods account", "News from YourPods", "two public files", "yourpods.app", "about once a day",
+        for part in ["Sillon account", "News from Sillon", "two public files", "yourpods.app", "about once a day",
                      "while it is open", "no account identifier, device identifier or cookie", "IP address", "the app's name and platform"] {
             XCTAssertTrue(english.contains(part), "English names \(part)")
         }

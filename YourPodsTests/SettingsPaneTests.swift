@@ -102,10 +102,10 @@ final class SettingsPaneTests: XCTestCase {
     // MARK: - The YourPods Ultra pane (parity C8): a pane only while the store's flag is on
 
     func test_ultra_isAPaneOnlyWhileUltraIsOn() {
-        let old: [SettingsPane] = [.general, .playback, .translation, .transcription, .syncAndAccount, .notifications, .devices, .advanced]
+        let old: [SettingsPane] = [.general, .playback, .translation, .transcription, .notifications, .devices, .advanced]
         XCTAssertEqual(SettingsPane.visiblePhoneCategories(ultraEnabled: false), old, "only the Ultra row is hidden")
         XCTAssertEqual(SettingsPane.visiblePhoneCategories(ultraEnabled: true),
-                       [.general, .playback, .translation, .transcription, .syncAndAccount, .notifications, .ultra, .devices, .advanced])
+                       [.general, .playback, .translation, .transcription, .notifications, .ultra, .devices, .advanced])
         XCTAssertFalse(SettingsPane.visibleMacTabs(transcriptProviderAvailable: true, ultraEnabled: false).contains(.ultra))
         XCTAssertEqual(SettingsPane.visibleMacTabs(transcriptProviderAvailable: true, ultraEnabled: true).map(\.rawValue),
                        ["general", "playback", "translation", "menuBar", "localAgentAccess", "syncAndAccount", "notifications", "ultra", "advanced", "transcription"])
@@ -115,11 +115,11 @@ final class SettingsPaneTests: XCTestCase {
         XCTAssertTrue(SettingsPane.all.shows(.ultra))
         XCTAssertFalse(SettingsPane.playback.shows(.ultra))
         XCTAssertFalse(SettingsPane.ultra.shows(.playback), "the pane holds only its own sections")
-        XCTAssertEqual(SettingsPane.ultra.title, "YourPods Ultra")
+        XCTAssertEqual(SettingsPane.ultra.title, "Sillon Ultra")
         XCTAssertEqual(SettingsPane.ultra.systemImage, "sparkles")
     }
 
-    /// `phoneCategories` now holds `.ultra`, so a home that iterated it would draw an empty "YourPods Ultra" row for every account.
+    /// `phoneCategories` now holds `.ultra`, so a home that iterated it would draw an empty "Sillon Ultra" row for every account.
     func test_bothSettingsHomes_listTheUltraPaneOnlyThroughTheFlag() throws {
         var root = URL(fileURLWithPath: #filePath)
         root.deleteLastPathComponent()
@@ -132,7 +132,7 @@ final class SettingsPaneTests: XCTestCase {
         XCTAssertTrue(mac.contains("if enabled != true, selection == .ultra { selection = .general }"), "and goes to General, only from the Ultra tab")
     }
 
-    /// A pushed Ultra pane on iPhone and iPad pops when the flag turns off, so no screen titled "YourPods Ultra" outlives it (C10).
+    /// A pushed Ultra pane on iPhone and iPad pops when the flag turns off, so no screen titled "Sillon Ultra" outlives it (C10).
     /// iOS only: `dismiss()` in the Mac's Settings window would close the window, and the Mac tab resets its selection instead.
     func test_aPushedUltraPane_popsWhenTheFlagTurnsOff_onIOSOnly() throws {
         var root = URL(fileURLWithPath: #filePath)

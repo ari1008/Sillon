@@ -281,11 +281,11 @@ final class GetStartedWiringTests: XCTestCase {
         XCTAssertTrue(compact.contains(".padding(.horizontal,Self.welcomeInset)"), "the words and the button share the inset")
     }
 
-    /// The onboarding flow shows the welcome page and Get Started opens setup; the page reads no manager.
+    /// The onboarding flow shows the welcome page and Get Started creates the local profile; the page reads no manager.
     func test_onboarding_showsTheWelcomePage_whichReadsNoManager() throws {
         let onboarding = SourceScanning.prepared(try source(Self.onboardingPath), keepStrings: true)
         let body = try block(after: "var body: some View", in: onboarding).filter { !$0.isWhitespace }
-        XCTAssertTrue(body.contains("WelcomePage{showSetup=true}"), "the flow's first screen is the welcome page")
+        XCTAssertTrue(body.contains("WelcomePage{startLocally()}"), "the flow's first screen is the welcome page")
         let welcome = try block(after: Self.welcomeOpener, in: onboarding)
         XCTAssertFalse(welcome.contains("@Environment(SettingsManager") || welcome.contains("Manager.self"), "no manager in the page")
     }

@@ -18,7 +18,7 @@ enum UltraShowcaseCopy {
     }
 
     private static var what: String {
-        String(localized: "ultra.showcase.what", defaultValue: "YourPods Ultra adds a transcript, chapters, a summary, key points and moments to episodes you choose.",
+        String(localized: "ultra.showcase.what", defaultValue: "Sillon Ultra adds a transcript, chapters, a summary, key points and moments to episodes you choose.",
                comment: "First line of the free example card for an account without Ultra: what YourPods Ultra adds to an episode. The card shows a free example of YourPods Ultra, not a Sync feature. 'YourPods Ultra' is a product name and stays untranslated.")
     }
 

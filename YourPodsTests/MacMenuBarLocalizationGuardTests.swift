@@ -51,7 +51,6 @@ final class MacMenuBarLocalizationGuardTests: XCTestCase {
             XCTAssertTrue(try source(path).contains("YourPodsMenuBarKit"), path)
         }
         XCTAssertTrue(LocalizationCatalogFixture.catalogs.contains { $0.path == "YourPodsMenuBarKit/Localizable.xcstrings" })
-        XCTAssertTrue(try source("YourPodsTests/MacHostedTestsReadOnlyGuardTests.swift").contains("YourPodsMenuBarKitTests"))
     }
 
     func test_kitLiteralKeysResolveInKitBundleAndHaveAllSixLocales() throws {

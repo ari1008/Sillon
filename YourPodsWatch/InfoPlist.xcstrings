@@ -1,90 +1,90 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "DO NOT TRANSLATE. This is the app's name as it appears on the Home Screen and throughout iOS; it is the same word in every language. Copy the English value exactly, character for character.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPods"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "DO NOT TRANSLATE. This is the app's name as it appears on the Home Screen and throughout iOS; it is the same word in every language. Copy the English value exactly, character for character.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Sillon"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPodsWatch"
+    "CFBundleName": {
+      "comment": "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "SillonWatch"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

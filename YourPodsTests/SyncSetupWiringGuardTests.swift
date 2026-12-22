@@ -255,7 +255,7 @@ final class SyncSetupWiringGuardTests: XCTestCase {
     }
 
     /// App Store guideline 5.1.2(i): every card where Ultra is bought says, above its buy button, that Ultra is
-    /// an AI feature and that buying and using it sends the chosen episodes to AI on YourPods' servers. One string, six languages.
+    /// an AI feature and that buying and using it sends the chosen episodes to AI on Sillon' servers. One string, six languages.
     func test_everyUltraPurchaseCard_showsTheAIDisclosure_aboveItsBuyButton() throws {
         let cards: [(path: String, buy: String)] = [
             ("Views/SyncSetup/YourPodsCardScreen.swift", "flow.startUltra()"),
@@ -279,7 +279,7 @@ final class SyncSetupWiringGuardTests: XCTestCase {
         for language in ["en", "de", "es", "fr", "it", "nl"] {
             let unit = ((localizations[language] as? [String: Any])?["stringUnit"] as? [String: Any])?["value"] as? String
             XCTAssertFalse((unit ?? "").isEmpty, "\(language) has the disclosure")
-            XCTAssertTrue((unit ?? "").contains("YourPods"), "\(language) names YourPods' servers")
+            XCTAssertTrue((unit ?? "").contains("Sillon"), "\(language) names Sillon's servers")
         }
     }
 

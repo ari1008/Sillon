@@ -69,7 +69,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeIdentifier</key>
-			<string>com.asecretcompany.yourpods.episode-drag</string>
+			<string>com.ari1008.sillon.episode-drag</string>
 		</dict>
 	</array>
 	<key>UTImportedTypeDeclarations</key>

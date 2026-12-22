@@ -14,7 +14,7 @@ class BackgroundRefreshManager: ObservableObject, @unchecked Sendable {
     static let shared = BackgroundRefreshManager()
     
     /// The background refresh task identifier.
-    static let refreshTaskId = "com.asecretcompany.yourpods.watch.refresh"
+    static let refreshTaskId = "com.ari1008.sillon.watch.refresh"
     
     /// Minimum interval between refreshes (15 minutes).
     private let refreshInterval: TimeInterval = 15 * 60

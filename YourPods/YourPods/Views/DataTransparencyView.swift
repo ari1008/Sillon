@@ -62,7 +62,7 @@ struct DataTransparencyView: View {
                     Text("With self-hosted gPodder sync (e.g. Nextcloud), your data goes to your own server, never to us.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text(String(localized: "privacy.transcripts.body", defaultValue: "When YourPods generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
+                    Text(String(localized: "privacy.transcripts.body", defaultValue: "When Sillon generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
                                 comment: "Data-transparency note, drawn once in each of the three account sections, and true in every sync mode. First sentence: a transcript the app generates itself from a downloaded episode is made and kept on the listener's own device and is never sent anywhere. Second: the transcript a podcast's publisher (the maker of the podcast) provides is fetched from the publisher when the listener opens it and when they download an episode that has one. Third: the P3 setting skips only the fetch made at download, not the one made on opening. Use the app's existing wording for the P3 setting (the global P3 setting). Keep 'P3' exactly as written in every language. Never describe P3 as blocking ads."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -80,7 +80,7 @@ struct DataTransparencyView: View {
                     Text("If you use a third-party gPodder-compatible service (e.g. gpodder.net), your subscription and playback data is handled by that service under its own privacy policy. YourPods does not receive or store any data from third-party sync accounts.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
-                    Text(String(localized: "privacy.transcripts.body", defaultValue: "When YourPods generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
+                    Text(String(localized: "privacy.transcripts.body", defaultValue: "When Sillon generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
                                 comment: "Data-transparency note, drawn once in each of the three account sections, and true in every sync mode. First sentence: a transcript the app generates itself from a downloaded episode is made and kept on the listener's own device and is never sent anywhere. Second: the transcript a podcast's publisher (the maker of the podcast) provides is fetched from the publisher when the listener opens it and when they download an episode that has one. Third: the P3 setting skips only the fetch made at download, not the one made on opening. Use the app's existing wording for the P3 setting (the global P3 setting). Keep 'P3' exactly as written in every language. Never describe P3 as blocking ads."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -159,7 +159,7 @@ struct DataTransparencyView: View {
                             icon: "star",
                             label: String(localized: "privacy.favorites.label", defaultValue: "Favorites",
                                           comment: "Data-transparency row title: the episodes the listener adds to Favorites (stars). The same word as the Favorites tab."),
-                            detail: String(localized: "privacy.favorites.detail", defaultValue: "Which episodes you star, each sent with the episode title, the show title and the artwork link. YourPods Pro accounts only.",
+                            detail: String(localized: "privacy.favorites.detail", defaultValue: "Which episodes you star, each sent with the episode title, the show title and the artwork link. Sillon Pro accounts only.",
                                            comment: "Data-transparency row detail under 'Favorites': what a synced star carries. Besides which episode is starred, the app sends the episode's title, its podcast's (show's) title and the web address of its artwork. Must keep the closing sentence 'YourPods Pro accounts only.' Do not say where the data is shown."))
                         // A playlist is on the device for every listener; one sent to YourPods Pro carries its name and its items, and each
                         // item carries the episode's title, its show's title and its artwork link. Pro, not Ultra and not
@@ -169,7 +169,7 @@ struct DataTransparencyView: View {
                             icon: "music.note.list",
                             label: String(localized: "privacy.playlists.label", defaultValue: "Playlists",
                                           comment: "Data-transparency row title: the playlists the listener builds, named lists of episodes, topics and moments. The same word as the Playlists screen title. 'Playlist' is the user-made, ordered list of episodes; see the 'Playlists' string."),
-                            detail: String(localized: "privacy.playlists.detail", defaultValue: "Each playlist's name and items, each item sent with the episode title, the show title and the artwork link. YourPods Pro accounts only.",
+                            detail: String(localized: "privacy.playlists.detail", defaultValue: "Each playlist's name and items, each item sent with the episode title, the show title and the artwork link. Sillon Pro accounts only.",
                                            comment: "Data-transparency row detail under 'Playlists': what a synced playlist carries. Besides the playlist's name and which items it holds, the app sends each item's episode title, its podcast's (show's) title and the web address of its artwork. Must keep the closing sentence 'YourPods Pro accounts only.' Do not say where the data is shown."))
                         // The free examples of Ultra: any YourPods account asks the server which podcasts are showcase podcasts
                         // when its session answers, and reads one's results by sending that podcast's feed address and the episode's identifier. So the
@@ -179,7 +179,7 @@ struct DataTransparencyView: View {
                             icon: "sparkles.rectangle.stack",
                             label: String(localized: "privacy.ultraShowcase.label", defaultValue: "Free examples of Ultra",
                                           comment: "Data-transparency row title: the free example podcasts of YourPods Ultra, which any YourPods account can open and read the results of without Ultra. 'Ultra' is a product name and is never translated. Not a Sync feature."),
-                            detail: String(localized: "privacy.ultraShowcase.detail", defaultValue: "When the app checks your account, it also asks which podcasts are free examples of Ultra. When you open such a podcast or one of its episodes, or play one, the app sends the podcast's feed address and the episode's identifier to fetch the results. Ultra's transcript and chapter files for such a podcast are downloaded from cdn.yourpods.app. YourPods accounts only.",
+                            detail: String(localized: "privacy.ultraShowcase.detail", defaultValue: "When the app checks your account, it also asks which podcasts are free examples of Ultra. When you open such a podcast or one of its episodes, or play one, the app sends the podcast's feed address and the episode's identifier to fetch the results. Ultra's transcript and chapter files for such a podcast are downloaded from cdn.yourpods.app. Sillon accounts only.",
                                            comment: "Data-transparency row detail: when the app checks the account it also asks the server which podcasts are free examples of Ultra, and when the listener opens such a podcast or one of its episodes, or plays one, the app sends the podcast's feed address and the episode's identifier to fetch the results. Must keep the closing sentence 'YourPods accounts only.' (any YourPods account may read a free example, so it is not 'Ultra accounts only'). 'Ultra' is a product name and is never translated. Never describe it as a Sync feature."))
                         // YourPods Ultra's own disclosures, drawn for every active YourPods account, with or without Ultra, so that
                         // a buyer can read what Ultra sends before buying, and for the Ultra-only mode's account;
@@ -271,7 +271,7 @@ struct DataTransparencyView: View {
 
                 // Outside the data rows above (they are one accessibility group of what the account collects): nothing here is
                 // collected by YourPods, and it is drawn in the same words in the two sections before this one.
-                Text(String(localized: "privacy.transcripts.body", defaultValue: "When YourPods generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
+                Text(String(localized: "privacy.transcripts.body", defaultValue: "When Sillon generates a transcript from a downloaded episode, it is made and kept on your device and is not sent anywhere. The transcript a podcast's publisher provides is fetched from the publisher when you open it and when you download an episode that has one. The P3 setting skips only the fetch made at download.",
                             comment: "Data-transparency note, drawn once in each of the three account sections, and true in every sync mode. First sentence: a transcript the app generates itself from a downloaded episode is made and kept on the listener's own device and is never sent anywhere. Second: the transcript a podcast's publisher (the maker of the podcast) provides is fetched from the publisher when the listener opens it and when they download an episode that has one. Third: the P3 setting skips only the fetch made at download, not the one made on opening. Use the app's existing wording for the P3 setting (the global P3 setting). Keep 'P3' exactly as written in every language. Never describe P3 as blocking ads."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -281,7 +281,7 @@ struct DataTransparencyView: View {
             
             Section {
                 Text(LocalizedStringResource("topShows.privacy.detail",
-                                             defaultValue: "Top Shows requests go directly to Apple. Apple receives your IP address, the chart’s market, and public show IDs. When you preview a show, YourPods fetches its feed from the publisher.",
+                                             defaultValue: "Top Shows requests go directly to Apple. Apple receives your IP address, the chart’s market, and public show IDs. When you preview a show, Sillon fetches its feed from the publisher.",
                                              comment: "Data Transparency explanation of the data sent to Apple while browsing charts and of the publisher feed request for a preview."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -294,8 +294,8 @@ struct DataTransparencyView: View {
             Section {
                 // For every listener, in no `if`: a purchase made in the app is handled by Apple, which holds the billing details.
                 Text(UltraChoiceCopy.privacyPurchasesApple)
-                Text(String(localized: "privacy.purchases.identity", defaultValue: "RevenueCat validates purchases using an anonymous purchase identity when you have no account. When you're signed in to YourPods, purchases can be associated with your account."))
-                Text(String(localized: "privacy.purchases.receipt", defaultValue: "Receipt and transaction data can include other YourPods purchases, not just Mac Extras. RevenueCat uses this data to validate access and provide purchase reporting. No listening analytics or advertising tracking is collected."))
+                Text(String(localized: "privacy.purchases.identity", defaultValue: "RevenueCat validates purchases using an anonymous purchase identity when you have no account. When you're signed in to Sillon, purchases can be associated with your account."))
+                Text(String(localized: "privacy.purchases.receipt", defaultValue: "Receipt and transaction data can include other Sillon purchases, not just Mac Extras. RevenueCat uses this data to validate access and provide purchase reporting. No listening analytics or advertising tracking is collected."))
                     .foregroundStyle(.secondary)
             } header: {
                 Text(String(localized: "privacy.purchases.title", defaultValue: "Purchase validation"))
@@ -303,7 +303,7 @@ struct DataTransparencyView: View {
 
             // MARK: - Importing podcasts
             Section {
-                Text(String(localized: "privacy.import.apple", defaultValue: "When you import from Apple Podcasts, YourPods asks Apple's public catalog where to find each podcast, and sends it only the podcast's Apple Podcasts number."))
+                Text(String(localized: "privacy.import.apple", defaultValue: "When you import from Apple Podcasts, Sillon asks Apple's public catalog where to find each podcast, and sends it only the podcast's Apple Podcasts number."))
             } header: {
                 Text(String(localized: "privacy.import.title", defaultValue: "Importing podcasts"))
             }
@@ -311,7 +311,7 @@ struct DataTransparencyView: View {
             // MARK: - What's New and news: for everyone, since a listener with no account can turn it on
             Section {
                 Text(String(localized: "privacy.whatsNew.detail",
-                            defaultValue: "With a YourPods account, or with News from YourPods turned on, the app downloads two public files from yourpods.app about once a day while it is open. The request carries no account identifier, device identifier or cookie. As with any download, the website sees your IP address and the app's name and platform.",
+                            defaultValue: "With a Sillon account, or with News from Sillon turned on, the app downloads two public files from yourpods.app about once a day while it is open. The request carries no account identifier, device identifier or cookie. As with any download, the website sees your IP address and the app's name and platform.",
                             comment: "PROVISIONAL wording: the meaning is fixed, but the English may be replaced by the YourPods website's approved privacy sentence. Data-transparency section text: with a YourPods account, or with the 'News from YourPods' switch in Settings turned on, the app downloads two public files (What's New and news) from the YourPods website about once a day (a failed try is retried sooner, so never 'at most') while the app is open; the request carries no account identifier, device identifier or cookie (name all three); like any download, the website sees the IP address and the app's name and platform. Never write 'anonymous' or 'nothing that identifies you'. Keep the web address exactly as written. Quote 'News from YourPods' with the same translation as that switch. Three full sentences."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

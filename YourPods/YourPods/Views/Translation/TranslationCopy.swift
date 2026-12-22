@@ -125,7 +125,7 @@ enum TranslationCopy {
 
     /// The footer under the Translation settings.
     static var settingsFooter: String {
-        String(localized: "translation.settings.footer", defaultValue: "Translations are made on this device. With YourPods Pro they follow you to your other devices.",
+        String(localized: "translation.settings.footer", defaultValue: "Translations are made on this device. With Sillon Pro they follow you to your other devices.",
                comment: "Footer under the Translation settings. YourPods Pro is a product name. Never say YourPods Sync here: it does not sync translations.")
     }
 

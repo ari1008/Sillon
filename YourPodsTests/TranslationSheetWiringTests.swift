@@ -518,7 +518,7 @@ final class TranslationSheetRulesTests: XCTestCase {
         "translation.settings.into.hint": "The language episodes are translated into.",
         "translation.settings.always": "Always translate",
         "translation.settings.always.hint": "Translates an episode's text when you open it, if the language is already on this device.",
-        "translation.settings.footer": "Translations are made on this device. With YourPods Pro they follow you to your other devices.",
+        "translation.settings.footer": "Translations are made on this device. With Sillon Pro they follow you to your other devices.",
         "translation.privacy.label": "Translations you make",
         "translation.privacy.detail": "The text your devices translate, with the podcast's feed address and the episode's identifier, so it shows on your other devices. Synced for Pro users only.",
     ]

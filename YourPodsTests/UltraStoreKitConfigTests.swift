@@ -15,8 +15,8 @@ final class UltraStoreKitConfigTests: XCTestCase {
     /// The two Ultra products, by their App Store ids. The ids are literals on purpose: they pin
     /// both the configuration file and `UltraPurchasePolicy.productID(for:)` to the App Store.
     private let ultraProducts: [(plan: UltraPlan, productID: String, period: String, price: String, referenceName: String, level: Int)] = [
-        (.monthly, "com.asecretcompany.yourpods.ultra.monthly", "P1M", "1.00", "YourPods Ultra Monthly", 1),
-        (.yearly, "com.asecretcompany.yourpods.ultra.yearly", "P1Y", "8.50", "YourPods Ultra Yearly", 2),
+        (.monthly, "com.ari1008.sillon.ultra.monthly", "P1M", "1.00", "YourPods Ultra Monthly", 1),
+        (.yearly, "com.ari1008.sillon.ultra.yearly", "P1Y", "8.50", "YourPods Ultra Yearly", 2),
     ]
 
     private func subscriptions(inGroup id: String) throws -> [[String: Any]] {

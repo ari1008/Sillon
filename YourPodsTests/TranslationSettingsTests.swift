@@ -176,7 +176,7 @@ final class TranslationSettingsTests: XCTestCase {
         "translation.settings.into.hint": "The language episodes are translated into.",
         "translation.settings.always": "Always translate",
         "translation.settings.always.hint": "Translates an episode's text when you open it, if the language is already on this device.",
-        "translation.settings.footer": "Translations are made on this device. With YourPods Pro they follow you to your other devices.",
+        "translation.settings.footer": "Translations are made on this device. With Sillon Pro they follow you to your other devices.",
     ]
 
     /// The web's Settings › Translation wording (the web's `settings.heading/target/auto`), kept for the three
@@ -232,10 +232,10 @@ final class TranslationSettingsTests: XCTestCase {
         }
         // The footer names the product that syncs translations, and it is not YourPods Sync.
         let footer = "translation.settings.footer"
-        XCTAssertTrue(comment(footer).contains("Never say YourPods Sync"), "the comment warns the translator off YourPods Sync")
+        XCTAssertTrue(comment(footer).contains("Never say YourPods Sync"), "the comment warns the translator off Sillon Sync")
         for language in ["en", "de", "es", "fr", "it", "nl"] {
             let text = value(footer, language) ?? ""
-            XCTAssertTrue(text.contains("YourPods Pro"), "\(footer) in \(language) names YourPods Pro")
+            XCTAssertTrue(text.contains("Sillon Pro"), "\(footer) in \(language) names Sillon Pro")
             XCTAssertFalse(text.contains("Sync"), "\(footer) in \(language) never says Sync")
         }
         // The picker hint says nothing about other devices: it is spoken on every tier, and only YourPods Pro syncs the pick.

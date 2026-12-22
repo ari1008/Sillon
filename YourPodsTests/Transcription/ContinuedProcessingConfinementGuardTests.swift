@@ -23,7 +23,7 @@ final class ContinuedProcessingConfinementGuardTests: XCTestCase {
             XCTFail("Missing registration or submission")
         }
         for required in [
-            #"static let identifierPrefix = "com.asecretcompany.yourpods.transcribe.""#,
+            #"static let identifierPrefix = "com.ari1008.sillon.transcribe.""#,
             "Self.identifierPrefix + UUID().uuidString", "registered.insert(identifier).inserted",
             "request.strategy = .fail", "setTaskCompleted(success:", "expirationHandler",
             "performOnMainActor", "using: .main", "handle.attach(task)",
@@ -38,8 +38,8 @@ final class ContinuedProcessingConfinementGuardTests: XCTestCase {
     func test_theWildcardIdentifier_isPermitted_andTheAppWiresTheRunner() throws {
         for path in ["project.yml", "YourPods/Info.plist"] {
             let text = try read(path)
-            XCTAssertTrue(text.contains("com.asecretcompany.yourpods.transcribe.*"), path)
-            XCTAssertTrue(text.contains("com.asecretcompany.yourpods.refresh"), path)
+            XCTAssertTrue(text.contains("com.ari1008.sillon.transcribe.*"), path)
+            XCTAssertTrue(text.contains("com.ari1008.sillon.refresh"), path)
         }
         let appSource = try read(app + "YourPodsApp.swift")
         let compact = appSource.filter { !$0.isWhitespace }

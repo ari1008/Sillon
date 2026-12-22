@@ -1,5 +1,4 @@
 import Foundation
-import RevenueCat
 
 /// Mac purchase authority projects verified SDK data into the independent local license store.
 /// Construction does not configure RevenueCat or contact Apple.

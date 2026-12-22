@@ -818,11 +818,11 @@
       "chapters": "Chapters",
       "showNotes": "Show notes",
       "transcript": "Transcript",
-      "openIn": "Open in YourPods",
-      "aiNote": "Made by YourPods Ultra with AI, not reviewed. Times can drift where ads are inserted.",
+      "openIn": "Open in Sillon",
+      "aiNote": "Made by Sillon Ultra with AI, not reviewed. Times can drift where ads are inserted.",
       "sourcePublisher": "Source: publisher",
       "sourceDevice": "Source: transcribed on device",
-      "sourceUltra": "Source: YourPods Ultra"
+      "sourceUltra": "Source: Sillon Ultra"
     },
     "de": {
       "myNotes": "Meine Notizen",
@@ -833,11 +833,11 @@
       "chapters": "Kapitel",
       "showNotes": "Shownotes",
       "transcript": "Transkript",
-      "openIn": "In YourPods öffnen",
-      "aiNote": "Von YourPods Ultra mit KI erstellt, nicht geprüft. Zeiten können sich verschieben, wo Werbung eingefügt wird.",
+      "openIn": "In Sillon öffnen",
+      "aiNote": "Von Sillon Ultra mit KI erstellt, nicht geprüft. Zeiten können sich verschieben, wo Werbung eingefügt wird.",
       "sourcePublisher": "Quelle: Anbieter",
       "sourceDevice": "Quelle: auf dem Gerät transkribiert",
-      "sourceUltra": "Quelle: YourPods Ultra"
+      "sourceUltra": "Quelle: Sillon Ultra"
     },
     "es": {
       "myNotes": "Mis notas",
@@ -848,11 +848,11 @@
       "chapters": "Capítulos",
       "showNotes": "Notas del episodio",
       "transcript": "Transcripción",
-      "openIn": "Abrir en YourPods",
-      "aiNote": "Creado por YourPods Ultra con IA, sin revisar. Los tiempos pueden desplazarse donde se insertan anuncios.",
+      "openIn": "Abrir en Sillon",
+      "aiNote": "Creado por Sillon Ultra con IA, sin revisar. Los tiempos pueden desplazarse donde se insertan anuncios.",
       "sourcePublisher": "Fuente: editor",
       "sourceDevice": "Fuente: transcrito en el dispositivo",
-      "sourceUltra": "Fuente: YourPods Ultra"
+      "sourceUltra": "Fuente: Sillon Ultra"
     },
     "fr": {
       "myNotes": "Mes notes",
@@ -863,11 +863,11 @@
       "chapters": "Chapitres",
       "showNotes": "Notes de l\u2019épisode",
       "transcript": "Transcription",
-      "openIn": "Ouvrir dans YourPods",
-      "aiNote": "Créé par YourPods Ultra avec l\u2019IA, non relu. Les repères de temps peuvent se décaler là où des publicités sont insérées.",
+      "openIn": "Ouvrir dans Sillon",
+      "aiNote": "Créé par Sillon Ultra avec l\u2019IA, non relu. Les repères de temps peuvent se décaler là où des publicités sont insérées.",
       "sourcePublisher": "Source\u00a0: éditeur",
       "sourceDevice": "Source\u00a0: transcrit sur l\u2019appareil",
-      "sourceUltra": "Source\u00a0: YourPods Ultra"
+      "sourceUltra": "Source\u00a0: Sillon Ultra"
     },
     "it": {
       "myNotes": "Le mie note",
@@ -878,11 +878,11 @@
       "chapters": "Capitoli",
       "showNotes": "Note dell\u2019episodio",
       "transcript": "Trascrizione",
-      "openIn": "Apri in YourPods",
-      "aiNote": "Creato da YourPods Ultra con l\u2019IA, non revisionato. I tempi possono slittare dove sono inseriti annunci.",
+      "openIn": "Apri in Sillon",
+      "aiNote": "Creato da Sillon Ultra con l\u2019IA, non revisionato. I tempi possono slittare dove sono inseriti annunci.",
       "sourcePublisher": "Fonte: editore",
       "sourceDevice": "Fonte: trascritto sul dispositivo",
-      "sourceUltra": "Fonte: YourPods Ultra"
+      "sourceUltra": "Fonte: Sillon Ultra"
     },
     "nl": {
       "myNotes": "Mijn notities",
@@ -893,11 +893,11 @@
       "chapters": "Hoofdstukken",
       "showNotes": "Shownotes",
       "transcript": "Transcript",
-      "openIn": "Openen in YourPods",
-      "aiNote": "Gemaakt door YourPods Ultra met AI, niet nagekeken. Tijden kunnen verschuiven waar advertenties zijn ingevoegd.",
+      "openIn": "Openen in Sillon",
+      "aiNote": "Gemaakt door Sillon Ultra met AI, niet nagekeken. Tijden kunnen verschuiven waar advertenties zijn ingevoegd.",
       "sourcePublisher": "Bron: uitgever",
       "sourceDevice": "Bron: op het apparaat getranscribeerd",
-      "sourceUltra": "Bron: YourPods Ultra"
+      "sourceUltra": "Bron: Sillon Ultra"
     }
   }
 }

@@ -154,7 +154,7 @@ final class SiriIntentHandlerTests: XCTestCase {
     func test_importPodcasts_failsHonestly_withoutAnImporter() async {
         let outcome = await handler.handle(.importPodcasts(links: ["https://example.com/feed.xml"]))
         XCTAssertTrue(outcome.isFailure)
-        XCTAssertEqual(outcome.spokenDialog, "YourPods isn't ready yet. Try again in a moment.")
+        XCTAssertEqual(outcome.spokenDialog, "Sillon isn't ready yet. Try again in a moment.")
     }
 
     func test_playEpisodeResolvesExactFeedAndGUIDThroughCanonicalPlayer() async throws {
@@ -304,7 +304,7 @@ final class SiriIntentHandlerTests: XCTestCase {
 
     // MARK: - Stop
 
-    /// "Hey Siri, stop YourPods" is the listener ending playback, so it owes what any other stop
+    /// "Hey Siri, stop Sillon" is the listener ending playback, so it owes what any other stop
     /// owes: the open listening segment recorded (`AudioManager.stop()` nils `currentItem`, after
     /// which the segment can never be closed), the position flushed, and the Pro server told
     /// nothing is playing here.
@@ -771,7 +771,7 @@ final class SiriIntentHandlerTests: XCTestCase {
         let outcome = await handler.handle(.getListeningStats)
         XCTAssertTrue(outcome.isFailure)
         XCTAssertEqual(outcome.spokenDialog,
-                       "Stats aren't ready yet — open Listening Stats in YourPods first.")
+                       "Stats aren't ready yet — open Listening Stats in Sillon first.")
     }
 
     /// Siri reads the live action map, not a cache frozen at the last Listening Stats visit (audit 10.2).

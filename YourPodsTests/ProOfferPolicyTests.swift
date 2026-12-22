@@ -33,9 +33,9 @@ final class ProOfferPolicyTests: XCTestCase {
     // MARK: - Policy
 
     func test_productIDs_areExact() {
-        XCTAssertEqual(ProOfferPolicy.standardProductID, "com.asecretcompany.yourpods.pro.yearly")
+        XCTAssertEqual(ProOfferPolicy.standardProductID, "com.ari1008.sillon.pro.yearly")
         // The id App Store Connect and RevenueCat's `early_adopter` offering actually sell.
-        XCTAssertEqual(ProOfferPolicy.earlyAdopterProductID, "com.asecretcompany.yourpods.pro.early")
+        XCTAssertEqual(ProOfferPolicy.earlyAdopterProductID, "com.ari1008.sillon.pro.early")
     }
 
     /// The public source carries a placeholder cutoff (the Unix epoch); the official build sets the real one.

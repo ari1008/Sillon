@@ -13,7 +13,7 @@ import os
 final class MacBackgroundRefresh {
     static let shared = MacBackgroundRefresh()
     /// The iOS task's identifier (`BackgroundRefreshService.refreshTaskId`).
-    static let identifier = "com.asecretcompany.yourpods.refresh"
+    static let identifier = "com.ari1008.sillon.refresh"
     private static let logger = Logger(subsystem: "com.yourpods", category: "AppLifecycle")
 
     /// What `reconcile` does to the scheduler.

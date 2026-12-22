@@ -108,7 +108,7 @@ final class OwnHostCallSiteGuardTests: XCTestCase {
 
         // MARK: wordsOnly
         // The product token of the User-Agent, and the first-party host it is compared with.
-        ("YourPods/YourPods/Networking/HTTPUserAgent.swift", .wordsOnly, 2),
+        ("YourPods/YourPods/Networking/HTTPUserAgent.swift", .wordsOnly, 1),
         // Server host names recognised in a stored address, and the key they share.
         ("YourPods/YourPods/Models/SavedLists/SavedListAccountKey.swift", .wordsOnly, 4),
         // Host names in connection-failure copy and its translator comments.

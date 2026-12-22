@@ -26,14 +26,14 @@ protocol KeychainStore {
 /// Uses `kSecAttrAccessibleAfterFirstUnlock` so passwords remain available during
 /// background refresh and cold starts before unlock.
 ///
-/// Service: `com.asecretcompany.yourpods.profile`
+/// Service: `com.ari1008.sillon.profile`
 /// Account: profile ID
 final class KeychainHelper: KeychainStore, Sendable {
     
     static let shared = KeychainHelper()
     
     private static let logger = Logger(subsystem: "com.yourpods", category: "keychain")
-    private static let service = "com.asecretcompany.yourpods.profile"
+    private static let service = "com.ari1008.sillon.profile"
     
     // MARK: - Save
     
@@ -180,7 +180,7 @@ final class KeychainHelper: KeychainStore, Sendable {
     // MARK: - Feed Credentials (per-podcast auth)
     
     /// Separate Keychain service for feed-level credentials (distinct from gPodder profile passwords).
-    private static let feedService = "com.asecretcompany.yourpods.feed"
+    private static let feedService = "com.ari1008.sillon.feed"
     
     /// JSON container for feed credentials.
     private struct FeedCreds: Codable {
@@ -406,7 +406,7 @@ final class KeychainHelper: KeychainStore, Sendable {
     // MARK: - Podcast Index API Credentials
     
     /// Separate Keychain service for Podcast Index API credentials.
-    private static let podcastIndexService = "com.asecretcompany.yourpods.podcastindex"
+    private static let podcastIndexService = "com.ari1008.sillon.podcastindex"
     
     /// Store a Podcast Index credential (key or secret) in the Keychain.
     /// - Parameters:

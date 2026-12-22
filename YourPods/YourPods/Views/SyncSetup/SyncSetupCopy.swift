@@ -16,9 +16,9 @@ enum SyncSetupCopy {
     static let mergeSeparate = LocalizedStringResource("syncSetup.merge.separate", defaultValue: "Keep It Separate",
         comment: "Button: add the sync account as a second, empty profile and leave this device's library where it is.")
     static let createTitle = LocalizedStringResource("syncSetup.account.createTitle",
-        defaultValue: "Create Your YourPods Account",
+        defaultValue: "Create Your Sillon Account",
         comment: "Title of the form that creates a YourPods account (email and password). 'YourPods' is the product name.")
-    static let signInTitle = LocalizedStringResource("syncSetup.account.signInTitle", defaultValue: "Sign In to YourPods",
+    static let signInTitle = LocalizedStringResource("syncSetup.account.signInTitle", defaultValue: "Sign In to Sillon",
         comment: "Title of the form that signs in to an existing YourPods account.")
     static let proNext = LocalizedStringResource("syncSetup.account.proNext",
         defaultValue: "After your account is created, you'll start Pro.",

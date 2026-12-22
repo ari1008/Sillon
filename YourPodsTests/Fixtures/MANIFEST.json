@@ -222,16 +222,16 @@
       "kind": "other",
       "endpoint": null,
       "contract": null,
-      "bytes": 4089,
-      "sha256": "fcfe2508d26cf4ab275d7c5d9ccab8c88a3337dca0c28618397e9b1ebeee6348"
+      "bytes": 4085,
+      "sha256": "7675d7088f3bddfd6624ac062beb3506d09ee64b4c087eee607a51515504c102"
     },
     {
       "path": "episode-export/golden-en.md",
       "kind": "other",
       "endpoint": null,
       "contract": null,
-      "bytes": 4039,
-      "sha256": "4790cde8f50e4734e78580ae0c2670c0d9f571975f9da76520deceeb48436a02"
+      "bytes": 4035,
+      "sha256": "8d20c93a95be4732a4a5f3a5c52b4b560468ab1d477af01b2bbb6a061b4c98e2"
     },
     {
       "path": "episode-export/golden-input.json",
@@ -246,8 +246,8 @@
       "kind": "other",
       "endpoint": null,
       "contract": null,
-      "bytes": 136085,
-      "sha256": "746c928c8dff77785b0365af9a1cda1f2e910aedc665ce7fbbf89cba001aae3e"
+      "bytes": 136049,
+      "sha256": "046dcbe494e89a229b2686e3e652158260a47818eb05e77e0fd08843669e1730"
     },
     {
       "path": "episodes-favorite-request.json",

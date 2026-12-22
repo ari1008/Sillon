@@ -7,10 +7,10 @@ enum ProSheetCopy {
         defaultValue: "Please note: ads inside episodes are part of the episode. Pro does not remove them.",
         comment: "Note on the Pro sheet. Some podcasts put ads into the episode audio itself; Pro does not change that. Do not suggest any feature blocks or removes ads.")
     static let needsAccount = LocalizedStringResource("proSheet.needsAccount",
-        defaultValue: "Pro needs a YourPods account.",
+        defaultValue: "Pro needs a Sillon account.",
         comment: "Above the Pro button for a listener with no YourPods account: the button first takes them to create one or sign in. 'Pro' and 'YourPods' are product names and are not translated.")
     static let switchAccount = LocalizedStringResource("proSheet.switchAccount",
-        defaultValue: "To subscribe, switch to your YourPods account in Manage Profiles.",
+        defaultValue: "To subscribe, switch to your Sillon account in Manage Profiles.",
         comment: "Above the disabled Pro button when a YourPods account is already saved on this device but another profile is active. This is BUYING A SUBSCRIPTION, not subscribing to a podcast. 'Manage Profiles' is the existing Settings button; use its translation exactly. The text also shows on the Mac, so keep the wording free of touch-only verbs.")
     static func justWantSync(price: String?) -> LocalizedStringResource {
         guard let price else {

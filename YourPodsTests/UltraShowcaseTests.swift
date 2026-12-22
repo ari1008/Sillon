@@ -158,7 +158,7 @@ final class UltraShowcaseStoreTests: XCTestCase {
             ("Ultra account also gets the list", true, true, true, true, .success(listed), true, 1),
             ("Sync account: the Pro 402", true, true, nil, false, .failure(YourPodsProError.subscriptionRequired(nil)), false, 1),
             ("transport failure", true, true, true, false, .failure(URLError(.notConnectedToInternet)), false, 1),
-            ("Vault/Nextcloud/gPodder: no YourPods client", false, true, nil, false, .success(listed), false, 0),
+            ("Vault/Nextcloud/gPodder: no Sillon client", false, true, nil, false, .success(listed), false, 0),
             ("no session answer for this account yet", true, false, nil, false, .success(listed), false, 0),
         ]
         for row in rows {
@@ -193,7 +193,7 @@ final class UltraShowcaseStoreTests: XCTestCase {
 
         h.world.apiPresent = false
 
-        XCTAssertFalse(h.store.isShowcase(feedUrl: Self.listedUrl), "no YourPods client, no showcase, whatever the list says")
+        XCTAssertFalse(h.store.isShowcase(feedUrl: Self.listedUrl), "no Sillon client, no showcase, whatever the list says")
         XCTAssertFalse(h.store.isShowcase(feedKey: Self.listedKey))
         XCTAssertFalse(h.store.showsResults(for: s))
     }
@@ -282,7 +282,7 @@ final class UltraShowcaseStoreTests: XCTestCase {
         await loadList(h, [listedFeed("c", "Showcase Show")])
         XCTAssertNotNil(h.store.showcaseExample, "precondition: an example")
         h.world.apiPresent = false
-        XCTAssertNil(h.store.showcaseExample, "no YourPods client, no example, whatever the list says")
+        XCTAssertNil(h.store.showcaseExample, "no Sillon client, no example, whatever the list says")
         h.world.apiPresent = true
         XCTAssertNotNil(h.store.showcaseExample, "precondition: back with the client")
         h.store.accountDidChange(to: Self.otherAccount)
@@ -1248,7 +1248,7 @@ final class UltraShowcaseStoreTests: XCTestCase {
 /// The free example card's words: a table of the lines, then the catalog rules every showcase string answers to.
 final class UltraShowcaseCopyTests: XCTestCase {
 
-    private static let what = "YourPods Ultra adds a transcript, chapters, a summary, key points and moments to episodes you choose."
+    private static let what = "Sillon Ultra adds a transcript, chapters, a summary, key points and moments to episodes you choose."
     private static let notReady = "This episode isn't ready yet."
 
     private static let showcaseKeys = [

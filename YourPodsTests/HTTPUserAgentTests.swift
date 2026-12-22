@@ -97,15 +97,15 @@ final class HTTPUserAgentTests: XCTestCase {
     func test_thirdParty_isFrozenAtOnePointZero() {
         XCTAssertEqual(
             HTTPUserAgent.thirdParty,
-            "YourPods/1.0 (+https://yourpods.app/; \(HTTPUserAgent.platformDescriptor))"
+            "Sillon/1.0 (\(HTTPUserAgent.platformDescriptor))"
         )
-        XCTAssertTrue(HTTPUserAgent.thirdParty.hasPrefix("YourPods/1.0 "))
+        XCTAssertTrue(HTTPUserAgent.thirdParty.hasPrefix("Sillon/1.0 "))
     }
 
     func test_firstParty_carriesVersionAndBuildInSpecFormat() {
         XCTAssertEqual(
             HTTPUserAgent.firstParty,
-            "YourPods/\(marketingVersion) (\(buildNumber)) (+https://yourpods.app/; \(HTTPUserAgent.platformDescriptor))"
+            "Sillon/\(marketingVersion) (\(buildNumber)) (\(HTTPUserAgent.platformDescriptor))"
         )
     }
 

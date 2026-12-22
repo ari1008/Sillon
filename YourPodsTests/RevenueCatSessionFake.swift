@@ -1,4 +1,3 @@
-@_spi(Internal) import RevenueCat
 import Foundation
 @testable import YourPods
 
