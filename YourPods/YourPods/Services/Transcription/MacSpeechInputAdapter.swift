@@ -77,7 +77,13 @@ private final class MacSpeechAudioFileSource: MacSpeechPCMSource {
         guard let buffer = AVAudioPCMBuffer(pcmFormat: processingFormat, frameCapacity: maxFrames) else {
             throw MacSpeechError.conversionFailed
         }
-        try file.read(into: buffer, frameCount: maxFrames)
+        let position = file.framePosition
+        guard position < file.length else { return nil }
+        do { try file.read(into: buffer, frameCount: maxFrames) } catch {
+            // La durée d'un MP3 est une estimation : arrivé un peu avant, le système signale une erreur au lieu de la fin.
+            guard position > 0, Double(file.length - position) < max(2 * processingFormat.sampleRate, Double(file.length) / 100) else { throw error }
+            return nil
+        }
         return buffer.frameLength > 0 ? buffer : nil
     }
 }
