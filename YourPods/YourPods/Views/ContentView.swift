@@ -61,6 +61,8 @@ struct ContentView: View {
     /// See `tabContentRoot(for:)` for why the bar's own safe-area inset cannot
     /// do this.
     @State private var measuredMiniPlayerHeight: CGFloat = 0
+    /// La radio en direct prend la place du mini-lecteur tant qu'elle est ouverte.
+    private var radio: RadioPlayer { .shared }
     
     var body: some View {
         @Bindable var nav = navigationState
@@ -551,8 +553,14 @@ struct ContentView: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if playerManager.currentEpisodeGuid != nil {
-                NowPlayingBar().environment(\.ultraSharingEnabled, ultraStore?.isEnabled == true)
+            if radio.isActive || playerManager.currentEpisodeGuid != nil {
+                Group {
+                    if radio.isActive {
+                        RadioBar()
+                    } else {
+                        NowPlayingBar().environment(\.ultraSharingEnabled, ultraStore?.isEnabled == true)
+                    }
+                }
                     // Measured, not constant: the bar is 97pt normally and 107pt
                     // with a Chapters/Transcript row, and an earlier literal 90
                     // was wrong by 17pt against the taller shape.
@@ -577,7 +585,7 @@ struct ContentView: View {
         // environment flows where the safe-area inset does not.
         .environment(\.miniPlayerHeight, MiniPlayerInset.reserved(
             barHeight: measuredMiniPlayerHeight,
-            isPlaying: playerManager.currentEpisodeGuid != nil
+            isPlaying: radio.isActive || playerManager.currentEpisodeGuid != nil
         ))
     }
 

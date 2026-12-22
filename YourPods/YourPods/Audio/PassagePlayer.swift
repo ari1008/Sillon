@@ -17,6 +17,7 @@ final class PassagePlayer {
         self.resume = nil
         stop()
         if main.isPlaying { main.pause() }
+        RadioPlayer.shared.pause()
         self.resume = resume
         let player = AVPlayer(url: audio)
         self.player = player

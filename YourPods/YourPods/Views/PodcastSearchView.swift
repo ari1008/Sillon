@@ -53,6 +53,10 @@ struct PodcastSearchView: View {
                             }
                     }
                     
+                    if sourceSelection.enabled.contains(.radios), let words = fieldInput.providerQuery, words.count >= 2 {
+                        RadioSearchSection(query: words)
+                    }
+
                     if searchText.isEmpty {
                         SourceListCard()
                         PodcastCategoriesSection()
@@ -212,7 +216,7 @@ struct PodcastSearchView: View {
             apiSecret: settings.podcastIndexApiSecret
         )
         
-        let targets = sourceSelection.enabled.map { source in
+        let targets = sourceSelection.enabled.filter { $0 != .radios }.map { source in
             SearchTarget(id: source.rawValue, title: String(localized: source.title)) { query in
                 switch source {
                 case .podcasts:
@@ -222,7 +226,7 @@ struct PodcastSearchView: View {
                     }
                 case .librivox:
                     return try await LibriVoxCatalog().search(query)
-                case .litterature:
+                case .radios, .litterature:
                     return []
                 case .files:
                     return LocalBookStore.shared.books(matching: query).map(\.asSearchResult)
@@ -254,7 +258,7 @@ private struct SearchBar: View {
                 .font(.title3)
             
             TextField(text: $text) {
-                Text(LocalizedStringResource("sources.search.prompt", defaultValue: "Podcast, book or author",
+                Text(LocalizedStringResource("sources.search.prompt", defaultValue: "Podcast, radio, book or author",
                                              comment: "Placeholder of the field that searches every source at once."))
             }
                 .font(.body)

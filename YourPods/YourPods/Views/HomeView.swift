@@ -61,6 +61,8 @@ struct HomeView: View {
                         HomeSectionView(item: item, groupNames: groupNames)
                     }
 
+                    FavoriteRadiosShelf()
+
                     if settingsManager.showTopShowsOnHome {
                         TopShowsSection(surface: .home) { selectedTopShow = $0 }
                     }

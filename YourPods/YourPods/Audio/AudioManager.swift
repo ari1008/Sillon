@@ -1133,6 +1133,7 @@ final class AudioManager {
     /// Only the remote entry points call it, never `seek(to:)` itself, so the owner's own calls into
     /// the engine cannot loop back here.
     private func remoteSeek(_ request: RemoteSeek) {
+        guard !radioHoldsPlayer else { return }
         if let onRemoteSeek {
             onRemoteSeek(request)
             return
@@ -1158,16 +1159,29 @@ final class AudioManager {
     /// into `play()` / `pause()`, which never call it; nil (no player, tests) acts directly.
     @ObservationIgnored var onRemoteTransport: ((RemoteTransport) -> Void)?
 
+    /// La radio en direct. Tant qu'elle est ouverte, l'écran verrouillé et les écouteurs la commandent, et l'épisode n'y écrit plus.
+    @ObservationIgnored var radio: RadioPlayer?
+    private var radioHoldsPlayer: Bool { radio?.isActive == true }
+
+    /// La radio est fermée : l'écran verrouillé revient à l'épisode en cours.
+    func reclaimNowPlaying() {
+        guard let currentItem else { return }
+        updateNowPlayingInfo(for: currentItem)
+    }
+
     /// Lock-screen / headphone play.
     func handleRemotePlay() {
+        if radioHoldsPlayer { radio?.resume(); return }
         if let onRemoteTransport { onRemoteTransport(.play) } else { play() }
     }
     /// Lock-screen / headphone pause.
     func handleRemotePause() {
+        if radioHoldsPlayer { radio?.pause(); return }
         if let onRemoteTransport { onRemoteTransport(.pause) } else { pause() }
     }
     /// Lock-screen / headphone play-pause toggle: decided on the engine's state, delivered as a play or a pause.
     func handleRemoteTogglePlayPause() {
+        if let radio, radio.isActive { return radio.isMeantToPlay ? radio.pause() : radio.resume() }
         if isPlaying { handleRemotePause() } else { handleRemotePlay() }
     }
 
@@ -2458,6 +2472,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
     /// already ready, otherwise deferred to the `\.status` observer via
     /// `pendingPlaybackRate`.
     private func startPlayerAtCurrentRate() {
+        radio?.close()
         engineStartCount += 1
         player.play()
         guard playbackRate != 1.0 else {
@@ -3791,6 +3806,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
     
     /// Execute a configurable remote command action (AirPods, lock screen).
     func executeRemoteAction(_ action: RemoteCommandAction) {
+        guard !radioHoldsPlayer else { return }
         switch action {
         case .skipBack:
             // The loaded show's distance, else the global: AirPods double-tap and the lock screen's previous.
@@ -5563,6 +5579,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
     /// extrapolation from each write, whatever wrote it. It does not read the clock: the tick dates the write
     /// (`publishNowPlayingProgressIfDrifted`), so a load or an adopt that publishes reads no time it did not before.
     private func publishNowPlayingInfo(_ info: [String: Any]?) {
+        guard !radioHoldsPlayer else { return }
         nowPlayingInfoWriteCount += 1
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         if let elapsed = (info?[MPNowPlayingInfoPropertyElapsedPlaybackTime] as? NSNumber)?.doubleValue,

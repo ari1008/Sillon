@@ -10542,6 +10542,296 @@
     "nl"
    ]
   },
+  "radio.close": {
+   "english": "010a0ab55279a093",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.connecting": {
+   "english": "72021eb70e91b4d5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.country": {
+   "english": "701d021d08c54579",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.failed": {
+   "english": "a64a83620431557d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.favorite.add": {
+   "english": "2461cfb0ed432bab",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.favorite.remove": {
+   "english": "33fb0dd35e917ac5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.favorites": {
+   "english": "7a1f2a83aca9a081",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.chanson": {
+   "english": "6bdae5a4a797dd63",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.chill": {
+   "english": "106eb3ebbb80e49e",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.classical": {
+   "english": "5550f80de667506a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.dance": {
+   "english": "23d2d73543f9d7d9",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.eighties": {
+   "english": "e0033bde009da925",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.electronic": {
+   "english": "a284c4f1684aadaf",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.hits": {
+   "english": "4d616d53988e27e9",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.jazz": {
+   "english": "3e284681b6953703",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.metal": {
+   "english": "ecf783a585cbdf92",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.news": {
+   "english": "69752f2313b2f017",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.rap": {
+   "english": "0cef892a6dc0fe19",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.reggae": {
+   "english": "c9608139ab383ee3",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.rock": {
+   "english": "f302f0ea1db5df02",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.soul": {
+   "english": "70629416ece0407f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.sport": {
+   "english": "9b1f5daf0a3d610e",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.genre.talk": {
+   "english": "449f5a775762cdc5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.home.title": {
+   "english": "fd5feb137b0b5cfc",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.list.failed": {
+   "english": "39a1cfe3887f0c4a",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.live": {
+   "english": "b64ac05f17e64d03",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.paused": {
+   "english": "e159b06187d369a0",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.search.prompt": {
+   "english": "e67a191f6b2dfa4d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "radio.world": {
+   "english": "eab5a889d7622dba",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "savedLists.a11y.row.locked": {
    "english": "2b21a28c334c49a3",
    "languages": [
@@ -12242,6 +12532,26 @@
     "nl"
    ]
   },
+  "source.radios": {
+   "english": "f4a71fe1b1821005",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.radios.summary": {
+   "english": "2998882ba6a000f0",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "sources.footer": {
    "english": "8507035210f566f1",
    "languages": [
@@ -12253,7 +12563,7 @@
    ]
   },
   "sources.search.prompt": {
-   "english": "7accb971fb3e970c",
+   "english": "b2b061b4e8526f12",
    "languages": [
     "de",
     "es",

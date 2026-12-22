@@ -643,7 +643,7 @@ final class NotesLimitParkingTests: XCTestCase {
         let source = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/Views/NotesView.swift"), encoding: .utf8)
         let compact = source.filter { !$0.isWhitespace }
         let wiring = ".accessibilityValue(NotesRowAccessibility.value(colorName:spokenColorName(of:annotation),"
-            + "isDirty:annotation.isDirty,isLimitParked:isLimitParked))"
+            + "isDirty:annotation.isDirty&&notesGoToAServer,isLimitParked:isLimitParked))"
         XCTAssertEqual(compact.components(separatedBy: wiring).count - 1, 1, "the row's Button must speak its sync state through the value")
         XCTAssertFalse(compact.contains(".accessibilityValue(colorName(of:annotation))"),
                        "a second value on the same Button would replace the sync state")

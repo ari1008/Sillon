@@ -17,7 +17,7 @@ struct QueueView: View {
     @Environment(\.ultraStore) private var ultraStore
     @Environment(\.savedListLibrary) private var savedListLibrary
     @Environment(\.ultraRun) private var ultraRun
-    @AppStorage("hasSeenQueueMessage") private var hasSeenQueueMessage = false
+    @AppStorage("hasSeenQueueMessage") private var hasSeenQueueMessage = true   // La carte vante une offre qui n'existe pas dans Sillon.
     @State private var showDismissableMessage = true
     @State private var itemToRemove: QueueItem?
     @State private var showRemovalDialog = false
