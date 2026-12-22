@@ -3742,6 +3742,46 @@
     "nl"
    ]
   },
+  "books.chapters": {
+   "english": "9831375bc65196d8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "books.language.all": {
+   "english": "42f129fe19edbbe3",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "books.language.french": {
+   "english": "7458199fe97a1840",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "books.search.prompt": {
+   "english": "0587ba2779703685",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "bulkUndo.hid": {
    "english": "363c647c265d512c",
    "languages": [
@@ -11142,6 +11182,76 @@
     "nl"
    ]
   },
+  "source.librivox": {
+   "english": "bb7da82f05977a8c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.librivox.summary": {
+   "english": "e8e6e6532e051f01",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.podcasts": {
+   "english": "6ac749b31f9a09ef",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "source.podcasts.summary": {
+   "english": "cb37edf37c147ac7",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "sources.footer": {
+   "english": "8507035210f566f1",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "sources.search.prompt": {
+   "english": "7accb971fb3e970c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "sources.title": {
+   "english": "caf85b0888d78f1f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "stats.card.listenTime": {
    "english": "3107132f6fa4ad5b",
    "languages": [
@@ -12614,6 +12724,16 @@
   },
   "tab.settings": {
    "english": "74a883a037bc227f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "tab.sources": {
+   "english": "caf85b0888d78f1f",
    "languages": [
     "de",
     "es",

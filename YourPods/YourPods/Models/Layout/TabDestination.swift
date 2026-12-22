@@ -74,8 +74,8 @@ enum TabDestination: String, Codable, CaseIterable, Identifiable {
             return LocalizedStringResource("tab.upNext", defaultValue: "Up Next",
                 comment: "Tab bar item for the playback queue — what plays after the current episode. Keep it very short.")
         case .addPodcasts:
-            return LocalizedStringResource("tab.addPodcasts", defaultValue: "Add Podcasts",
-                comment: "Tab bar item for searching and subscribing to new shows. Keep it very short.")
+            return LocalizedStringResource("tab.sources", defaultValue: "Sources",
+                comment: "Tab bar item for the places podcasts and audiobooks come from, and for searching them. Keep it very short.")
         case .settings:
             return LocalizedStringResource("tab.settings", defaultValue: "Settings",
                 comment: "Tab bar item for app settings. Keep it very short.")
@@ -109,7 +109,7 @@ enum TabDestination: String, Codable, CaseIterable, Identifiable {
         case .home:        return "house.fill"
         case .library:     return "books.vertical.fill"
         case .upNext:      return "list.bullet"
-        case .addPodcasts: return "plus.circle"
+        case .addPodcasts: return "magnifyingglass"
         case .settings:    return "gear"
         case .notes:       return "note.text"
         case .downloads:   return "arrow.down.circle"

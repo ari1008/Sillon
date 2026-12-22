@@ -97,6 +97,9 @@ final class RSSService: Sendable {
         authHeader: String? = nil
     ) async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])? {
         let sanitizedUrl = URLSanitizer.sanitize(feedUrl)
+        if let book = ArchiveBook.identifier(fromFeedURL: sanitizedUrl) {
+            return try await fetchBook(identifier: book, url: sanitizedUrl)
+        }
         guard let url = URL(string: sanitizedUrl) else {
             throw RSSError.invalidURL
         }
@@ -177,6 +180,18 @@ final class RSSService: Sendable {
         }
 
         return result
+    }
+
+    /// Un livre d'Internet Archive. La date de la dernière lecture tient lieu de validateur : relu dans la semaine, il est
+    /// « inchangé », comme un flux qui répond 304.
+    private func fetchBook(identifier: String, url: String) async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])? {
+        if let read = await FeedValidatorStore.shared.validator(for: url, authFingerprint: nil),
+           read.storedAt > Date().addingTimeInterval(-BookFeed.refreshInterval) { return nil }
+        let book = try await ArchiveBook.fetch(identifier: identifier, session: session)
+        let now = Date()
+        await FeedValidatorStore.shared.remember(
+            ConditionalCacheEntry(etag: "livre-\(Int(now.timeIntervalSince1970))", lastModified: nil, storedAt: now), for: url)
+        return book
     }
 
     // MARK: - Validator persistence

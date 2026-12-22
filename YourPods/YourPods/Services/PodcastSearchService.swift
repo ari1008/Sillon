@@ -14,12 +14,12 @@ struct PodcastSearchResult: Identifiable, Sendable {
 }
 
 /// Protocol for podcast search providers.
-protocol PodcastSearchProvider {
+protocol PodcastSearchProvider: Sendable {
     func search(_ query: String) async throws -> [PodcastSearchResult]
 }
 
 /// Result of resolving which search provider to use.
-enum SearchProviderResult {
+enum SearchProviderResult: Sendable {
     case provider(PodcastSearchProvider)
     case missingCredentials(String)
 }
