@@ -260,7 +260,8 @@ private struct RecentEpisodeButton: View {
             downloadManager.activeDownloads[episode.guid])
         let isHidden = podcastManager.episodeActionSync.isHidden(guid: episode.guid)
 
-        Button(action: onDetails) {
+        // En trois morceaux : d'un seul tenant, l'expression dépasse ce que le compilateur de Xcode 27.3 sait vérifier.
+        let card = Button(action: onDetails) {
             RecentEpisodeCard(
                 episode: episode,
                 isNew: isNew,
@@ -269,52 +270,61 @@ private struct RecentEpisodeButton: View {
             )
         }
         .buttonStyle(.plain)
-        .contextMenu {
-            Button(action: onPlay) {
-                Label("Play", systemImage: "play.fill")
-            }
-            Button(action: onPlayNext) {
-                Label("Play Next", systemImage: "text.insert")
-            }
-            Button(action: onAddToQueue) {
-                Label("Add to Queue", systemImage: "text.append")
-            }
-            if savedListLibrary != nil {
-                Button(action: onAddToPlaylist) {
-                    Label("Add to Playlist…", systemImage: "text.badge.plus")
-                }
-            }
-            Divider()
-            Button(action: onDownload) {
-                Label(
-                    EpisodeDownloadHelper.downloadLabel(isDownloaded: isDownloaded, isFailed: isDownloadFailed),
-                    systemImage: EpisodeDownloadHelper.downloadIcon(isDownloaded: isDownloaded, isFailed: isDownloadFailed)
-                )
-            }
-            Button(action: onMarkPlayed) {
-                Label("Mark as Played", systemImage: "checkmark.circle")
-            }
-            Button(action: onToggleHidden) {
-                Label(isHidden ? "Unhide" : "Hide", systemImage: isHidden ? "eye" : "eye.slash")
-            }
-            Divider()
-            Button(action: onDetails) {
-                Label("Details", systemImage: "info.circle")
-            }
-        }
+        .contextMenu { menu(isDownloaded: isDownloaded, isDownloadFailed: isDownloadFailed, isHidden: isHidden) }
         // MARK: VoiceOver - Recent Episodes
-        .accessibilityAction(named: "Play") { onPlay() }
-        .accessibilityAction(named: "Play Next") { onPlayNext() }
-        .accessibilityAction(named: "Add to Queue") { onAddToQueue() }
-        .accessibilityActions {
-            if savedListLibrary != nil {
-                Button("Add to Playlist", action: onAddToPlaylist)
+        let queueable = card
+            .accessibilityAction(named: "Play") { onPlay() }
+            .accessibilityAction(named: "Play Next") { onPlayNext() }
+            .accessibilityAction(named: "Add to Queue") { onAddToQueue() }
+            .accessibilityActions { playlistAction }
+        let markable = queueable
+            .accessibilityAction(named: EpisodeDownloadHelper.accessibilityActionName(isDownloaded: isDownloaded, isFailed: isDownloadFailed)) { onDownload() }
+            .accessibilityAction(named: "Mark as Played") { onMarkPlayed() }
+        markable
+            .accessibilityAction(named: isHidden ? "Unhide" : "Hide") { onToggleHidden() }
+            .accessibilityAction(named: "Details") { onDetails() }
+    }
+
+    @ViewBuilder
+    private var playlistAction: some View {
+        if savedListLibrary != nil {
+            Button("Add to Playlist", action: onAddToPlaylist)
+        }
+    }
+
+    @ViewBuilder
+    private func menu(isDownloaded: Bool, isDownloadFailed: Bool, isHidden: Bool) -> some View {
+        Button(action: onPlay) {
+            Label("Play", systemImage: "play.fill")
+        }
+        Button(action: onPlayNext) {
+            Label("Play Next", systemImage: "text.insert")
+        }
+        Button(action: onAddToQueue) {
+            Label("Add to Queue", systemImage: "text.append")
+        }
+        if savedListLibrary != nil {
+            Button(action: onAddToPlaylist) {
+                Label("Add to Playlist…", systemImage: "text.badge.plus")
             }
         }
-        .accessibilityAction(named: EpisodeDownloadHelper.accessibilityActionName(isDownloaded: isDownloaded, isFailed: isDownloadFailed)) { onDownload() }
-        .accessibilityAction(named: "Mark as Played") { onMarkPlayed() }
-        .accessibilityAction(named: isHidden ? "Unhide" : "Hide") { onToggleHidden() }
-        .accessibilityAction(named: "Details") { onDetails() }
+        Divider()
+        Button(action: onDownload) {
+            Label(
+                EpisodeDownloadHelper.downloadLabel(isDownloaded: isDownloaded, isFailed: isDownloadFailed),
+                systemImage: EpisodeDownloadHelper.downloadIcon(isDownloaded: isDownloaded, isFailed: isDownloadFailed)
+            )
+        }
+        Button(action: onMarkPlayed) {
+            Label("Mark as Played", systemImage: "checkmark.circle")
+        }
+        Button(action: onToggleHidden) {
+            Label(isHidden ? "Unhide" : "Hide", systemImage: isHidden ? "eye" : "eye.slash")
+        }
+        Divider()
+        Button(action: onDetails) {
+            Label("Details", systemImage: "info.circle")
+        }
     }
 }
 

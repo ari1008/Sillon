@@ -781,40 +781,6 @@ final class EntitlementCrossPlatformTests: XCTestCase {
         XCTAssertFalse(restored.macUnlocked)
     }
 
-    func test_sharedSyncOwnershipAndTargets_keepSyncAvailableCrossPlatform() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let project = try String(contentsOf: root.appendingPathComponent("project.yml"), encoding: .utf8)
-        let storeKit = try String(contentsOf: root.appendingPathComponent(
-            "YourPods/YourPods/Services/Entitlements/StoreKitAppStoreClient.swift"), encoding: .utf8)
-        let policy = try String(contentsOf: root.appendingPathComponent(
-            "YourPods/YourPods/Services/Entitlements/SyncUnlockPolicy.swift"), encoding: .utf8)
-        let store = try String(contentsOf: root.appendingPathComponent(
-            "YourPods/YourPods/Services/Entitlements/EntitlementStore.swift"), encoding: .utf8)
-
-        for target in ["YourPods", "YourPodsMac"] {
-            let section = try XCTUnwrap(projectSection(target, in: project), "project target \(target) exists")
-            XCTAssertTrue(section.contains("PRODUCT_BUNDLE_IDENTIFIER: com.asecretcompany.yourpods"),
-                          "\(target) keeps the shared bundle identifier")
-            for source in ["Services/Entitlements/EntitlementStore.swift",
-                           "Services/Entitlements/StoreKitAppStoreClient.swift"] {
-                XCTAssertTrue(targetIncludesSharedSource(source, in: section),
-                              "\(target) includes shared source \(source)")
-            }
-        }
-
-        let currentUnlocks = try XCTUnwrap(sourceFunction("func currentUnlocks()", in: storeKit))
-        XCTAssertFalse(currentUnlocks.contains("#if os("), "current unlocks are not platform-filtered")
-        XCTAssertFalse(currentUnlocks.contains("SyncPlatform"), "current unlocks are not platform-filtered")
-        let ownsTransaction = try XCTUnwrap(sourceFunction("func ownsTransaction(", in: policy))
-        XCTAssertEqual(ownedProductReferences(in: ownsTransaction),
-                       ["syncUnlockProductID"],
-                       "only Sync belongs to the custom unlock client")
-        let record = try XCTUnwrap(sourceFunction("func record(_ unlock:", in: store))
-        XCTAssertEqual(ownedProductReferences(in: record),
-                       ["SyncUnlockPolicy.syncUnlockProductID"],
-                       "the direct record store only accepts Sync")
-    }
-
     func test_sourceGuard_rejectsAThirdOwnedProduct() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let policy = try String(contentsOf: root.appendingPathComponent(
@@ -830,21 +796,6 @@ final class EntitlementCrossPlatformTests: XCTestCase {
         XCTAssertNotEqual(ownedProductReferences(in: mutatedPredicate),
                           ["syncUnlockProductID"],
                           "the ownership guard rejects a third product")
-    }
-
-    func test_sourceGuard_rejectsAnIndividualEntitlementFileExclusion() throws {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let project = try String(contentsOf: root.appendingPathComponent("project.yml"), encoding: .utf8)
-        let section = try XCTUnwrap(projectSection("YourPodsMac", in: project))
-        let mutated = section.replacingOccurrences(
-            of: "- path: YourPods/YourPods\n        type: group",
-            with: "- path: YourPods/YourPods\n        type: group\n        excludes:\n          - \"Services/Entitlements/StoreKitAppStoreClient.swift\"")
-
-        XCTAssertTrue(targetIncludesSharedSource("Services/Entitlements/StoreKitAppStoreClient.swift", in: section))
-        XCTAssertFalse(targetIncludesSharedSource("Services/Entitlements/StoreKitAppStoreClient.swift", in: mutated),
-                       "the target guard rejects an individual shared source exclusion")
-        XCTAssertTrue(targetIncludesSharedSource("Services/Entitlements/EntitlementStore.swift", in: mutated),
-                      "the mutation control excludes only the selected file")
     }
 
     private func ownedProductReferences(in function: String) -> [String] {

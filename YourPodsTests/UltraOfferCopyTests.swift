@@ -83,7 +83,7 @@ final class UltraOfferCopyTests: XCTestCase {
     /// Subscribe is spoken with the product, the price and the period; with no price it is the button's own word.
     func test_theSubscribeLabel_carriesProductPriceAndPeriod() {
         XCTAssertEqual(UltraOfferCopy.buyAccessibilityLabel(price: "$1.00", locale: english),
-                       "Subscribe to YourPods Ultra, $1.00 per month")
+                       "Subscribe to Sillon Ultra, $1.00 per month")
         XCTAssertEqual(UltraOfferCopy.buyAccessibilityLabel(price: nil, locale: english), String(localized: UltraOfferCopy.buy))
     }
 
@@ -93,9 +93,9 @@ final class UltraOfferCopyTests: XCTestCase {
     /// default to it, so every surface that does not offer yearly draws what it drew before); yearly is the same words a year apart.
     func test_thePlanCopy_followsThePlan_andMonthlyIsTodays() {
         let rows: [(plan: UltraPlan, price: String, line: String, renewalKey: String, label: String)] = [
-            (.monthly, "$1.00", "$1.00 per month", "ultra.offer.renewal", "Subscribe to YourPods Ultra, $1.00 per month"),
-            (.yearly, "$8.50", "$8.50 per year", "ultra.offer.renewal.yearly", "Subscribe to YourPods Ultra, $8.50 per year"),
-            (.yearly, "8,50 €", "8,50 € per year", "ultra.offer.renewal.yearly", "Subscribe to YourPods Ultra, 8,50 € per year"),
+            (.monthly, "$1.00", "$1.00 per month", "ultra.offer.renewal", "Subscribe to Sillon Ultra, $1.00 per month"),
+            (.yearly, "$8.50", "$8.50 per year", "ultra.offer.renewal.yearly", "Subscribe to Sillon Ultra, $8.50 per year"),
+            (.yearly, "8,50 €", "8,50 € per year", "ultra.offer.renewal.yearly", "Subscribe to Sillon Ultra, 8,50 € per year"),
         ]
         for row in rows {
             XCTAssertEqual(String(localized: UltraOfferCopy.price(row.price, plan: row.plan, locale: english)), row.line, "\(row.plan)")
@@ -243,35 +243,35 @@ final class UltraOfferCopyTests: XCTestCase {
     /// The English is the brief's copy, word for word.
     func test_theEnglish_isTheBriefsCopy() throws {
         let expected: [String: String] = [
-            "ultra.offer.title": "YourPods Ultra",
+            "ultra.offer.title": "Sillon Ultra",
             "ultra.offer.point.summaries": "Summaries and key points, so you can decide what to hear",
             "ultra.offer.point.chapters": "Chapters and topics you can jump to",
             "ultra.offer.point.moments": "Moments worth hearing, ready for Up Next",
             "ultra.offer.point.allowance": "Works on a monthly allowance of episodes",
-            "ultra.offer.point.includesPro": "Includes everything in YourPods Pro",
+            "ultra.offer.point.includesPro": "Includes everything in Sillon Pro",
             "ultra.offer.price": "%@ per month",
             "ultra.offer.renewal": "Renews every month until you cancel. Cancel any time in the App Store.",
             "ultra.offer.buy": "Subscribe",
-            "ultra.offer.buy.a11y": "Subscribe to YourPods Ultra, %@ per month",
+            "ultra.offer.buy.a11y": "Subscribe to Sillon Ultra, %@ per month",
             "ultra.offer.restore": "Restore Purchases",
             "ultra.offer.confirming": "Your purchase is being confirmed. This can take a minute.",
             "ultra.offer.waitingForApproval": "Waiting for approval",
-            "ultra.offer.otherAccount": "This purchase belongs to another YourPods account. Sign in to that account to use it.",
+            "ultra.offer.otherAccount": "This purchase belongs to another Sillon account. Sign in to that account to use it.",
             "ultra.offer.purchaseFailed": "Something went wrong with the purchase. If you were charged, Ultra will appear shortly. Otherwise, try again.",
             "ultra.offer.nothingToRestore": "No Ultra purchase was found for this account.",
             "ultra.offer.webBilled": "Your Pro is billed on the web.",
-            "ultra.offer.webBilled.add": "Add Ultra in your YourPods account.",
-            "ultra.offer.webBilled.link": "Open your YourPods account",
+            "ultra.offer.webBilled.add": "Add Ultra in your Sillon account.",
+            "ultra.offer.webBilled.link": "Open your Sillon account",
             "ultra.offer.doNotShowAgain": "Don't show again",
-            "ultra.offer.row.title": "YourPods Ultra",
+            "ultra.offer.row.title": "Sillon Ultra",
             "ultra.offer.row.subtitle": "Summaries, chapters and key moments for your episodes",
             "ultra.offer.restoreFailed": "Couldn't check your purchases. Try again.",
-            "ultra.offer.confirmed": "YourPods Ultra is on.",
-            "ultra.offer.doNotShowAgain.hint": "Hides the YourPods Ultra row in Settings on this device.",
+            "ultra.offer.confirmed": "Sillon Ultra is on.",
+            "ultra.offer.doNotShowAgain.hint": "Hides the Sillon Ultra row in Settings on this device.",
             "ultra.offer.confirmingOverdue": "This is taking longer than expected. If Ultra doesn't appear, contact support.",
             "ultra.offer.confirmingSandbox": "Test purchases unlock Ultra only on accounts enabled for testing.",
             "ultra.offer.price.yearly": "%@ per year",
-            "ultra.offer.buy.a11y.yearly": "Subscribe to YourPods Ultra, %@ per year",
+            "ultra.offer.buy.a11y.yearly": "Subscribe to Sillon Ultra, %@ per year",
             "ultra.offer.renewal.yearly": "Renews every year until you cancel. Cancel any time in the App Store.",
             "ultra.offer.plan.yearly": "Yearly",
             "ultra.offer.plan.monthly": "Monthly",
@@ -401,7 +401,7 @@ final class UltraOfferCopyTests: XCTestCase {
         }
     }
 
-    /// "YourPods Ultra is on." is announced only when confirming ends because the session says Ultra. The sheet usually sees confirming
+    /// "Sillon Ultra is on." is announced only when confirming ends because the session says Ultra. The sheet usually sees confirming
     /// turn into nothing first (the session flips before the plan's reload lands), and an account switch or a sign-out makes that same
     /// change with Ultra off, so the state alone cannot decide.
     func test_theSheet_announcesUltraIsOn_onlyWhenTheSessionEndsConfirming() {

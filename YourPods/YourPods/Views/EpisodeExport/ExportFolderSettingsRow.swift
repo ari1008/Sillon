@@ -37,7 +37,7 @@ struct ExportFolderSettingsRow: View {
 
     static var footer: String {
         String(localized: "export.settings.footer",
-               defaultValue: "Saved episodes go into a YourPods folder inside this one. Choose your Obsidian vault to see them in Obsidian.",
+               defaultValue: "Saved episodes go into a Sillon folder inside this one. Choose your Obsidian vault to see them in Obsidian.",
                comment: "Footer under the Notes settings. 'Obsidian' is a product name: keep it untranslated. 'YourPods' is the name of the folder the app creates, also untranslated.")
     }
 

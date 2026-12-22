@@ -7,7 +7,7 @@ enum UltraPageCopy {
 
     /// The product's name, the same in every language. Titles the Settings pane and the page.
     static var name: String {
-        String(localized: "ultra.name", defaultValue: "YourPods Ultra",
+        String(localized: "ultra.name", defaultValue: "Sillon Ultra",
                comment: "The product's name. Never translated: it is the same in every language. Titles the Ultra pane of Settings and the Ultra page.")
     }
 

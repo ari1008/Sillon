@@ -1,5 +1,4 @@
 import SwiftUI
-import FirebaseAuth
 import os
 
 /// Why a `forkProfile` call failed — and therefore how loudly `forkAndSave`

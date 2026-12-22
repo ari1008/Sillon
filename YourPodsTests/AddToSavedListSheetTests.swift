@@ -385,9 +385,9 @@ final class AddToSavedListSheetTests: XCTestCase {
         let hosts: [Host] = [
             ("Views/PodcastDetailView.swift", "private func contextMenuItems(", "ifsavedListLibrary!=nil{", "onMenuAction(.addToPlaylist)", nil, true,
              "the episode page's long-press sends the action its ⋯ menu sends, to the sheet the page already holds"),
-            ("Views/Home/RecentlyUpdatedSection.swift", ".contextMenu {", "ifsavedListLibrary!=nil{", "onAddToPlaylist",
+            ("Views/Home/RecentlyUpdatedSection.swift", "private func menu(", "ifsavedListLibrary!=nil{", "onAddToPlaylist",
              "SavedListSheetItem(episode:episode,library:savedListLibrary)", true, "a Recently Updated card"),
-            ("Views/Components/DownloadedRecordRow.swift", ".contextMenu {", "ifletonAddToPlaylist{", "onAddToPlaylist", nil, false,
+            ("Views/Components/DownloadedRecordRow.swift", "private var menu: some View", "ifletonAddToPlaylist{", "onAddToPlaylist", nil, false,
              "a not-subscribed download"),
             ("Views/PodcastSearchView.swift", ".contextMenu {", "ifsavedListLibrary!=nil{",
              "addToPlaylist(episode,audioUrl:audioUrl)", "SavedListSheetItem(queueItem:item,library:savedListLibrary)", true,

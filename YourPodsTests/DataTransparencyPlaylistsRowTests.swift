@@ -7,7 +7,7 @@ import XCTest
 ///
 /// The row goes through `String(localized:)` because `dataRow(icon:label:detail:)` takes a `String` and draws it verbatim, so a
 /// bare literal would ship in English in every language. It sits in the YourPods Sync account section after Favorites, outside
-/// the Ultra gate, and its detail ends with "YourPods Pro accounts only." so it does not read as Sync-tier collection (playlists
+/// the Ultra gate, and its detail ends with "Sillon Pro accounts only." so it does not read as Sync-tier collection (playlists
 /// on the device are free for everyone; only syncing them is Pro).
 final class DataTransparencyPlaylistsRowTests: XCTestCase {
 
@@ -15,7 +15,7 @@ final class DataTransparencyPlaylistsRowTests: XCTestCase {
     private static let detailKey = "privacy.playlists.detail"
     private static let englishLabel = "Playlists"
     private static let englishDetail =
-        "Each playlist's name and items, each item sent with the episode title, the show title and the artwork link. YourPods Pro accounts only."
+        "Each playlist's name and items, each item sent with the episode title, the show title and the artwork link. Sillon Pro accounts only."
     private static let languages = ["de", "es", "fr", "it", "nl"]
 
     private func repoFile(_ path: String) throws -> Data {
@@ -96,11 +96,11 @@ final class DataTransparencyPlaylistsRowTests: XCTestCase {
     func test_theDetail_saysWhatIsSent_andForWhom_inEveryLanguage() throws {
         let strings = try catalogStrings()
         let closing = [
-            "de": "Nur für YourPods-Pro-Accounts.",
-            "es": "Solo para cuentas de YourPods Pro.",
-            "fr": "Réservé aux comptes YourPods Pro.",
-            "it": "Solo per gli account YourPods Pro.",
-            "nl": "Alleen voor YourPods Pro-accounts.",
+            "de": "Nur für Sillon-Pro-Accounts.",
+            "es": "Solo para cuentas de Sillon Pro.",
+            "fr": "Réservé aux comptes Sillon Pro.",
+            "it": "Solo per gli account Sillon Pro.",
+            "nl": "Alleen voor Sillon Pro-accounts.",
         ]
         for (language, sentence) in closing {
             let detail = try XCTUnwrap(value(Self.detailKey, language, in: strings), "no \(language) detail")

@@ -1,5 +1,4 @@
 import Foundation
-import RevenueCat
 import os
 
 // ─── YourPods Sync ───────────────────────────────────────────────────────
@@ -133,7 +132,6 @@ final class SubscriptionManager: NSObject {
     private static let logger = Logger(subsystem: "com.yourpods", category: "subscription")
     private static let ultraLogger = Logger(subsystem: "com.yourpods", category: "ultra")
 
-    private static let apiKey = "YOUR_REVENUECAT_API_KEY"
 
     // MARK: - RevenueCat Identity Seam
 
@@ -181,12 +179,7 @@ final class SubscriptionManager: NSObject {
             client = configureClient(appUserID)
         } else {
             // A previously configured process must retain its sole SDK instance.
-            if Purchases.isConfigured {
-                client = Purchases.shared
-            } else {
-                client = Purchases.configure(with: .builder(withAPIKey: Self.apiKey)
-                    .with(appUserID: appUserID).build())
-            }
+            client = Purchases.shared
         }
         configuredClient = client
         isConfigured = true
@@ -892,7 +885,7 @@ enum SubscriptionError: LocalizedError {
             // or a purchase result was discarded because the identity changed mid-purchase (the listener may have been
             // charged, hence the Restore Purchases pointer).
             return String(localized: "subscription.error.sessionNotConfirmed",
-                          defaultValue: "We couldn't confirm your YourPods account. Check your connection and try again. If you were charged, choose Restore Purchases.",
+                          defaultValue: "We couldn't confirm your Sillon account. Check your connection and try again. If you were charged, choose Restore Purchases.",
                           comment: "Alert text in the paywall when Subscribe or Restore Purchases cannot run because the signed-in YourPods account could not be confirmed (no connection, or the account changed during the purchase). 'YourPods' is a product name and is never translated. 'Restore Purchases' must match the translation of that button on the same screen.")
         case .notConfigured:
             return "Sign in to your YourPods account to buy or restore a subscription."
@@ -905,9 +898,9 @@ enum SubscriptionError: LocalizedError {
 /// Which RevenueCat offering and App Store product sell YourPods Ultra.
 enum UltraPurchasePolicy {
     /// The monthly product, the one sold before the yearly plan.
-    static let productID = "com.asecretcompany.yourpods.ultra.monthly"
+    static let productID = "com.ari1008.sillon.ultra.monthly"
     /// The yearly product: same subscription group and level as monthly, no introductory offer.
-    static let yearlyProductID = "com.asecretcompany.yourpods.ultra.yearly"
+    static let yearlyProductID = "com.ari1008.sillon.ultra.yearly"
     static let offeringID = "ultra"
     /// The RevenueCat entitlement the Ultra product grants (beside `pro`). Read only for `rcHasUltraEntitlement`.
     static let entitlementID = "ultra"
@@ -961,7 +954,6 @@ private extension SubscriptionPeriod {
         case .year: return value == 1 ? "year" : "\(value) years"
         case .week: return value == 1 ? "week" : "\(value) weeks"
         case .day: return value == 1 ? "day" : "\(value) days"
-        @unknown default: return ""
         }
     }
 }

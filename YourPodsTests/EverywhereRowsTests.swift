@@ -13,9 +13,9 @@ final class EverywhereRowsTests: XCTestCase {
     func test_rows_byDeviceAndMacListing() throws {
         let appStore = try XCTUnwrap(GetStartedLinks.appStore, "the App Store link is a fixed, valid URL")
         let phoneWatch: Expected = (.watch, "Apple Watch", "Plays on its own, or controls your iPhone.", "applewatch")
-        let otherWatch: Expected = (.watch, "Apple Watch", "With YourPods on your iPhone: plays on its own, or controls the iPhone.", "applewatch")
+        let otherWatch: Expected = (.watch, "Apple Watch", "With Sillon on your iPhone: plays on its own, or controls the iPhone.", "applewatch")
         let phoneCar: Expected = (.carPlay, "CarPlay", "Plug in or connect. Nothing to set up.", "car.fill")
-        let otherCar: Expected = (.carPlay, "CarPlay", "With YourPods on your iPhone. Nothing to set up.", "car.fill")
+        let otherCar: Expected = (.carPlay, "CarPlay", "With Sillon on your iPhone. Nothing to set up.", "car.fill")
         func platforms(_ name: String) -> Expected { (.otherPlatforms, name, "The same app, on the App Store.", "ipad.and.iphone") }
         let lockPhone: Expected = (.lockScreen, "Lock Screen and widgets",
                                    "Controls on your Lock Screen, in the Dynamic Island and on your Home Screen.", "lock.iphone")
@@ -61,9 +61,9 @@ final class EverywhereRowsTests: XCTestCase {
     // MARK: - Visual label
 
     func test_visualLabel_dropsMacUntilListed() {
-        XCTAssertEqual(EverywhereRows.visualLabel(macIsOnTheAppStore: false), "YourPods on iPhone, the Lock Screen, CarPlay and Apple Watch")
+        XCTAssertEqual(EverywhereRows.visualLabel(macIsOnTheAppStore: false), "Sillon on iPhone, the Lock Screen, CarPlay and Apple Watch")
         XCTAssertEqual(EverywhereRows.visualLabel(macIsOnTheAppStore: true),
-                       "YourPods on iPhone, the Lock Screen, CarPlay, Apple Watch and Mac")
+                       "Sillon on iPhone, the Lock Screen, CarPlay, Apple Watch and Mac")
     }
 
     /// The label names what the picture draws, device by device (the switch over `EverywhereVisual.Device` stops compiling when

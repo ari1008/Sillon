@@ -43,7 +43,7 @@ final class SyncUnlockGateTests: XCTestCase {
         let cases: [(remaining: [ServerProfile], unlocked: Bool, expected: ServerProfile?, label: String)] = [
             ([nc, vault], false, vault, "locked: skips the locked gPodder profile for Vault"),
             ([nc, gnet], false, nil, "EDGE: locked, every remaining profile needs the unlock"),
-            ([pro, nc], false, pro, "locked: a YourPods profile is decided by the server, so it qualifies"),
+            ([pro, nc], false, pro, "locked: a Sillon profile is decided by the server, so it qualifies"),
             ([nc], true, nc, "unlocked: the gPodder profile qualifies"),
             ([], false, nil, "EDGE: no profiles left"),
         ]
@@ -236,8 +236,8 @@ final class SyncUnlockGateTests: XCTestCase {
         var resource = SyncUnlockCopy.body
         resource.locale = Locale(identifier: "en")
         let body = String(localized: resource)
-        for needle in ["subscriptions and listen positions", "YourPods on your other devices", "Nextcloud", "gPodder",
-                       "web player if you have YourPods Pro", "One-time purchase", "for life"] {
+        for needle in ["subscriptions and listen positions", "Sillon on your other devices", "Nextcloud", "gPodder",
+                       "web player if you have Sillon Pro", "One-time purchase", "for life"] {
             XCTAssertTrue(body.contains(needle), "the sheet says \(needle.debugDescription): \(body)")
         }
         XCTAssertFalse(body.contains("One payment, no subscription"), "the old body is gone")

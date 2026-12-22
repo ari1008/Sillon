@@ -60,7 +60,7 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
         "player.error.offlineWillRetry": "No connection. Will retry when network returns.",
         "player.error.playbackFailed": "Playback failed. Check your connection.",
         // ChangePasswordView.
-        "account.error.notConnected": "Not connected to YourPods Sync. Please try again.",
+        "account.error.notConnected": "Not connected to Sillon Sync. Please try again.",
         "account.error.currentPasswordIncorrect": "Current password is incorrect.",
         "account.error.passwordTooWeak": "Choose a stronger password. It can’t be a common password or match your email.",
         "account.error.unexpectedDetail": "An unexpected error occurred: %@",
@@ -68,7 +68,7 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
         "account.error.deletionFailed": "Deletion failed: %@. Please try again or contact support.",
         "account.export.failed": "Export failed: %@",
         "migration.error.failed": "Migration failed: %@",
-        "stats.error.requiresAccount": "Listening stats require a YourPods Sync account.",
+        "stats.error.requiresAccount": "Listening stats require a Sillon Sync account.",
         // YourPodsProError — read by the sync error banner (PodcastManager's
         // `lastSyncError`), by ChangePasswordView and by ProfileSelectionView's
         // failed-connect message. `syncError.rateLimited` is deliberately absent:
@@ -77,9 +77,9 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
         "syncError.invalidServerURL": "Invalid server URL",
         "syncError.invalidResponse": "Unexpected response format",
         "syncError.sessionExpired": "Session expired. Please sign in again.",
-        "syncError.notAuthorized": "YourPods Sync is not authorized for this account. Your subscription may have lapsed.",
-        "syncError.subscriptionRequired": "YourPods Sync subscription required.",
-        "syncError.accountLocked": "Sync is paused for this YourPods account.",
+        "syncError.notAuthorized": "Sillon Sync is not authorized for this account. Your subscription may have lapsed.",
+        "syncError.subscriptionRequired": "Sillon Sync subscription required.",
+        "syncError.accountLocked": "Sync is paused for this Sillon account.",
         "syncError.syncLocked": "Sync is locked on this device. Unlock sync to continue.",
         "syncError.serverError": "Server error (%@)",
         "syncError.requestFailed": "Request failed (%@)",
@@ -99,13 +99,12 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
         "feed.error.requestFailed": "Feed request failed (%@)",
         "feed.error.parseFailed": "Failed to parse feed: %@",
         "feed.error.empty": "Feed returned no content",
-        "account.auth.notSignedIn": "Not signed in. Please sign in to your YourPods Sync account.",
+        "account.auth.notSignedIn": "Not signed in. Please sign in to your Sillon Sync account.",
         "account.auth.invalidCredentials": "Invalid email or password. Please try again.",
         "account.auth.invalidEmail": "Please enter a valid email address.",
         "account.auth.emailInUse": "An account with this email already exists. Try signing in instead.",
         "account.auth.networkError": "Network error: %@",
-        "account.auth.unavailableInBuild": "YourPods Sync is not available in this build. Please download YourPods from the App Store.",
-        "account.auth.weakPassword": "Password is too weak. Please use at least 6 characters.",
+        "account.auth.unavailableInBuild": "Sillon Sync is not available in this build. Please download Sillon from the App Store.",
         "loginFlow.error.serverRejected": "Server does not support automatic login. Use an app password instead.",
         "loginFlow.error.invalidResponse": "Unexpected response from server.",
         "loginFlow.error.timeout": "Login timed out. Please try again.",
@@ -121,7 +120,7 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "Playback failed. Check your connection.",
         ],
         "YourPods/YourPods/Views/ChangePasswordView.swift": [
-            "Not connected to YourPods Sync. Please try again.",
+            "Not connected to Sillon Sync. Please try again.",
             "Current password is incorrect.",
             // Kept after `account.error.sessionExpired` was deleted: the key is
             // gone, so re-adding the `.unauthorized` arm would most likely
@@ -140,7 +139,7 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "An unexpected error occurred: ",
         ],
         "YourPods/YourPods/Views/ProStatsView.swift": [
-            "Listening stats require a YourPods Sync account.",
+            "Listening stats require a Sillon Sync account.",
         ],
         // Every sentence YourPodsProError shows a user, plus the four `reason`
         // halves that get interpolated into the connection failure. These were
@@ -150,9 +149,9 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "Invalid server URL",
             "Unexpected response format",
             "Session expired. Please sign in again.",
-            "YourPods Sync is not authorized for this account. Your subscription may have lapsed.",
-            "YourPods Sync subscription required.",
-            "Sync is paused for this YourPods account.",
+            "Sillon Sync is not authorized for this account. Your subscription may have lapsed.",
+            "Sillon Sync subscription required.",
+            "Sync is paused for this Sillon account.",
             "Sync is locked on this device. Unlock sync to continue.",
             // Interpolated sites: the entry is the fixed prefix, because the
             // literal in the source continues into `\(…)` and never closes where
@@ -169,12 +168,12 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "The server could not be found. Check that sync.yourpods.app is running.",
         ],
         // The account/GDPR/migration failures on the Edit Profile and Add
-        // Profile sheets. "Not connected to YourPods Sync." is listed without
+        // Profile sheets. "Not connected to Sillon Sync." is listed without
         // its "Please try again." continuation on purpose: the shorter string is
         // a prefix of the longer, so this one entry catches both former sites,
         // and both are now the single reused `account.error.notConnected`.
         "YourPods/YourPods/Views/ProfileSelectionView.swift": [
-            "Not connected to YourPods Sync.",
+            "Not connected to Sillon Sync.",
             "Deletion failed: ",
             "Export failed: ",
             "Migration failed: ",
@@ -194,7 +193,7 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "An account with this email already exists.", "Network error: ",
         ],
         "YourPods/YourPods/Networking/FirebaseAuthProvider.swift": [
-            "YourPods Sync is not available in this build.", "Password is too weak.",
+            "Sillon Sync is not available in this build.", "Password is too weak.",
         ],
         "YourPods/YourPods/Networking/LoginFlowClient.swift": [
             "Invalid server URL.", "Server does not support automatic login.",
@@ -353,7 +352,6 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
             "account.auth.emailInUse": NetworkErrorCopy.authEmailInUse,
             "account.auth.networkError": NetworkErrorCopy.authNetworkError("%@"),
             "account.auth.unavailableInBuild": NetworkErrorCopy.authUnavailableInBuild,
-            "account.auth.weakPassword": NetworkErrorCopy.authWeakPassword,
             "loginFlow.error.serverRejected": NetworkErrorCopy.loginFlowServerRejected,
             "loginFlow.error.invalidResponse": NetworkErrorCopy.loginFlowInvalidResponse,
             "loginFlow.error.timeout": NetworkErrorCopy.loginFlowTimeout,
@@ -452,7 +450,6 @@ final class PlaybackAndAccountErrorCopyGuardTests: XCTestCase {
         "account.auth.emailInUse": "NetworkErrorCopy.authEmailInUse",
         "account.auth.networkError": "NetworkErrorCopy.authNetworkError(",
         "account.auth.unavailableInBuild": "NetworkErrorCopy.authUnavailableInBuild",
-        "account.auth.weakPassword": "NetworkErrorCopy.authWeakPassword",
         "loginFlow.error.serverRejected": "NetworkErrorCopy.loginFlowServerRejected",
         "loginFlow.error.invalidResponse": "NetworkErrorCopy.loginFlowInvalidResponse",
         "loginFlow.error.timeout": "NetworkErrorCopy.loginFlowTimeout",

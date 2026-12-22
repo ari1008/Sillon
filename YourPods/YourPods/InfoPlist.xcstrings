@@ -1,174 +1,174 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "DO NOT TRANSLATE. This is the app's name as it appears on the Home Screen and throughout iOS; it is the same word in every language. Copy the English value exactly, character for character.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPods"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "DO NOT TRANSLATE. This is the app's name as it appears on the Home Screen and throughout iOS; it is the same word in every language. Copy the English value exactly, character for character.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Sillon"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPods"
+    "CFBundleName": {
+      "comment": "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Sillon"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     },
-    "NSSiriUsageDescription" : {
-      "comment" : "Shown by iOS in the permission prompt when the app first asks for Siri access, directly under the system's own question. One short sentence saying what the app will do with Siri. Apple rejects vague or missing purpose strings, so keep it concrete. Siri is a product name and is never translated.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Play podcasts using Siri."
+    "NSSiriUsageDescription": {
+      "comment": "Shown by iOS in the permission prompt when the app first asks for Siri access, directly under the system's own question. One short sentence saying what the app will do with Siri. Apple rejects vague or missing purpose strings, so keep it concrete. Siri is a product name and is never translated.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Play podcasts using Siri."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podcasts mit Siri abspielen."
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcasts mit Siri abspielen."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reproduce podcasts con Siri."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reproduce podcasts con Siri."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lire vos podcasts avec Siri."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire vos podcasts avec Siri."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consente di riprodurre i podcast con Siri."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consente di riprodurre i podcast con Siri."
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podcasts afspelen met Siri."
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podcasts afspelen met Siri."
           }
         }
       }
     },
-    "OPML Document" : {
-      "comment" : "The OPML document type's name, shown by iOS and macOS wherever the system names the file type (the Files app, Open With, the Mac's Get Info and Open dialogs) for OPML subscription lists the app can import. 'OPML' is a format name and is never translated; translate only 'Document'.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "OPML Document"
+    "OPML Document": {
+      "comment": "The OPML document type's name, shown by iOS and macOS wherever the system names the file type (the Files app, Open With, the Mac's Get Info and Open dialogs) for OPML subscription lists the app can import. 'OPML' is a format name and is never translated; translate only 'Document'.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "OPML Document"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPML-Dokument"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML-Dokument"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Documento OPML"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento OPML"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Document OPML"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document OPML"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Documento OPML"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento OPML"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OPML-document"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OPML-document"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

@@ -61,7 +61,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.asecretcompany.yourpods.ultra.monthly",
+          "productID" : "com.ari1008.sillon.ultra.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "YourPods Ultra Monthly",
           "subscriptionGroupID" : "21500001",
@@ -82,7 +82,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.asecretcompany.yourpods.ultra.yearly",
+          "productID" : "com.ari1008.sillon.ultra.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "YourPods Ultra Yearly",
           "subscriptionGroupID" : "21500001",
@@ -108,7 +108,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.asecretcompany.yourpods.pro.yearly",
+          "productID" : "com.ari1008.sillon.pro.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "YourPods Pro Yearly",
           "subscriptionGroupID" : "21500001",
@@ -134,7 +134,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.asecretcompany.yourpods.pro.early",
+          "productID" : "com.ari1008.sillon.pro.early",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "YourPods Pro Yearly Early",
           "subscriptionGroupID" : "21500001",

@@ -126,11 +126,9 @@ final class TestTargetMembershipGuardTests: XCTestCase {
         let files = try scanTestFiles(in: "YourPodsTests")
         XCTAssertGreaterThan(files.count, 200,
             "only \(files.count) test files found — the directory walk is broken, and a guard that cannot fail is not evidence")
-        let macFiles = try scanTestFiles(in: "YourPodsMacTests")
-        XCTAssertGreaterThanOrEqual(macFiles.count, 1,
-            "no Mac test files found in YourPodsMacTests — the directory walk is broken, and a guard that cannot fail is not evidence")
+        // Sillon n'a pas de version Mac : `YourPodsMacTests` reste sur le disque pour suivre YourPods, hors du projet.
 
-        let orphans = (files + macFiles).filter { !pbxproj.contains($0.name) }.map(\.name).sorted()
+        let orphans = files.filter { !pbxproj.contains($0.name) }.map(\.name).sorted()
         XCTAssertTrue(orphans.isEmpty, """
         These test files exist on disk but are not in the generated project, so
         every test they declare silently does not run — and `-only-testing:`

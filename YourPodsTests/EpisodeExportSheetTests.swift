@@ -368,7 +368,7 @@ final class EpisodeExportSheetTests: XCTestCase {
 
     func test_footer_isTheSpecSentence() {
         XCTAssertEqual(ExportFolderSettingsRow.footer,
-                       "Saved episodes go into a YourPods folder inside this one. Choose your Obsidian vault to see them in Obsidian.")
+                       "Saved episodes go into a Sillon folder inside this one. Choose your Obsidian vault to see them in Obsidian.")
         XCTAssertEqual(ExportFolderSettingsRow.title, "Export Folder")
     }
 

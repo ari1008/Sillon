@@ -167,7 +167,7 @@ final class UltraOfferRowTests: XCTestCase {
         XCTAssertEqual(UltraOfferCopy.rowTitle.key, "ultra.offer.row.title")
         XCTAssertEqual(UltraOfferCopy.rowSubtitle.key, "ultra.offer.row.subtitle")
         let strings = try catalogStrings()
-        XCTAssertEqual(value("ultra.offer.row.title", "en", in: strings).value, "YourPods Ultra")
+        XCTAssertEqual(value("ultra.offer.row.title", "en", in: strings).value, "Sillon Ultra")
         XCTAssertEqual(value("ultra.offer.row.subtitle", "en", in: strings).value, "Summaries, chapters and key moments for your episodes")
         for locale in ["de", "es", "fr", "it", "nl"] {
             XCTAssertEqual(value("ultra.offer.row.title", locale, in: strings).value, value("ultra.name", locale, in: strings).value, locale)

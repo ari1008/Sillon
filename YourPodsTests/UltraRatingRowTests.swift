@@ -184,13 +184,13 @@ final class UltraRatingRowTests: XCTestCase {
         let book = try votedBook()
         let oneLine = try renderedSize(row(book, .accessibility3), width: 2000)
         let narrow = try renderedSize(row(book, .accessibility3), width: 320)
-        XCTContext.runActivity(named: "AX3: one line \(Int(oneLine.height)) pt; at 320 pt \(Int(narrow.width))×\(Int(narrow.height))") { _ in }
+        print("AX3: one line \(Int(oneLine.height)) pt; at 320 pt \(Int(narrow.width))×\(Int(narrow.height))")
         XCTAssertLessThanOrEqual(narrow.width, 320.5, "the row ran past a 320 pt column at AX3")
         XCTAssertGreaterThanOrEqual(narrow.height, 88, "two lines of at least 44 pt: the thumbs, then the reason link")
         XCTAssertGreaterThan(narrow.height, oneLine.height + 20, "the narrow row took the second line the wide one did not need")
 
         let mac = try renderedSize(row(book, .large), width: 420)
-        XCTContext.runActivity(named: "default size at 420 pt: \(Int(mac.width))×\(Int(mac.height))") { _ in }
+        print("default size at 420 pt: \(Int(mac.width))×\(Int(mac.height))")
         XCTAssertLessThanOrEqual(mac.width, 420.5, "the row ran past a 420 pt window")
         XCTAssertLessThan(mac.height, 88, "one line in a narrow Mac window at the default size")
     }

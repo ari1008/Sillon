@@ -1,0 +1,54 @@
+name: IPA
+
+# IPA non signé : aucun certificat, compte ni clé n'intervient ici.
+on:
+  push:
+    branches: [sillon, v1, v2, v3]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ipa:
+    if: github.repository == 'ari1008/Sillon'
+    runs-on: xcode-27
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Choisir Xcode
+        run: |
+          sudo xcode-select -s "/Applications/Xcode_$(cat .xcode-version).app/Contents/Developer"
+          xcodebuild -version
+
+      - name: Créer le projet
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+
+      # archive et non build : build ajoute la mesure de couverture, qui ralentit l'app.
+      - name: Compiler sans signature
+        run: |
+          xcodebuild archive -quiet \
+            -project YourPods.xcodeproj -scheme YourPods -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build -archivePath Sillon.xcarchive \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Faire l'IPA
+        run: sh outils/ipa.sh Sillon.xcarchive Sillon.ipa
+
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "essai-${{ github.run_number }}" Sillon.ipa --target "$GITHUB_SHA" --prerelease \
+            --title "Sillon, essai ${{ github.run_number }}" --notes-file .github/release-notes.md

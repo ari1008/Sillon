@@ -39,9 +39,9 @@ import YourPodsMenuBarKit
     }
     static func message(heldShortcut: String?) -> String {
         if let heldShortcut, !heldShortcut.isEmpty {
-            return String(format: String(localized: "menuBar.discovery.shortcut", defaultValue: "YourPods is in your menu bar — press %@. If you can’t see it, your menu bar may be full."), locale: Locale.current, heldShortcut)
+            return String(format: String(localized: "menuBar.discovery.shortcut", defaultValue: "Sillon is in your menu bar — press %@. If you can’t see it, your menu bar may be full."), locale: Locale.current, heldShortcut)
         }
-        return String(localized: "menuBar.discovery.noShortcut", defaultValue: "YourPods is in your menu bar. If you can’t see it, your menu bar may be full.")
+        return String(localized: "menuBar.discovery.noShortcut", defaultValue: "Sillon is in your menu bar. If you can’t see it, your menu bar may be full.")
     }
 }
 
@@ -158,7 +158,7 @@ struct MenuBarSettingsView: View {
         Section {
             Toggle(String(localized: "menuBar.show", defaultValue: "Show in menu bar"), isOn: Binding(get: { actions.isVisible }, set: { actions.setVisible($0) }))
                 .accessibilityLabel(String(localized: "menuBar.show", defaultValue: "Show in menu bar"))
-                .accessibilityHint(String(localized: "menuBar.showHint", defaultValue: "Shows or removes the YourPods player in the menu bar."))
+                .accessibilityHint(String(localized: "menuBar.showHint", defaultValue: "Shows or removes the Sillon player in the menu bar."))
                 .disabled(lifecycle.controller == nil)
         }
     }
@@ -273,16 +273,16 @@ struct MenuBarSettingsView: View {
                 error = changed || loginStatus == .requiresApproval ? nil : String(localized: "menuBar.loginFailed", defaultValue: "Launch at Login could not be changed. Try again in System Settings.")
             }))
                 .accessibilityLabel(String(localized: "menuBar.login", defaultValue: "Launch at Login"))
-                .accessibilityHint(String(localized: "menuBar.loginHint", defaultValue: "Opens YourPods when you sign in to your Mac."))
+                .accessibilityHint(String(localized: "menuBar.loginHint", defaultValue: "Opens Sillon when you sign in to your Mac."))
                 .onAppear { refreshLoginStatus() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)
                     .receive(on: DispatchQueue.main)) { _ in refreshLoginStatus() }
             if loginStatus == .requiresApproval {
-                Text(String(localized: "menuBar.loginNeedsApproval", defaultValue: "To launch at login, allow YourPods in System Settings."))
+                Text(String(localized: "menuBar.loginNeedsApproval", defaultValue: "To launch at login, allow Sillon in System Settings."))
                     .foregroundStyle(.secondary)
                 Button(String(localized: "menuBar.loginOpenSettings", defaultValue: "Open System Settings")) { lifecycle.openLoginItemsSettings() }
                     .accessibilityLabel(String(localized: "menuBar.loginOpenSettings", defaultValue: "Open System Settings"))
-                    .accessibilityHint(String(localized: "menuBar.loginOpenSettingsHint", defaultValue: "Opens Login Items & Extensions in System Settings, where you can allow YourPods to open when you sign in."))
+                    .accessibilityHint(String(localized: "menuBar.loginOpenSettingsHint", defaultValue: "Opens Login Items & Extensions in System Settings, where you can allow Sillon to open when you sign in."))
             }
             if let error { Text(error).foregroundStyle(.red).accessibilityAddTraits(.updatesFrequently) }
         }

@@ -131,7 +131,7 @@ final class MacUnlockLaunchWiringTests: XCTestCase {
     func test_privacyDisclosesReceiptWideAnonymousValidation_andManifestMatches() throws {
         let privacy = try source("YourPods/YourPods/Views/DataTransparencyView.swift")
         XCTAssertFalse(privacy.contains("YourPods collects no data when used without a YourPods Sync account."))
-        XCTAssertTrue(privacy.contains("anonymous purchase identity")); XCTAssertTrue(privacy.contains("other YourPods purchases"))
+        XCTAssertTrue(privacy.contains("anonymous purchase identity")); XCTAssertTrue(privacy.contains("other Sillon purchases"))
         let manifest = try source("YourPods/PrivacyInfo.xcprivacy")
         XCTAssertTrue(manifest.contains("NSPrivacyCollectedDataTypePurchaseHistory"))
         XCTAssertTrue(manifest.contains("NSPrivacyCollectedDataTypeUserID"))

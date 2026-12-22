@@ -140,7 +140,7 @@ final class SyncSetupConnector: SyncSetupServices {
     /// Shown when a sign-in is refused because this device already has a (different) YourPods account saved.
     static var yourPodsAccountOnDevice: String {
         String(localized: "syncSetup.error.yourPodsAccountOnDevice",
-               defaultValue: "This device already has a YourPods account. Switch to it in Manage Profiles to use it.",
+               defaultValue: "This device already has a Sillon account. Switch to it in Manage Profiles to use it.",
                comment: "Shown under the YourPods sign-in form when the listener types a different email than the YourPods account already saved on this device. Only one YourPods account fits on a device; signing in as another would sign the saved one out. 'YourPods' is the product name. 'Manage Profiles' is the name of the screen where profiles are listed and switched: use the same translation as that screen's title.")
     }
 

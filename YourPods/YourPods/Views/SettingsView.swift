@@ -49,7 +49,7 @@ struct SettingsView: View {
 
     /// The footer under the Show Tips rows, and what VoiceOver announces after "Show Tips Again".
     static var tipsFooter: String {
-        String(localized: "settings.tips.footer.nextLaunch", defaultValue: "Tips you’ve already seen can appear again the next time you open YourPods.",
+        String(localized: "settings.tips.footer.nextLaunch", defaultValue: "Tips you’ve already seen can appear again the next time you open Sillon.",
                comment: "Footer under the tips rows in Settings, About section, also spoken aloud when the 'Show Tips Again' button is activated. Says the reset takes effect the next time the app is opened. A full sentence with a full stop.")
     }
 
@@ -497,9 +497,9 @@ struct SettingsView: View {
                     .accessibilityLabel(String(localized: "mac.playback.pauseDuringCalls.title",
                                                defaultValue: "Pause during calls"))
                     .accessibilityHint(String(localized: "mac.playback.pauseDuringCalls.explanation",
-                        defaultValue: "Pauses when your microphone is in use, including calls, Siri, and dictation. Resumes only if YourPods paused playback and you have not changed it."))
+                        defaultValue: "Pauses when your microphone is in use, including calls, Siri, and dictation. Resumes only if Sillon paused playback and you have not changed it."))
                     Text(String(localized: "mac.playback.pauseDuringCalls.explanation",
-                        defaultValue: "Pauses when your microphone is in use, including calls, Siri, and dictation. Resumes only if YourPods paused playback and you have not changed it."))
+                        defaultValue: "Pauses when your microphone is in use, including calls, Siri, and dictation. Resumes only if Sillon paused playback and you have not changed it."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     #endif
@@ -1646,7 +1646,7 @@ private struct MacNotificationPermissionRow: View {
         VStack(alignment: .leading, spacing: 6) {
             if MacNotificationPermission.showsDeniedNote(status: status, notificationsOn: notificationsOn) {
                 Label(String(localized: "settings.notifications.denied",
-                             defaultValue: "Notifications for YourPods are turned off in System Settings.",
+                             defaultValue: "Notifications for Sillon are turned off in System Settings.",
                              comment: "Mac Settings, under New Episode Notifications, when macOS has notifications off for the app. 'System Settings' is Apple's app: use its name in your language."),
                       systemImage: "bell.slash")
                     .foregroundStyle(.secondary)
@@ -1657,7 +1657,7 @@ private struct MacNotificationPermissionRow: View {
                 openURL(url)
             }
             .accessibilityHint(String(localized: "settings.notifications.openHint",
-                                      defaultValue: "Opens Notifications in System Settings, where you can allow YourPods to notify you.",
+                                      defaultValue: "Opens Notifications in System Settings, where you can allow Sillon to notify you.",
                                       comment: "Mac Settings VoiceOver hint for Open System Settings under New Episode Notifications. Use Apple's own names for System Settings and its Notifications pane."))
         }
         .task { await refresh() }

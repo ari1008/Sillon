@@ -104,7 +104,7 @@ final class AppleTopShowsTests: XCTestCase {
         let requests = AppleStub.state.withLock { $0.requests }
         XCTAssertEqual(requests.compactMap { $0.url?.path }, ["/api/v2/fr/podcasts/top/25/podcasts.json", "/api/v2/us/podcasts/top/25/podcasts.json", "/lookup"])
         XCTAssertEqual(requests.map { $0.value(forHTTPHeaderField: "User-Agent") },
-                       Array(repeating: "YourPods/1.0 (+https://yourpods.app/; iOS podcast app)", count: 3))
+                       Array(repeating: "Sillon/1.0 (iOS podcast app)", count: 3))
         let lookup = try XCTUnwrap(requests.last?.url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) })
         XCTAssertEqual(lookup.queryItems?.first { $0.name == "country" }?.value, "us")
     }

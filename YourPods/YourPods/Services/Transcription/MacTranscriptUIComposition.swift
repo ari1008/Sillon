@@ -13,7 +13,7 @@ final class MacTranscriptUIComposition: TranscriptPresentationProviding {
         }
     }
     static var preferGeneratedKey: String { preferGeneratedKey(for: .current) }
-    private static let logger = Logger(subsystem: "com.asecretcompany.yourpods", category: "TranscriptBootstrap")
+    private static let logger = Logger(subsystem: "com.ari1008.sillon", category: "TranscriptBootstrap")
     private static let transcriptionLogger = Logger(subsystem: "com.yourpods", category: "transcription")
 
     let episodeResolver: PlaybackEpisodeResolver?

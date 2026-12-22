@@ -1,4 +1,3 @@
-import RevenueCat
 import XCTest
 @testable import YourPods
 

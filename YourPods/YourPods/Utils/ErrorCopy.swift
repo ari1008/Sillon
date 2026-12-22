@@ -60,7 +60,7 @@ enum AccountErrorCopy {
     /// key is meant to be reusable there.
     static var notConnected: String {
         String(localized: "account.error.notConnected",
-               defaultValue: "Not connected to YourPods Sync. Please try again.",
+               defaultValue: "Not connected to Sillon Sync. Please try again.",
                comment: "Shown when an account action needs the YourPods Sync server but no sync account is connected. 'YourPods Sync' is a product name and is never translated.")
     }
 
@@ -191,14 +191,14 @@ enum SyncErrorCopy {
     /// HTTP 403 — the account exists but is not entitled.
     static var notAuthorized: String {
         String(localized: "syncError.notAuthorized",
-               defaultValue: "YourPods Sync is not authorized for this account. Your subscription may have lapsed.",
+               defaultValue: "Sillon Sync is not authorized for this account. Your subscription may have lapsed.",
                comment: "Sync failure when the server accepts who the user is but refuses the sync. 'YourPods Sync' is a product name and is never translated. 'Subscription' here is the PAID YourPods Sync plan, not a podcast subscription — use the money word (it: abbonamento), not the podcast one.")
     }
 
     /// HTTP 403 `{"error":"account pending"}` — our server says this YourPods account's sync is locked.
     static var accountLocked: String {
         String(localized: "syncError.accountLocked",
-               defaultValue: "Sync is paused for this YourPods account.",
+               defaultValue: "Sync is paused for this Sillon account.",
                comment: "Sync failure when our server says this YourPods account's sync is locked, in the one-line sync banner. Nothing was deleted: sync is only paused. 'YourPods' is a product name and is never translated.")
     }
 
@@ -212,7 +212,7 @@ enum SyncErrorCopy {
     /// HTTP 402 — payment required.
     static var subscriptionRequired: String {
         String(localized: "syncError.subscriptionRequired",
-               defaultValue: "YourPods Sync subscription required.",
+               defaultValue: "Sillon Sync subscription required.",
                comment: "Sync failure when the account has no paid plan. 'YourPods Sync' is a product name and is never translated. 'Subscription' is the PAID plan, not a podcast subscription — use the money word (it: abbonamento).")
     }
 
@@ -220,7 +220,7 @@ enum SyncErrorCopy {
     /// account's Pro routes keep working.
     static var ultraRequired: String {
         String(localized: "syncError.ultraRequired",
-               defaultValue: "YourPods Ultra isn't active on this account.",
+               defaultValue: "Sillon Ultra isn't active on this account.",
                comment: "Sync failure shown when the server says this account does not have YourPods Ultra switched on. It is not about payment and not about YourPods Pro, which keeps working. 'YourPods Ultra' is a product name and is never translated. Short: it can sit on one line in a banner.")
     }
 
@@ -369,7 +369,7 @@ enum NetworkErrorCopy {
     /// An account action needs a signed-in YourPods Sync account.
     static var authNotSignedIn: String {
         String(localized: "account.auth.notSignedIn",
-               defaultValue: "Not signed in. Please sign in to your YourPods Sync account.",
+               defaultValue: "Not signed in. Please sign in to your Sillon Sync account.",
                comment: "Error on the sign-in form when an account action needs a signed-in YourPods Sync account. 'YourPods Sync' is a product name and is never translated.")
     }
 
@@ -404,15 +404,8 @@ enum NetworkErrorCopy {
     /// A build with no account service configured.
     static var authUnavailableInBuild: String {
         String(localized: "account.auth.unavailableInBuild",
-               defaultValue: "YourPods Sync is not available in this build. Please download YourPods from the App Store.",
+               defaultValue: "Sillon Sync is not available in this build. Please download Sillon from the App Store.",
                comment: "Error on the YourPods Sync sign-in form in a developer build that has no account service configured. 'YourPods Sync', 'YourPods' and 'App Store' are names and are never translated.")
-    }
-
-    /// Create-account refused a password shorter than six characters.
-    static var authWeakPassword: String {
-        String(localized: "account.auth.weakPassword",
-               defaultValue: "Password is too weak. Please use at least 6 characters.",
-               comment: "Error on the YourPods Sync create-account form when the password is shorter than six characters.")
     }
 
     /// The server does not offer Nextcloud Login Flow v2.
@@ -444,7 +437,7 @@ enum StatsErrorCopy {
     /// an account. Not a paywall — a Free YourPods Sync account is enough.
     static var requiresAccount: String {
         String(localized: "stats.error.requiresAccount",
-               defaultValue: "Listening stats require a YourPods Sync account.",
+               defaultValue: "Listening stats require a Sillon Sync account.",
                comment: "Shown in place of the listening statistics when the user has no YourPods Sync account. Statistics are computed on the server, so there is nothing to show locally. 'YourPods Sync' is a product name and is never translated. This is not a paid-tier message — any YourPods Sync account works.")
     }
 }
@@ -458,7 +451,7 @@ enum SyncUnlockProofCopy {
     /// 409: the Apple purchase is already linked to the most accounts it can unlock.
     static var limitReached: String {
         String(localized: "syncUnlock.proof.limitReached",
-               defaultValue: "This purchase is already linked to the most YourPods accounts it can unlock. Contact support for help.",
+               defaultValue: "This purchase is already linked to the most Sillon accounts it can unlock. Contact support for help.",
                comment: "Shown when our server refuses a Sync Unlock purchase proof because that Apple purchase is already linked to the most YourPods accounts it can unlock (three). Appears under the sign-in form or the paused Sync row. 'YourPods' is a product name and is never translated. The user has done nothing wrong: send them to support.")
     }
 
@@ -473,7 +466,7 @@ enum SyncUnlockProofCopy {
     /// pending). Sync stays paused and the proof is sent again the next time the app opens.
     static var notDelivered: String {
         String(localized: "syncUnlock.proof.notDelivered",
-               defaultValue: "Sync stays paused for now, and we'll try again the next time you open YourPods.",
+               defaultValue: "Sync stays paused for now, and we'll try again the next time you open Sillon.",
                comment: "Shown under the 'Unlock Sync' button of the paused Sync row when the purchase proof did not unlock the YourPods account: our server could not be reached, or it has not unlocked the account yet. The purchase is safe with Apple; sync stays paused and the app sends the proof again the next time it opens. 'YourPods' is a product name and is never translated.")
     }
 

@@ -6,7 +6,7 @@ import SwiftUI
 
 // Concurrency-safety: UserDefaults is documented thread-safe, and this reference is
 // never reassigned.
-nonisolated(unsafe) let sharedDefault = UserDefaults(suiteName: "group.com.asecretcompany.yourpods")!
+nonisolated(unsafe) let sharedDefault = UserDefaults(suiteName: "group.com.ari1008.sillon")!
 
 // MARK: - ActivityAttributes (MUST be named LiveActivitiesAppAttributes for live_activities package compat)
 

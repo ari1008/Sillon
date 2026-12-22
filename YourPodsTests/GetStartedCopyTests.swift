@@ -167,9 +167,9 @@ final class GetStartedCopyTests: XCTestCase {
     /// the Sync tier.
     func test_isolationNote_byDevice() {
         let table: [(device: SyncChoiceDevice, expected: String)] = [
-            (.iPhone, "This opens a web page in your browser and shares nothing from your library. Without a YourPods account, YourPods on this iPhone doesn't contact our servers on its own."),
-            (.iPad, "This opens a web page in your browser and shares nothing from your library. Without a YourPods account, YourPods on this iPad doesn't contact our servers on its own."),
-            (.mac, "This opens a web page in your browser and shares nothing from your library. Without a YourPods account, YourPods on this Mac doesn't contact our servers on its own."),
+            (.iPhone, "This opens a web page in your browser and shares nothing from your library. Without a Sillon account, Sillon on this iPhone doesn't contact our servers on its own."),
+            (.iPad, "This opens a web page in your browser and shares nothing from your library. Without a Sillon account, Sillon on this iPad doesn't contact our servers on its own."),
+            (.mac, "This opens a web page in your browser and shares nothing from your library. Without a Sillon account, Sillon on this Mac doesn't contact our servers on its own."),
         ]
         for row in table {
             let note = GetStartedCopy.isolationNote(device: row.device)
@@ -243,29 +243,29 @@ final class GetStartedCopyTests: XCTestCase {
         let keys = ["getStarted.ultra.note.iPhone", "getStarted.ultra.note.iPad", "getStarted.ultra.note.mac"]
         let expected: [String: [String]] = [
             "de": [
-                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne YourPods-Account kontaktiert YourPods auf diesem iPhone unsere Server nicht von sich aus.",
-                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne YourPods-Account kontaktiert YourPods auf diesem iPad unsere Server nicht von sich aus.",
-                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne YourPods-Account kontaktiert YourPods auf diesem Mac unsere Server nicht von sich aus.",
+                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne Sillon-Account kontaktiert Sillon auf diesem iPhone unsere Server nicht von sich aus.",
+                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne Sillon-Account kontaktiert Sillon auf diesem iPad unsere Server nicht von sich aus.",
+                "Dadurch öffnet sich eine Webseite in deinem Browser, und aus deiner Mediathek wird nichts geteilt. Ohne Sillon-Account kontaktiert Sillon auf diesem Mac unsere Server nicht von sich aus.",
             ],
             "es": [
-                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de YourPods, YourPods en este iPhone no se conecta por sí solo a nuestros servidores.",
-                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de YourPods, YourPods en este iPad no se conecta por sí solo a nuestros servidores.",
-                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de YourPods, YourPods en este Mac no se conecta por sí solo a nuestros servidores.",
+                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de Sillon, Sillon en este iPhone no se conecta por sí solo a nuestros servidores.",
+                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de Sillon, Sillon en este iPad no se conecta por sí solo a nuestros servidores.",
+                "Esto abre una página web en tu navegador y no comparte nada de tu biblioteca. Sin una cuenta de Sillon, Sillon en este Mac no se conecta por sí solo a nuestros servidores.",
             ],
             "fr": [
-                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte YourPods, YourPods sur cet iPhone ne contacte pas nos serveurs de lui-même.",
-                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte YourPods, YourPods sur cet iPad ne contacte pas nos serveurs de lui-même.",
-                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte YourPods, YourPods sur ce Mac ne contacte pas nos serveurs de lui-même.",
+                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte Sillon, Sillon sur cet iPhone ne contacte pas nos serveurs de lui-même.",
+                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte Sillon, Sillon sur cet iPad ne contacte pas nos serveurs de lui-même.",
+                "Cela ouvre une page web dans votre navigateur et ne partage rien de votre bibliothèque. Sans compte Sillon, Sillon sur ce Mac ne contacte pas nos serveurs de lui-même.",
             ],
             "it": [
-                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account YourPods, YourPods su questo iPhone non contatta i nostri server di sua iniziativa.",
-                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account YourPods, YourPods su questo iPad non contatta i nostri server di sua iniziativa.",
-                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account YourPods, YourPods su questo Mac non contatta i nostri server di sua iniziativa.",
+                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account Sillon, Sillon su questo iPhone non contatta i nostri server di sua iniziativa.",
+                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account Sillon, Sillon su questo iPad non contatta i nostri server di sua iniziativa.",
+                "Si apre una pagina web nel browser, senza condividere nulla della tua libreria. Senza un account Sillon, Sillon su questo Mac non contatta i nostri server di sua iniziativa.",
             ],
             "nl": [
-                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder YourPods-account neemt YourPods op deze iPhone uit zichzelf geen contact op met onze servers.",
-                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder YourPods-account neemt YourPods op deze iPad uit zichzelf geen contact op met onze servers.",
-                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder YourPods-account neemt YourPods op deze Mac uit zichzelf geen contact op met onze servers.",
+                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder Sillon-account neemt Sillon op deze iPhone uit zichzelf geen contact op met onze servers.",
+                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder Sillon-account neemt Sillon op deze iPad uit zichzelf geen contact op met onze servers.",
+                "Dit opent een webpagina in je browser en deelt niets uit je bibliotheek. Zonder Sillon-account neemt Sillon op deze Mac uit zichzelf geen contact op met onze servers.",
             ],
         ]
         for locale in Self.languages {

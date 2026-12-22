@@ -88,7 +88,7 @@ final class SiriIntentHandler {
 
     private static let notReady =
         String(localized: "siri.error.notReady",
-               defaultValue: "YourPods isn't ready yet. Try again in a moment.",
+               defaultValue: "Sillon isn't ready yet. Try again in a moment.",
                comment: "Spoken aloud by Siri, so it must sound natural read out rather than read on screen. Said when any Siri request arrives before the app's playback managers exist. No arguments.")
     private static let nothingPlaying =
         String(localized: "siri.error.nothingPlaying",
@@ -98,7 +98,7 @@ final class SiriIntentHandler {
     /// instead.
     static let privateFeedNotShared =
         String(localized: "siri.share.privateFeed",
-               defaultValue: "YourPods doesn't share private or paid feeds.",
+               defaultValue: "Sillon doesn't share private or paid feeds.",
                comment: "Spoken aloud by Siri, so it must sound natural read out rather than read on screen. Said when the user asks Siri to share the current episode and it comes from a private or paid feed (one that needs a password or a personal address, or comes with a paid membership) that has no public web page to share instead, so nothing is shared. Keep YourPods untranslated. No arguments.")
     private static let episodeUnavailable =
         String(localized: "siri.audioSchema.episodeUnavailable",
@@ -641,7 +641,7 @@ final class SiriIntentHandler {
             }
             guard let stats = live ?? ListeningStatsService.loadFromCache() else {
                 return failure(String(localized: "siri.stats.notReady",
-                                      defaultValue: "Stats aren't ready yet — open Listening Stats in YourPods first.",
+                                      defaultValue: "Stats aren't ready yet — open Listening Stats in Sillon first.",
                                       comment: "Spoken aloud by Siri, so it must sound natural read out rather than read on screen. Said when the user asks Siri for listening stats before the app has ever built its stats cache. 'Listening Stats' names an in-app screen and 'YourPods' is the app name: use the same wording your translation gives that screen, and never translate the app name. No arguments."),
                                logAs: "no stats cache", command: command)
             }
@@ -686,7 +686,7 @@ final class SiriIntentHandler {
             // One link per line: the link reader splits on whitespace, and the review opens from the root.
             importer.openLinks(links.joined(separator: "\n"), origin: .shortcut)
             return .success(dialog: String(localized: "siri.import.opening",
-                                           defaultValue: "Opening YourPods to review your podcasts.",
+                                           defaultValue: "Opening Sillon to review your podcasts.",
                                            comment: "Returned by the Siri handler as the Import Podcasts action opens the app on the import's review. The action brings the app to the front rather than speaking it today, but like every siri.* string it must sound natural read aloud. YourPods is the product name — never translate it. No arguments."))
         }
     }

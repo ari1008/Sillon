@@ -33,8 +33,8 @@ final class ProSheetTests: XCTestCase {
         XCTAssertTrue(sheet.contains("SettingsAccountHeader.canHideProNudge("), "the hide rule is read live")
         XCTAssertTrue(sheet.contains("ForEach(SyncChoiceCopy.proFeatures)"), "the rows come from the shared copy")
         // With no YourPods account the sheet contacts Apple only. It never configures RevenueCat itself.
-        XCTAssertFalse(sheet.contains(".identify("), "RevenueCat starts only at a YourPods sign-in")
-        XCTAssertFalse(sheet.contains("fetchOfferings("), "RevenueCat starts only at a YourPods sign-in")
+        XCTAssertFalse(sheet.contains(".identify("), "RevenueCat starts only at a Sillon sign-in")
+        XCTAssertFalse(sheet.contains("fetchOfferings("), "RevenueCat starts only at a Sillon sign-in")
         XCTAssertTrue(sheet.contains("entitlements.proCardOffer()"), "the no-account price comes from StoreKit")
     }
 
@@ -177,7 +177,7 @@ final class ProSheetTests: XCTestCase {
 
     /// What the plan screen does when the account's Ultra offer changes. The server's confirmation of a purchase
     /// usually turns confirming into nothing first (the session says Ultra before the plan's reload lands), so the screen asks the Ultra
-    /// offer sheet's own rule (`UltraOfferSheet.announcesUltraIsOn`): it says "YourPods Ultra is on." and closes, instead of showing "not
+    /// offer sheet's own rule (`UltraOfferSheet.announcesUltraIsOn`): it says "Sillon Ultra is on." and closes, instead of showing "not
     /// yet" after a paid purchase. A plan closes it. A plain nothing is a valid "not yet" card and keeps it open, and so does an
     /// account switch out of confirming, which makes the same change with Ultra off.
     func test_thePlanScreen_announcesAndCloses_whenTheServerConfirmsUltra_butNeverOnAPlainNothing() throws {
@@ -228,15 +228,15 @@ final class ProSheetTests: XCTestCase {
                       "from the same content the Ultra card draws")
     }
 
-    /// The Pro card is headed "YourPods Pro", as the Ultra card beside it is headed "YourPods Ultra" (the sketch and the
-    /// VoiceOver headings). It reuses the existing "YourPods Pro" entry, translated in all five languages, and never the YourPods card's
+    /// The Pro card is headed "Sillon Pro", as the Ultra card beside it is headed "Sillon Ultra" (the sketch and the
+    /// VoiceOver headings). It reuses the existing "Sillon Pro" entry, translated in all five languages, and never the YourPods card's
     /// short tier name "Pro".
     func test_theProCard_isHeadedYourPodsPro_fromTheExistingEntry() throws {
         let sheet = try source("Views/ProPaywallView.swift")
         XCTAssertTrue(sheet.contains("TierCard(name: ProSheetCopy.proCardName,"), "the Pro card is named by the shared member")
-        XCTAssertFalse(sheet.contains("TierCard(name: SyncChoiceCopy.proTierName"), "not the YourPods card's short tier name")
+        XCTAssertFalse(sheet.contains("TierCard(name: SyncChoiceCopy.proTierName"), "not the Sillon card's short tier name")
         XCTAssertEqual(ProSheetCopy.proCardName.key, "YourPods Pro")
-        XCTAssertEqual(english(ProSheetCopy.proCardName), "YourPods Pro")
+        XCTAssertEqual(english(ProSheetCopy.proCardName), "Sillon Pro")
 
         let catalog = try LocalizationCatalogFixture.load("YourPods/YourPods/Localizable.xcstrings")
         let entry = try XCTUnwrap(LocalizationCatalogFixture.strings(in: catalog)["YourPods Pro"] as? [String: Any],
@@ -245,7 +245,7 @@ final class ProSheetTests: XCTestCase {
         for language in ["de", "es", "fr", "it", "nl"] {
             let unit = (localizations[language] as? [String: Any])?["stringUnit"] as? [String: Any]
             XCTAssertEqual(unit?["state"] as? String, "translated", language)
-            XCTAssertEqual(unit?["value"] as? String, "YourPods Pro", "\(language): a product name, never translated")
+            XCTAssertEqual(unit?["value"] as? String, "Sillon Pro", "\(language): a product name, never translated")
         }
     }
 
@@ -266,7 +266,7 @@ final class ProSheetTests: XCTestCase {
     /// refresh the sheet, which would open for the plan from before the tap.
     func test_theRow_neverOpensTheChoiceScreen_andPassesTheSavedStateToTheSheet() throws {
         let row = try source("Views/Components/ProNudgeRow.swift")
-        XCTAssertFalse(row.contains(".choose"), "a dead end when a YourPods profile is saved")
+        XCTAssertFalse(row.contains(".choose"), "a dead end when a Sillon profile is saved")
         let step = try XCTUnwrap(row.range(of: "let accountStep = SyncSetupStep.account(pendingPlan == .ultra ? .createForUltra : .createForPro)"),
                                  "the account step is computed from the chosen plan")
         let body = try XCTUnwrap(row.range(of: "var body: some View {"))
@@ -401,7 +401,7 @@ final class ProSheetTests: XCTestCase {
     // MARK: - The plan screen for an Ultra-only account
 
     /// The plan screen reads the Ultra-only mode from the entitlement store, the same answer the Ultra offer model's account rule
-    /// reaches through the resolver. `hasUltraAccount` is "an active YourPods account, or the mode".
+    /// reaches through the resolver. `hasUltraAccount` is "an active Sillon account, or the mode".
     func test_ultraOnlyMode_isReadFromTheEntitlementStore_andHasUltraAccountIncludesIt() throws {
         let sheet = try source("Views/ProPaywallView.swift")
         let mode = try window(after: "private var ultraOnly: Bool", in: sheet, lineCount: 2)
@@ -513,8 +513,8 @@ final class ProSheetTests: XCTestCase {
     /// so the mode keeps the no-account path until the channel is known.
     func test_restore_routesTheUltraOnlyAccount_toItsOfferModel() {
         let rows: [(name: String, hasAccount: Bool, ultraOnly: Bool, offersUltra: Bool, expected: ProPaywallView.RestoreRoute)] = [
-            ("an active YourPods account, iOS", true, false, true, .account),
-            ("an active YourPods account, unknown channel", true, false, false, .account),
+            ("an active Sillon account, iOS", true, false, true, .account),
+            ("an active Sillon account, unknown channel", true, false, false, .account),
             ("no account, iOS", false, false, true, .noAccount),
             ("no account, unknown channel", false, false, false, .noAccount),
             ("the Ultra-only mode, iOS", false, true, true, .ultraOnlyAccount),

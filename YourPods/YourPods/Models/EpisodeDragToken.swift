@@ -3,7 +3,7 @@ import Foundation
 import UniformTypeIdentifiers
 
 nonisolated extension UTType {
-    static let episodeDrag = UTType(exportedAs: "com.asecretcompany.yourpods.episode-drag", conformingTo: .data)
+    static let episodeDrag = UTType(exportedAs: "com.ari1008.sillon.episode-drag", conformingTo: .data)
 }
 
 /// Opaque identity for an episode drag retained inside this process.

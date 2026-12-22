@@ -6,7 +6,7 @@ import SwiftUI
 /// It never says the plan expires: it renews until the listener cancels. It never says anything about ads.
 enum UltraOfferCopy {
 
-    static let title = LocalizedStringResource("ultra.offer.title", defaultValue: "YourPods Ultra",
+    static let title = LocalizedStringResource("ultra.offer.title", defaultValue: "Sillon Ultra",
         comment: "Title of the Ultra offer sheet, and the name of the product. 'YourPods Ultra' is a product name and is never translated.")
 
     // MARK: - What Ultra adds
@@ -24,7 +24,7 @@ enum UltraOfferCopy {
         defaultValue: "Works on a monthly allowance of episodes",
         comment: "Fourth bullet on the Ultra offer sheet: Ultra works on a monthly allowance of episodes; no number is stated. 'Allowance' is the app's word for it (de Kontingent, es asignación, fr quota, it disponibilità, nl bundel), never the word for credits. A phrase, no full stop.")
     static let pointIncludesPro = LocalizedStringResource("ultra.offer.point.includesPro",
-        defaultValue: "Includes everything in YourPods Pro",
+        defaultValue: "Includes everything in Sillon Pro",
         comment: "Fifth bullet on the Ultra offer sheet: an Ultra subscription includes everything in YourPods Pro. 'YourPods Pro' is a product name and is not translated. A phrase, no full stop.")
 
     /// The five points in reading order.
@@ -100,10 +100,10 @@ enum UltraOfferCopy {
     static func buyLabel(price: String, plan: UltraPlan = .monthly, locale: Locale = .current) -> LocalizedStringResource {
         switch plan {
         case .monthly:
-            LocalizedStringResource("ultra.offer.buy.a11y", defaultValue: "Subscribe to YourPods Ultra, \(price) per month", locale: locale,
+            LocalizedStringResource("ultra.offer.buy.a11y", defaultValue: "Subscribe to Sillon Ultra, \(price) per month", locale: locale,
                 comment: "Spoken by VoiceOver for the Subscribe button on the Ultra offer sheet, in place of its short title. Argument 1 is the App Store's already-localized price, written with its currency. This is BUYING A SUBSCRIPTION, not subscribing to a podcast. 'YourPods Ultra' is a product name and is not translated. It is heard once, without context: one complete thought.")
         case .yearly:
-            LocalizedStringResource("ultra.offer.buy.a11y.yearly", defaultValue: "Subscribe to YourPods Ultra, \(price) per year", locale: locale,
+            LocalizedStringResource("ultra.offer.buy.a11y.yearly", defaultValue: "Subscribe to Sillon Ultra, \(price) per year", locale: locale,
                 comment: "Spoken by VoiceOver for the Subscribe button when the Ultra yearly plan is selected, the pair of 'Subscribe to YourPods Ultra, <price> per month': keep its words up to the price. Argument 1 is the App Store's already-localized yearly price, written with its currency. This is BUYING A SUBSCRIPTION, not subscribing to a podcast. 'YourPods Ultra' is a product name and is not translated. It is heard once, without context: one complete thought.")
         }
     }
@@ -140,7 +140,7 @@ enum UltraOfferCopy {
     // MARK: - Messages under the buttons
 
     static let otherAccount = LocalizedStringResource("ultra.offer.otherAccount",
-        defaultValue: "This purchase belongs to another YourPods account. Sign in to that account to use it.",
+        defaultValue: "This purchase belongs to another Sillon account. Sign in to that account to use it.",
         comment: "Shown under the buttons of the Ultra offer sheet when the App Store purchase belongs to a different YourPods account than the one signed in. Two sentences. 'YourPods' is a product name and is not translated.")
     static let purchaseFailed = LocalizedStringResource("ultra.offer.purchaseFailed",
         defaultValue: "Something went wrong with the purchase. If you were charged, Ultra will appear shortly. Otherwise, try again.",
@@ -166,21 +166,21 @@ enum UltraOfferCopy {
     // MARK: - Ultra is on
 
     /// Announced to VoiceOver when the server confirms a purchase while the sheet is open, just before the sheet closes itself.
-    static let confirmed = LocalizedStringResource("ultra.offer.confirmed", defaultValue: "YourPods Ultra is on.",
+    static let confirmed = LocalizedStringResource("ultra.offer.confirmed", defaultValue: "Sillon Ultra is on.",
         comment: "Spoken by VoiceOver when the YourPods server has confirmed the listener's Ultra purchase, just before the Ultra offer sheet closes. One short sentence. 'YourPods Ultra' is a product name and is never translated.")
 
     // MARK: - Pro billed on the web
 
     static let webBilled = LocalizedStringResource("ultra.offer.webBilled", defaultValue: "Your Pro is billed on the web.",
         comment: "Shown on the Ultra offer sheet for a YourPods Pro account that is billed on the YourPods website, not by the App Store. A plain statement. 'Pro' is a product name and is not translated.")
-    static let webBilledAdd = LocalizedStringResource("ultra.offer.webBilled.add", defaultValue: "Add Ultra in your YourPods account.",
+    static let webBilledAdd = LocalizedStringResource("ultra.offer.webBilled.add", defaultValue: "Add Ultra in your Sillon account.",
         comment: "Second line for a web-billed Pro account (shown only where the app may name the website): the next step, done on the website. 'Ultra' and 'YourPods' are product names and are not translated. It sits above the link.")
-    static let webBilledLink = LocalizedStringResource("ultra.offer.webBilled.link", defaultValue: "Open your YourPods account",
+    static let webBilledLink = LocalizedStringResource("ultra.offer.webBilled.link", defaultValue: "Open your Sillon account",
         comment: "Link under the web-billed line that opens the YourPods account page in the browser, where Ultra can be added. A link label, no full stop. 'YourPods' is a product name and is not translated.")
 
     // MARK: - The Settings row
 
-    static let rowTitle = LocalizedStringResource("ultra.offer.row.title", defaultValue: "YourPods Ultra",
+    static let rowTitle = LocalizedStringResource("ultra.offer.row.title", defaultValue: "Sillon Ultra",
         comment: "Title of the Settings row that opens the Ultra offer sheet, beside the YourPods Pro row. 'YourPods Ultra' is a product name and is never translated.")
     static let rowSubtitle = LocalizedStringResource("ultra.offer.row.subtitle",
         defaultValue: "Summaries, chapters and key moments for your episodes",
@@ -191,6 +191,6 @@ enum UltraOfferCopy {
     static let doNotShowAgain = LocalizedStringResource("ultra.offer.doNotShowAgain", defaultValue: "Don't show again",
         comment: "Button at the bottom of the Ultra offer sheet that hides the Ultra row in Settings. Use the same words as the Pro sheet's \"Don't show this again\" button.")
     static let hideRowHint = LocalizedStringResource("ultra.offer.doNotShowAgain.hint",
-        defaultValue: "Hides the YourPods Ultra row in Settings on this device.",
+        defaultValue: "Hides the Sillon Ultra row in Settings on this device.",
         comment: "VoiceOver hint on the 'Don't show again' button of the Ultra offer sheet: what the button does. The row is hidden on this device only. 'YourPods Ultra' is a product name and is never translated. Follow the Pro sheet's hint, 'Hides the YourPods Pro upgrade row in Settings'.")
 }

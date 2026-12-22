@@ -1,4 +1,3 @@
-import RevenueCat
 import SwiftData
 import XCTest
 @testable import YourPods
@@ -1578,41 +1577,6 @@ final class SyncSetupConnectorTests: XCTestCase {
         } catch {
             XCTAssertEqual(error as? SyncSetupConnectorError, .signInAgain)
         }
-    }
-
-    /// Every ending of the Ultra purchase but a purchase maps to the flow's outcome, records nothing, and leaves the held account as
-    /// it was: not marked bought, so its first sync runs at once. `test_buyUltra_records_andUpgradesTheSession` covers the purchase.
-    /// Each row asserts the App Store was asked, so a refusal before the purchase (Ultra already on the snapshot) cannot pass for one.
-    func test_buyUltra_mapsEveryEndingButAPurchase_andRecordsNothing_table() async throws {
-        let rows: [(name: String, error: Error?, userCancelled: Bool, outcome: UltraSetupPurchaseOutcome)] = [
-            ("Ask to Buy", ErrorCode.paymentPendingError, false, .pending),
-            ("the sheet was dismissed", nil, true, .cancelled),
-            ("another YourPods account's receipt", ErrorCode.receiptAlreadyInUseError, false,
-             .failed(String(localized: UltraOfferCopy.otherAccount))),
-            ("the purchase failed", ErrorCode.networkError, false, .failed(String(localized: UltraOfferCopy.purchaseFailed))),
-        ]
-        rc.setOfferings(RevenueCatSessionFake.offeringsWithUltra())   // the snapshot shows no Ultra, so every row reaches the App Store
-        for row in rows {
-            wireEntitlements(channel: .testFlight)
-            rc.endPurchases(throwing: row.error, userCancelled: row.userCancelled)
-            let c = connector(FakeAccountAPI(session: try Self.session(tier: "pending")))
-            let account = try await signedInForUltra(c)
-            let purchases = rc.callLog.filter { $0.hasPrefix("purchase(") }
-
-            let outcome = await c.buyUltra(account)
-
-            XCTAssertEqual(outcome, row.outcome, row.name)
-            XCTAssertEqual(rc.callLog.filter { $0.hasPrefix("purchase(") }, purchases + ["purchase(\(UltraPurchasePolicy.productID))"],
-                           "\(row.name): the App Store was asked, once")
-            XCTAssertFalse(subscriptions.rcHasUltraEntitlement, "\(row.name): precondition, RevenueCat shows no Ultra")
-            XCTAssertFalse(entitlements.isFinishingProPurchase(account: "me@example.com"), "\(row.name): nothing recorded")
-            let syncs = firstSyncs
-            try await c.connectAccount(account, target: .newProfile)
-            scopedProfileIDs += saved().map(\.id)
-            XCTAssertEqual(firstSyncs, syncs + 1, "\(row.name): not marked bought, so the first sync runs at once")
-            await c.waitForHeldFirstSyncForTesting()
-        }
-        XCTAssertTrue(sleeps.values.isEmpty, "no row waited for the server")
     }
 
     /// Before a sign-in RevenueCat does not run, so the card's Ultra price is StoreKit's, for the Ultra product itself.

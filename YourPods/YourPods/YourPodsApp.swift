@@ -8,8 +8,6 @@ import os
 // and gPodder sync work without it.
 // See: https://opensource.yourpods.app
 // ───────────────────────────────────────────────────────────────────────────
-import FirebaseCore
-import FirebaseAppCheck
 
 @main
 struct YourPodsApp: App {
@@ -848,13 +846,6 @@ struct YourPodsApp: App {
         // FirebaseLaunchTrafficTests). Vault Mode and gPodder sync never use it.
         // See: https://opensource.yourpods.app
         // ───────────────────────────────────────────────────────────────────
-        if launchPersistence.allowsLaunchWriters,
-           FirebaseBootstrap.hasUsableConfiguration {
-            AppCheck.setAppCheckProviderFactory(ShareAppCheckProviderFactory())
-            FirebaseApp.configure()
-        } else {
-            Logger(subsystem: "com.yourpods", category: "sync").info("No usable GoogleService-Info.plist — Firebase not initialized (Vault/gPodder-only mode)")
-        }
         
         // A Mac test host launches signed out: its process is the developer's real Mac app,
         // and attaching would sync their real account on every test run.
@@ -1640,8 +1631,8 @@ struct YourPodsApp: App {
         sizes["store"] = size(store)
         sizes["store-wal"] = size(store + "-wal")
         sizes["store-shm"] = size(store + "-shm")
-        if let group = fm.containerURL(forSecurityApplicationGroupIdentifier: "group.com.asecretcompany.yourpods") {
-            let prefs = group.appendingPathComponent("Library/Preferences/group.com.asecretcompany.yourpods.plist")
+        if let group = fm.containerURL(forSecurityApplicationGroupIdentifier: "group.com.ari1008.sillon") {
+            let prefs = group.appendingPathComponent("Library/Preferences/group.com.ari1008.sillon.plist")
             sizes["appgroup-prefs"] = size(prefs.path)
         }
         // Standard (sandbox) UserDefaults plist — queue persistence + most keys
@@ -2497,7 +2488,7 @@ struct YourPodsApp: App {
         // when the app has a group entitlement. We must resolve via
         // containerURL(forSecurityApplicationGroupIdentifier:) to find it.
         if let groupURL = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.asecretcompany.yourpods"
+            forSecurityApplicationGroupIdentifier: "group.com.ari1008.sillon"
         ) {
             let storeDir = groupURL
                 .appendingPathComponent("Library")

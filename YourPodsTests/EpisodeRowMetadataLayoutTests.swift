@@ -109,7 +109,7 @@ final class EpisodeRowMetadataLayoutTests: XCTestCase {
             // Recorded even when it passes: the number this guard protects is
             // the interesting part, and a bound with no measurement beside it
             // is the kind of proxy that quietly stops meaning anything.
-            XCTContext.runActivity(named: "\(Int(width))pt wide → \(Int(height))pt tall") { _ in }
+            print("\(Int(width))pt wide → \(Int(height))pt tall")
             XCTAssertLessThanOrEqual(
                 height, Self.sane,
                 "At \(width)pt the row laid out \(Int(height))pt tall. The metadata line "
@@ -160,7 +160,7 @@ final class EpisodeRowMetadataLayoutTests: XCTestCase {
                        sizeLabel: "412.8 MB"),
             width: width
         )
-        XCTContext.runActivity(named: "downloads shape → \(Int(downloads))pt vs \(Int(plain))pt plain") { _ in }
+        print("downloads shape → \(Int(downloads))pt vs \(Int(plain))pt plain")
 
         XCTAssertLessThanOrEqual(
             downloads - plain, 20,

@@ -1,90 +1,90 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "DO NOT TRANSLATE the product name. This is the watch complication's name in the watch-face editor. 'YourPods' stays exactly as written; 'Complication' is Apple's own term for a watch-face element — use whatever watchOS calls it in your language.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPods Complication"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "DO NOT TRANSLATE the product name. This is the watch complication's name in the watch-face editor. 'YourPods' stays exactly as written; 'Complication' is Apple's own term for a watch-face element — use whatever watchOS calls it in your language.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Sillon Complication"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "YourPodsComplication"
+    "CFBundleName": {
+      "comment": "DO NOT TRANSLATE. Internal bundle name used by the system, never shown to a user in this form. Copy the English value exactly.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "SillonComplication"
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YourPods"
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

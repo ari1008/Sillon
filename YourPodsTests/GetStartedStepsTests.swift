@@ -142,7 +142,7 @@ final class GetStartedStepsTests: XCTestCase {
             ("vault, complete", plan(.vault, facts: done), [.ultraExample]),
             ("vault, complete, the example seen too", plan(.vault, facts: doneAndSaw), [.ultraExample]),
             ("own server, complete", plan(.ownServer, facts: done), [.ultraExample]),
-            ("YourPods Sync, complete", plan(.yourPodsSync, facts: done), [.ultraExample]),
+            ("Sillon Sync, complete", plan(.yourPodsSync, facts: done), [.ultraExample]),
             ("Pro, complete: the example counts there, so nothing is optional", plan(.pro, facts: doneAndSaw), []),
         ]
         for row in table {
@@ -312,8 +312,8 @@ final class GetStartedStepsTests: XCTestCase {
     func test_audience_resolve_isParallelToTheAccountHeader() {
         let rows: [(profile: ProfileType?, isLocal: Bool, isPro: Bool, audience: GetStartedAudience, headerTitle: String?)] = [
             (.gpodder, true, false, .vault, "Vault Mode"),
-            (.yourpodsPro, false, true, .pro, "YourPods Pro"),
-            (.yourpodsPro, false, false, .yourPodsSync, "YourPods Free Sync"),
+            (.yourpodsPro, false, true, .pro, "Sillon Pro"),
+            (.yourpodsPro, false, false, .yourPodsSync, "Sillon Free Sync"),
             (.gpodder, false, false, .ownServer, "gPodder Sync"),
             (.gpodderNet, false, true, .ownServer, "gPodder Sync"),
             (nil, false, false, .vault, nil),

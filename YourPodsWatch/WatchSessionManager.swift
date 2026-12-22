@@ -42,7 +42,7 @@ enum WatchFeedCheckState: Equatable {
 // with DispatchQueue.main.async before touching state. No isolation is changed yet; @MainActor is later work.
 class WatchDownloadManager: NSObject, ObservableObject, URLSessionDownloadDelegate, @unchecked Sendable {
     static let shared = WatchDownloadManager()
-    static let backgroundSessionId = "com.asecretcompany.yourpods.watch.download"
+    static let backgroundSessionId = "com.ari1008.sillon.watch.download"
 
     /// System-provided completion handler for background session events. Set from the
     /// `.backgroundTask(.urlSession)` action (off main), taken on main — see TakeOnceHandler.

@@ -19,7 +19,7 @@ exported: 2026-10-17
 
 # The AI Election
 
-**Hard Fork** · 2026-10-14 · 1:02:13 · [Open in YourPods](yourpods://episode?feed=https%3A%2F%2Ffeeds.example.com%2Fhardfork&guid=hf-0042)
+**Hard Fork** · 2026-10-14 · 1:02:13 · [Open in Sillon](yourpods://episode?feed=https%3A%2F%2Ffeeds.example.com%2Fhardfork&guid=hf-0042)
 
 ## My notes
 
@@ -33,7 +33,7 @@ exported: 2026-10-17
 
 ## Summary
 
-> [!info] Made by YourPods Ultra with AI, not reviewed. Times can drift where ads are inserted.
+> [!info] Made by Sillon Ultra with AI, not reviewed. Times can drift where ads are inserted.
 
 The hosts compare two polling models and ask why forecasts disagree.
 

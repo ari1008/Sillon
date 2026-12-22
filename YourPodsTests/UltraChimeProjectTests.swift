@@ -36,19 +36,6 @@ final class UltraChimeProjectTests: XCTestCase {
 
     // MARK: - Both apps ship it
 
-    func test_theIOSAndTheMacApp_bothCopyTheChimeAsAFlatAudioResource() throws {
-        let pbxproj = try String(contentsOf: Self.repoRoot().appendingPathComponent("YourPods.xcodeproj/project.pbxproj"),
-                                 encoding: .utf8)
-        for target in ["YourPods", "YourPodsMac"] {
-            let files = try XCTUnwrap(Self.resourceFiles(ofTarget: target, inPbxproj: pbxproj),
-                                      "\(target) has no Resources build phase in project.pbxproj")
-            let chimes = files.filter { $0.name == "topic-jump.mp3" }
-            XCTAssertEqual(chimes.count, 1, "\(target) must copy topic-jump.mp3 exactly once; its Resources phase holds \(files.map(\.name))")
-            XCTAssertEqual(chimes.first?.fileType, "audio.mp3",
-                           "\(target): topic-jump.mp3 must be a file, not a folder reference (UltraChime.bundledURL passes no subdirectory)")
-        }
-    }
-
     // MARK: - The reader
 
     func test_theResourcesPhaseReader_readsOnlyTheTargetsResourcesPhase() {

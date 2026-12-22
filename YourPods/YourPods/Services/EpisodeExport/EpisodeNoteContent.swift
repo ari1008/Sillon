@@ -97,10 +97,10 @@ nonisolated struct EpisodeNoteWording: Sendable, Equatable {
         chapters: "Chapters",
         showNotes: "Show notes",
         transcript: "Transcript",
-        openIn: "Open in YourPods",
-        aiNote: "Made by YourPods Ultra with AI, not reviewed. Times can drift where ads are inserted.",
+        openIn: "Open in Sillon",
+        aiNote: "Made by Sillon Ultra with AI, not reviewed. Times can drift where ads are inserted.",
         sourcePublisher: "Source: publisher",
         sourceDevice: "Source: transcribed on device",
-        sourceUltra: "Source: YourPods Ultra",
+        sourceUltra: "Source: Sillon Ultra",
         languageName: { code in Locale(identifier: "en").localizedString(forLanguageCode: code) ?? code })
 }

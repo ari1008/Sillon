@@ -30,7 +30,7 @@ final class UltraChoiceScreenTests: XCTestCase {
         Option(choice: .keep, title: title, lines: lines, showsWhatThisMeans: true, showsUnlock: unlock)
     }
 
-    private func move(_ lines: [String], title: String = "Move my library to YourPods") -> Option {
+    private func move(_ lines: [String], title: String = "Move my library to Sillon") -> Option {
         Option(choice: .move, title: title, lines: lines, showsWhatThisMeans: false, showsUnlock: false)
     }
 
@@ -57,8 +57,8 @@ final class UltraChoiceScreenTests: XCTestCase {
              [vaultMove, keep("Keep my library on this iPad", [keepDetail])], .move),
             ("Vault on a Mac", offer(.vault), nil, .mac, false,
              [vaultMove, keep("Keep my library on this Mac", [keepDetail])], .move),
-            ("switching back (a saved YourPods profile): the move's title changes, nothing else", offer(switchBack: true), nil, .iPhone, false,
-             [serverKeep, move([moveDetail, untouched], title: "Switch back to YourPods sync")], .keep),
+            ("switching back (a saved Sillon profile): the move's title changes, nothing else", offer(switchBack: true), nil, .iPhone, false,
+             [serverKeep, move([moveDetail, untouched], title: "Switch back to Sillon sync")], .keep),
             ("Keep not allowed (the same server): only Move, under the reason", offer(keepAllowed: false), nil, .iPhone, false,
              [move([onlyMove, moveDetail])], .move),
             ("Keep not allowed, though it would need Sync Unlock: no warning and no button anywhere",
@@ -287,10 +287,10 @@ final class UltraChoiceScreenTests: XCTestCase {
 
         await tap(model)
 
-        XCTAssertEqual(rig.settings.activeProfileId, rig.yourPods.id, "the library moved and YourPods is the sync")
+        XCTAssertEqual(rig.settings.activeProfileId, rig.yourPods.id, "the library moved and Sillon is the sync")
         XCTAssertNil(rig.settings.ultraOnlyProfileID)
         XCTAssertEqual(model.movedFromHost, CoordinatorWireProtocol.ownHost,
-                       "the host was read before the move: after it the active profile is YourPods")
+                       "the host was read before the move: after it the active profile is Sillon")
         XCTAssertFalse(model.isFinished, "the notice is on screen, and the listener closes it")
         XCTAssertFalse(model.shouldClose)
         XCTAssertNil(model.errorMessage)
@@ -324,7 +324,7 @@ final class UltraChoiceScreenTests: XCTestCase {
         await tap(model)
 
         XCTAssertEqual(seen.count, 1, "the move's first sync ran once")
-        XCTAssertNil(seen.first?.live, "after the switch YourPods is the active profile, so no choice is offered")
+        XCTAssertNil(seen.first?.live, "after the switch Sillon is the active profile, so no choice is offered")
         XCTAssertEqual(seen.first?.screen, confirmedOn, "the screen still has its offer")
         XCTAssertEqual(seen.first?.working, true)
         XCTAssertEqual(seen.first?.shouldClose, false, "the sheet is not closed from under a running move")

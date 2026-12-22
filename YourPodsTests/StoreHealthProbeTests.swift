@@ -131,7 +131,7 @@ final class StoreHealthProbeTests: XCTestCase {
         // The path must be inside the app group container, NOT the standard
         // Application Support directory. On simulator the app group container
         // is at: .../Shared/AppGroup/.../Library/Application Support/
-        // On device: .../group.com.asecretcompany.yourpods/Library/Application Support/
+        // On device: .../group.com.ari1008.sillon/Library/Application Support/
         //
         // The standard applicationSupportDirectory is at:
         // .../Containers/Data/Application/.../Library/Application Support/

@@ -166,7 +166,7 @@ final class EpisodeExportBuilderTests: XCTestCase {
     func test_theTranscriptSourceLine_followsTheSource() throws {
         let rows: [(EpisodeNoteTranscriptSource?, String?)] = [
             (.publisher, "*Source: publisher*"), (.device, "*Source: transcribed on device*"),
-            (.ultra, "*Source: YourPods Ultra*"), (nil, nil),
+            (.ultra, "*Source: Sillon Ultra*"), (nil, nil),
         ]
         for (source, expected) in rows {
             var content = EpisodeNoteContent.hardFork
@@ -233,7 +233,7 @@ final class EpisodeExportBuilderTests: XCTestCase {
     }
 
     func test_theHeaderLine_dropsAMissingPartWithItsSeparator() throws {
-        let open = "[Open in YourPods](\(base))"
+        let open = "[Open in Sillon](\(base))"
         let rows: [(name: String, mutate: (inout EpisodeNoteContent) -> Void, expected: String)] = [
             ("complete", { _ in }, "**Hard Fork** \u{00B7} 2026-10-14 \u{00B7} 1:02:13 \u{00B7} \(open)"),
             ("no duration", { $0.durationSeconds = nil }, "**Hard Fork** \u{00B7} 2026-10-14 \u{00B7} \(open)"),
@@ -495,7 +495,7 @@ final class EpisodeExportBuilderTests: XCTestCase {
     func test_spacesAtTheEndOfALine_neverReachTheOutput() throws {
         let padded = EpisodeNoteWording(
             myNotes: "My notes \t", summary: "Summary  ", keyPoints: "Key points", topics: "Topics ", moments: "Moments",
-            chapters: "Chapters", showNotes: "Show notes", transcript: "Transcript", openIn: "Open in YourPods ",
+            chapters: "Chapters", showNotes: "Show notes", transcript: "Transcript", openIn: "Open in Sillon ",
             aiNote: "AI note.  ", sourcePublisher: "Source: publisher  ", sourceDevice: "d", sourceUltra: "u",
             languageName: { $0 + " " })
         let note = try build(wording: padded)
@@ -527,9 +527,9 @@ final class EpisodeExportBuilderTests: XCTestCase {
         XCTAssertNotEqual(EpisodeNoteWording.english, .germanForTests)
         let renamed = EpisodeNoteWording(
             myNotes: "My notes", summary: "Summary", keyPoints: "Key points", topics: "Topics", moments: "Moments",
-            chapters: "Chapters", showNotes: "Show notes", transcript: "Transcript", openIn: "Open in YourPods",
+            chapters: "Chapters", showNotes: "Show notes", transcript: "Transcript", openIn: "Open in Sillon",
             aiNote: EpisodeNoteWording.english.aiNote, sourcePublisher: "Source: publisher",
-            sourceDevice: "Source: transcribed on device", sourceUltra: "Source: YourPods Ultra", languageName: { _ in "?" })
+            sourceDevice: "Source: transcribed on device", sourceUltra: "Source: Sillon Ultra", languageName: { _ in "?" })
         XCTAssertEqual(renamed, .english, "only languageName differs")
     }
 
@@ -565,7 +565,7 @@ final class EpisodeExportBuilderTests: XCTestCase {
             "podcast: \"Show \(broken) tp.show %>\"",
             "episode: \"Title \(broken)* tR += 1 %>\"",
             "# Title &lt;%\\* tR += 1 %\\>",
-            "**Show &lt;% tp.show %\\>** \u{00B7} 2026-10-14 \u{00B7} 1:02:13 \u{00B7} [Open in YourPods](\(base))",
+            "**Show &lt;% tp.show %\\>** \u{00B7} 2026-10-14 \u{00B7} 1:02:13 \u{00B7} [Open in Sillon](\(base))",
             "Summary &lt;% tp.summary %\\> text",
             "- [0:05](\(base)&t=5) my &lt;% tp.note %\\> note",
             "  second &lt;%\u{0301} line",
@@ -1031,11 +1031,11 @@ extension EpisodeNoteWording {
         chapters: "Kapitel",
         showNotes: "Shownotes",
         transcript: "Transkript",
-        openIn: "In YourPods \u{00F6}ffnen",
-        aiNote: "Von YourPods Ultra mit KI erstellt, nicht gepr\u{00FC}ft. Zeiten k\u{00F6}nnen sich verschieben, wo Werbung eingef\u{00FC}gt wird.",
+        openIn: "In Sillon \u{00F6}ffnen",
+        aiNote: "Von Sillon Ultra mit KI erstellt, nicht gepr\u{00FC}ft. Zeiten k\u{00F6}nnen sich verschieben, wo Werbung eingef\u{00FC}gt wird.",
         sourcePublisher: "Quelle: Anbieter",
         sourceDevice: "Quelle: auf dem Ger\u{00E4}t transkribiert",
-        sourceUltra: "Quelle: YourPods Ultra",
+        sourceUltra: "Quelle: Sillon Ultra",
         languageName: { code in code == "de" ? "Deutsch" : code })
 }
 

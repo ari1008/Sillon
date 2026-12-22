@@ -53,10 +53,10 @@ enum EverywhereRows {
     /// nothing it doesn't. The laptop is named, as the Mac, only once the Mac build is listed.
     static func visualLabel(macIsOnTheAppStore: Bool) -> String {
         if macIsOnTheAppStore {
-            return String(localized: "everywhere.visual.devices.withMac", defaultValue: "YourPods on iPhone, the Lock Screen, CarPlay, Apple Watch and Mac",
+            return String(localized: "everywhere.visual.devices.withMac", defaultValue: "Sillon on iPhone, the Lock Screen, CarPlay, Apple Watch and Mac",
                           comment: "VoiceOver label of the abstract 'Listen everywhere' picture (a playhead travelling through a phone, its Lock Screen, a car dashboard, a watch and a laptop) once the Mac app is on the App Store: the devices drawn, in that order. 'Lock Screen' is the iPhone Lock Screen: use Apple's term. iPhone, CarPlay, Apple Watch and Mac are product names and stay untranslated. No full stop.")
         }
-        return String(localized: "everywhere.visual.devices", defaultValue: "YourPods on iPhone, the Lock Screen, CarPlay and Apple Watch",
+        return String(localized: "everywhere.visual.devices", defaultValue: "Sillon on iPhone, the Lock Screen, CarPlay and Apple Watch",
                       comment: "VoiceOver label of the abstract 'Listen everywhere' picture (a playhead travelling through a phone, its Lock Screen, a car dashboard and a watch) on the welcome page and in the sheet: the devices drawn, in that order. 'Lock Screen' is the iPhone Lock Screen: use Apple's term. iPhone, CarPlay and Apple Watch are product names and stay untranslated. No full stop.")
     }
 
@@ -81,7 +81,7 @@ enum EverywhereRows {
             return String(localized: "everywhere.watch.iPhone", defaultValue: "Plays on its own, or controls your iPhone.",
                           comment: "Line under the Apple Watch row of the 'Listen everywhere' sheet, on an iPhone: what the watch app does. A full sentence with a full stop. Product names (iPhone, iPad, Mac, Apple Watch, CarPlay, YourPods) stay untranslated.")
         case .iPad, .mac:
-            return String(localized: "everywhere.watch.other", defaultValue: "With YourPods on your iPhone: plays on its own, or controls the iPhone.",
+            return String(localized: "everywhere.watch.other", defaultValue: "With Sillon on your iPhone: plays on its own, or controls the iPhone.",
                           comment: "Line under the Apple Watch row of the 'Listen everywhere' sheet, on an iPad or a Mac: the watch app works with YourPods on the listener's iPhone. A full sentence with a full stop. Product names (iPhone, iPad, Mac, Apple Watch, CarPlay, YourPods) stay untranslated.")
         }
     }
@@ -93,7 +93,7 @@ enum EverywhereRows {
             return String(localized: "everywhere.carPlay.iPhone", defaultValue: "Plug in or connect. Nothing to set up.",
                           comment: "Line under the CarPlay row of the 'Listen everywhere' sheet, on an iPhone: CarPlay works by plugging in or connecting wirelessly, with no setup. A full sentence with a full stop. Product names (iPhone, iPad, Mac, Apple Watch, CarPlay, YourPods) stay untranslated.")
         case .iPad, .mac:
-            return String(localized: "everywhere.carPlay.other", defaultValue: "With YourPods on your iPhone. Nothing to set up.",
+            return String(localized: "everywhere.carPlay.other", defaultValue: "With Sillon on your iPhone. Nothing to set up.",
                           comment: "Line under the CarPlay row of the 'Listen everywhere' sheet, on an iPad or a Mac: CarPlay works through YourPods on the listener's iPhone, with no setup. A full sentence with a full stop. Product names (iPhone, iPad, Mac, Apple Watch, CarPlay, YourPods) stay untranslated.")
         }
     }

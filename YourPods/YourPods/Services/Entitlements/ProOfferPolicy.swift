@@ -6,9 +6,9 @@ private let logger = Logger(subsystem: "com.yourpods", category: "sync-setup")
 /// The Pro products and the early-adopter card date.
 enum ProOfferPolicy {
     /// The standard yearly Pro subscription (App Store Connect). RevenueCat offering `default`.
-    static let standardProductID = "com.asecretcompany.yourpods.pro.yearly"
+    static let standardProductID = "com.ari1008.sillon.pro.yearly"
     /// The early-adopter yearly Pro subscription. RevenueCat offering `early_adopter`.
-    static let earlyAdopterProductID = "com.asecretcompany.yourpods.pro.early"
+    static let earlyAdopterProductID = "com.ari1008.sillon.pro.early"
 
     /// Until this date the YourPods card shows someone with no account the early-adopter price. It mirrors the server's
     /// early-adopter cutoff, which stamps eligibility at sign-up, so the price is kept for life. After a sign-in the

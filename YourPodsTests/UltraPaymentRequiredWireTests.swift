@@ -315,7 +315,7 @@ final class UltraPaymentRequiredWireTests: XCTestCase {
 
     func test_userMessage_ofTheNewCases_isTheirOwnSentence() {
         let rows: [(error: YourPodsProError, sentence: String)] = [
-            (.ultraRequired(Self.info(requiredTier: "ultra")), "YourPods Ultra isn't active on this account."),
+            (.ultraRequired(Self.info(requiredTier: "ultra")), "Sillon Ultra isn't active on this account."),
             (.ultraCreditsExhausted(UltraCreditsRefusal(balance: 12, needed: 66, refillAt: nil)),
              "Not enough of your Ultra allowance is left for this episode."),
         ]

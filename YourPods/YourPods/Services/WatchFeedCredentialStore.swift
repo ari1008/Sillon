@@ -118,8 +118,8 @@ struct SystemWatchFeedCredentialKeychain: WatchFeedCredentialKeychain {
 // Concurrency-safety: `lock` is held across every read and write of the Keychain and of the version in
 // `defaults`, and `keychain` and `defaults` are never reassigned, so a caller never sees a half-applied set.
 final class WatchFeedCredentialStore: @unchecked Sendable {
-    /// The Watch's own Keychain service, apart from the iPhone's `com.asecretcompany.yourpods.feed`.
-    static let keychainService = "com.asecretcompany.yourpods.watch.feed"
+    /// The Watch's own Keychain service, apart from the iPhone's `com.ari1008.sillon.feed`.
+    static let keychainService = "com.ari1008.sillon.watch.feed"
     /// The one `UserDefaults` key this store writes: the version of the last set applied.
     static let versionDefaultsKey = "watch_feed_credentials_version"
     static let shared = WatchFeedCredentialStore()

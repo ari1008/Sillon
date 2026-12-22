@@ -319,7 +319,7 @@ extension SyncConflict {
             )
         case .service:
             return String(localized: "sync.conflict.side.service.a11y",
-                defaultValue: "YourPods",
+                defaultValue: "Sillon",
                 comment: "VoiceOver: names YourPods' own stored position (no device recorded it), used as the subject of a sentence like 'YourPods is at 13:48.' YourPods is the app name — do not translate."
             )
         }
@@ -343,7 +343,7 @@ extension SyncConflict {
             )
         case .service:
             return String(localized: "sync.conflict.useService.a11y",
-                defaultValue: "Use the position YourPods has stored, \(position)",
+                defaultValue: "Use the position Sillon has stored, \(position)",
                 comment: "VoiceOver label for the button that keeps YourPods' own stored position. Placeholder is a timestamp like 13:48."
             )
         }

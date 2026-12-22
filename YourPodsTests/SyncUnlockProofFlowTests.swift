@@ -272,9 +272,9 @@ final class SyncUnlockProofFlowTests: XCTestCase {
     func test_proofCopy_table() {
         let cases: [(SyncUnlockProofResult, String?)] = [
             (.limitReached(limit: 3),
-             "This purchase is already linked to the most YourPods accounts it can unlock. Contact support for help."),
+             "This purchase is already linked to the most Sillon accounts it can unlock. Contact support for help."),
             (.limitReached(limit: nil),
-             "This purchase is already linked to the most YourPods accounts it can unlock. Contact support for help."),
+             "This purchase is already linked to the most Sillon accounts it can unlock. Contact support for help."),
             // One generic sentence for every 422 reason; the reason goes to the log only.
             (.rejected(reason: "bad_signature"), "We couldn't verify your purchase. Try again later."),
             (.rejected(reason: "after_cutoff"), "We couldn't verify your purchase. Try again later."),
@@ -330,7 +330,7 @@ final class SyncUnlockProofFlowTests: XCTestCase {
     func test_thePausedRowsProof_isSentOnlyForALockedActiveYourPodsAccount() async {
         // (active account, verdict recorded for the account, submit wired)
         let cases: [(name: String, active: String?, verdict: String?, wired: Bool)] = [
-            ("no active YourPods profile (gPodder or Vault)", nil, "pending", true),
+            ("no active Sillon profile (gPodder or Vault)", nil, "pending", true),
             ("EDGE: the active account was never reported on", account, nil, true),
             ("the server says the account is unlocked", account, "sync", true),
             ("nothing wired to send with", account, "pending", false),
@@ -474,10 +474,10 @@ final class SyncUnlockProofFlowTests: XCTestCase {
                                    deviceId: "d", profileType: .yourpodsPro)
         let cases: [(name: String, active: ServerProfile?, expected: ServerProfile?)] = [
             ("the same account, spelled differently", reader, reader),
-            ("EDGE: the user switched to another YourPods account", other, nil),
+            ("EDGE: the user switched to another Sillon account", other, nil),
             ("EDGE: the user switched to a gPodder profile with the same username", gpodder, nil),
             ("EDGE: the user switched to Vault", local, nil),
-            ("EDGE: a YourPods profile with no username", noName, nil),
+            ("EDGE: a Sillon profile with no username", noName, nil),
             ("no active profile", nil, nil),
         ]
         for c in cases {
@@ -501,7 +501,7 @@ final class SyncUnlockProofFlowTests: XCTestCase {
 
     // MARK: - The paused row's feedback (subs-2)
 
-    private let notDelivered = "Sync stays paused for now, and we'll try again the next time you open YourPods."
+    private let notDelivered = "Sync stays paused for now, and we'll try again the next time you open Sillon."
 
     /// A paused YourPods account on a device that already holds the Sync Unlock: the button has nothing to sell,
     /// so it sends the held proof directly (no sheet that would only flash and dismiss) and never offers Buy.
@@ -529,7 +529,7 @@ final class SyncUnlockProofFlowTests: XCTestCase {
     /// What the listener reads under the button after a try. The proof's failure modes all leave sync paused, and
     /// each says so; a refusal keeps its own sentence; an unlocking answer says nothing (the row goes away).
     func test_sendProofFromPausedRow_table() async {
-        let limit = "This purchase is already linked to the most YourPods accounts it can unlock. Contact support for help."
+        let limit = "This purchase is already linked to the most Sillon accounts it can unlock. Contact support for help."
         let rejected = "We couldn't verify your purchase. Try again later."
         let held = [OwnedUnlock.syncUnlock()]
         let rows: [(name: String, held: [OwnedUnlock], answer: Result<SyncUnlockProofResult, Error>,
@@ -650,7 +650,7 @@ final class SyncUnlockProofFlowTests: XCTestCase {
         let macUnlock = OwnedUnlock(productID: SyncUnlockPolicy.macUnlockProductID, environment: .production,
                                     transactionID: 9, originalTransactionID: 9, isRevoked: true, jws: "mac-jws")
         let cases: [(name: String, unlock: OwnedUnlock, active: String?, wired: Bool)] = [
-            ("no active YourPods profile", .syncUnlock(revoked: true), nil, true),
+            ("no active Sillon profile", .syncUnlock(revoked: true), nil, true),
             ("EDGE: the Mac Unlock is another product", macUnlock, account, true),
             ("EDGE: an unrevoked transaction", .syncUnlock(), account, true),
             ("nothing wired", .syncUnlock(revoked: true), account, false),
@@ -742,7 +742,7 @@ final class SyncUnlockProofFlowTests: XCTestCase {
         let body = String(app[wire...].prefix(1300))
         XCTAssertTrue(body.contains("proof, account in"), "the closure is told which account the send is for")
         XCTAssertTrue(body.contains("EntitlementStore.proofProfile(active: settings.activeProfile, for: account)"),
-                      "only a YourPods profile for that account has a proof route; a switched profile gets nothing")
+                      "only a Sillon profile for that account has a proof route; a switched profile gets nothing")
         XCTAssertTrue(body.contains("SyncClientFactory.makeClient(for: active)"))
         XCTAssertTrue(body.contains("submitSyncUnlockProof("))
     }

@@ -22,25 +22,14 @@ final class WhatsNewSettingsViewTests: XCTestCase {
 
     // MARK: - News from YourPods
 
-    /// The switch shows only with no YourPods account (no Firebase user, no stored Ultra-only account, not on our host), whatever
-    /// the switch says, so it can always be turned off again. With an account the files come anyway, so there is nothing to ask.
-    func test_newsSwitch_showsOnlyWithoutAYourPodsAccount() {
-        for firebase in [false, true] {
-            for ultraOnly in [false, true] {
-                for host in [nil, "gpodder.example", "yourpods.app", "sync.yourpods.app"] as [String?] {
-                    for optIn in [false, true] {
-                        let inputs = AnnouncementGateInputs(firebaseSignedIn: firebase, ultraOnlyModeStored: ultraOnly,
-                                                            activeServerHost: host, newsFromYourPodsOptIn: optIn)
-                        let account = firebase || ultraOnly || GetStartedIsolationNote.isOurHost(host)
-                        let name = "firebase=\(firebase) ultraOnly=\(ultraOnly) host=\(host ?? "nil") optIn=\(optIn)"
-                        XCTAssertEqual(AnnouncementFetchPolicy.showsNewsSwitch(inputs), !account, name)
-                        if !AnnouncementFetchPolicy.showsNewsSwitch(inputs) {
-                            XCTAssertTrue(inputs.mayFetch, "\(name): hidden only where the files come anyway")
-                        } else {
-                            XCTAssertEqual(inputs.mayFetch, optIn, "\(name): shown exactly where the switch decides")
-                        }
-                    }
-                }
+    /// Les nouvelles venaient du site de YourPods : Sillon ne les demande pas et n'en montre pas l'interrupteur, quel que soit le compte.
+    func test_newsAreNeverFetched_andTheirSwitchIsNeverShown() {
+        for optIn in [false, true] {
+            for host in [nil, "gpodder.example", "yourpods.app"] as [String?] {
+                let inputs = AnnouncementGateInputs(firebaseSignedIn: false, ultraOnlyModeStored: false,
+                                                    activeServerHost: host, newsFromYourPodsOptIn: optIn)
+                XCTAssertFalse(inputs.mayFetch)
+                XCTAssertFalse(AnnouncementFetchPolicy.showsNewsSwitch(inputs))
             }
         }
     }

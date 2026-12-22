@@ -192,9 +192,9 @@ final class ComplicationDataStore: @unchecked Sendable {
     /// + its widgets share a different one on the PHONE (separate devices,
     /// separate containers — the ids only need to be consistent per platform).
     #if os(watchOS)
-    static let appGroupId = "group.com.asecretcompany.yourpods.watch"
+    static let appGroupId = "group.com.ari1008.sillon.watch"
     #else
-    static let appGroupId = "group.com.asecretcompany.yourpods"
+    static let appGroupId = "group.com.ari1008.sillon"
     #endif
 
     private let defaults: UserDefaults?

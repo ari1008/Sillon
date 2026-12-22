@@ -278,7 +278,7 @@ final class FeedCredentialTests: XCTestCase {
         helper.deleteFeedCredentials(forPodcastUrl: testFeedUrl)
         let undecodable: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "com.asecretcompany.yourpods.feed",
+            kSecAttrService as String: "com.ari1008.sillon.feed",
             kSecAttrAccount as String: testFeedUrl,
             kSecValueData as String: Data("not a login".utf8),
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,

@@ -43,7 +43,7 @@ final class BGTaskCompleter: @unchecked Sendable {
 final class BackgroundRefreshService: @unchecked Sendable {
     static let shared = BackgroundRefreshService()
     #if os(iOS)
-    static let refreshTaskId = "com.asecretcompany.yourpods.refresh"
+    static let refreshTaskId = "com.ari1008.sillon.refresh"
     var taskScheduler: any BackgroundTaskScheduling = BGTaskScheduler.shared
     #endif
     

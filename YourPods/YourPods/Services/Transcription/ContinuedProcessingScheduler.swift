@@ -6,7 +6,7 @@ import os
 @available(iOS 26, *)
 @MainActor
 final class ContinuedProcessingScheduler: TranscriptJobScheduling {
-    static let identifierPrefix = "com.asecretcompany.yourpods.transcribe."
+    static let identifierPrefix = "com.ari1008.sillon.transcribe."
     private static let logger = Logger(subsystem: "com.yourpods", category: "transcription")
     /// Every per-job identifier registered with BGTaskScheduler stays here and stays registered: nothing releases either, so
     /// both grow only with the number of jobs started in one process lifetime.

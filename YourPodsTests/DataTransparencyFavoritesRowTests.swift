@@ -159,13 +159,13 @@ final class DataTransparencyFavoritesRowTests: XCTestCase {
     func test_theDetail_saysWhatIsSent_andForWhom_inEveryLanguage() throws {
         let strings = try catalogStrings()
         XCTAssertEqual(value(Self.detailKey, "en", in: strings),
-                       "Which episodes you star, each sent with the episode title, the show title and the artwork link. YourPods Pro accounts only.")
+                       "Which episodes you star, each sent with the episode title, the show title and the artwork link. Sillon Pro accounts only.")
         let closing = [
-            "de": "Nur für YourPods-Pro-Accounts.",
-            "es": "Solo para cuentas de YourPods Pro.",
-            "fr": "Réservé aux comptes YourPods Pro.",
-            "it": "Solo per gli account YourPods Pro.",
-            "nl": "Alleen voor YourPods Pro-accounts.",
+            "de": "Nur für Sillon-Pro-Accounts.",
+            "es": "Solo para cuentas de Sillon Pro.",
+            "fr": "Réservé aux comptes Sillon Pro.",
+            "it": "Solo per gli account Sillon Pro.",
+            "nl": "Alleen voor Sillon Pro-accounts.",
         ]
         let playbackPositions = try XCTUnwrap(value("privacy.playbackPositions.detail", "en", in: strings))
         XCTAssertTrue(playbackPositions.contains("the episode title, the show title and the artwork link"), "the phrasing this row reuses")

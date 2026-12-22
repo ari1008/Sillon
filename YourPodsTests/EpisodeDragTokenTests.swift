@@ -22,7 +22,7 @@ final class EpisodeDragTokenTests: XCTestCase {
     }
 
     func test_transferType_isPrivateDataType() {
-        XCTAssertEqual(UTType.episodeDrag.identifier, "com.asecretcompany.yourpods.episode-drag")
+        XCTAssertEqual(UTType.episodeDrag.identifier, "com.ari1008.sillon.episode-drag")
         XCTAssertTrue(UTType.episodeDrag.conforms(to: .data))
         XCTAssertFalse(UTType.episodeDrag.conforms(to: .plainText))
         XCTAssertFalse(UTType.episodeDrag.conforms(to: .url))
@@ -35,7 +35,7 @@ final class EpisodeDragTokenTests: XCTestCase {
             let data = try Data(contentsOf: root.appendingPathComponent(path))
             let plist = try XCTUnwrap(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
             let declarations = try XCTUnwrap(plist["UTExportedTypeDeclarations"] as? [[String: Any]], path)
-            let matching = declarations.filter { $0["UTTypeIdentifier"] as? String == "com.asecretcompany.yourpods.episode-drag" }
+            let matching = declarations.filter { $0["UTTypeIdentifier"] as? String == "com.ari1008.sillon.episode-drag" }
             XCTAssertEqual(matching.count, 1, path)
             let declaration = try XCTUnwrap(matching.first, path)
             XCTAssertEqual(declaration["UTTypeConformsTo"] as? [String], ["public.data"], path)

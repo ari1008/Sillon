@@ -23,7 +23,7 @@ enum WhatsNewCopy {
 
     /// The line under the heading, with this version.
     static func subtitle(version: String) -> String {
-        String(localized: "whatsNew.card.subtitle", defaultValue: "In YourPods \(version)",
+        String(localized: "whatsNew.card.subtitle", defaultValue: "In Sillon \(version)",
                comment: "Subtitle under the 'What's New' heading on Home. The placeholder is YourPods's version number, such as 26.11.0: keep it exactly once and do not reformat it. 'YourPods' is a product name and stays untranslated. A short fragment, no full stop.")
     }
 
@@ -86,20 +86,20 @@ enum WhatsNewCopy {
     /// Footer under the Home switch.
     static var showOnHomeFooter: String {
         String(localized: "whatsNew.settings.showOnHome.footer",
-               defaultValue: "The card shows what changed in each new version of YourPods, and news from YourPods. Turn this off to hide the card.",
+               defaultValue: "The card shows what changed in each new version of Sillon, and news from Sillon. Turn this off to hide the card.",
                comment: "Footer under the 'What's New' switch in Settings, Home Screen. The card on Home shows what changed in each new version of YourPods and news from YourPods; turning the switch off hides the whole card (it can be turned on again). 'News' uses the same word as the card's 'News' heading. Two full sentences. 'YourPods' is a product name and stays untranslated.")
     }
 
     /// The News from YourPods switch, for a listener with no YourPods account.
     static var newsSwitch: String {
-        String(localized: "whatsNew.settings.news", defaultValue: "News from YourPods",
+        String(localized: "whatsNew.settings.news", defaultValue: "News from Sillon",
                comment: "Switch in Settings, shown only to a listener with no YourPods account: turns on downloading What's New and news from the YourPods website. Off by default. 'News' uses the same word as the card's 'News' heading. A switch label, no full stop. 'YourPods' is a product name and stays untranslated.")
     }
 
     /// Footer under the News from YourPods switch: a privacy promise.
     static var newsSwitchFooter: String {
         String(localized: "whatsNew.settings.news.footer",
-               defaultValue: "When this is on, YourPods downloads What's New and news from yourpods.app about once a day while the app is open. No account identifier, device identifier or cookie is sent. This stays off unless you turn it on.",
+               defaultValue: "When this is on, Sillon downloads What's New and news from yourpods.app about once a day while the app is open. No account identifier, device identifier or cookie is sent. This stays off unless you turn it on.",
                comment: "Footer under the 'News from YourPods' switch in Settings. A privacy promise that must keep its exact meaning: when the switch is on, the app downloads What's New and news from the YourPods website about once a day (a failed try is retried sooner, so never 'at most'), only while the app is open; no account identifier, device identifier or cookie is sent (name all three); the switch is off unless the listener turns it on. Never write 'anonymous' or 'nothing that identifies you'. Keep the web address exactly as written, lowercase, with nothing before it that changes its first letter. 'What's New' and 'news' use the same words as the card's headings. Three full sentences. 'YourPods' is a product name and stays untranslated.")
     }
 }

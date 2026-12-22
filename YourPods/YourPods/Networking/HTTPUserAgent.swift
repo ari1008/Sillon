@@ -18,8 +18,7 @@ import Foundation
 /// added in a hurry cannot leak the versioned one to a podcast host.
 enum HTTPUserAgent {
 
-    static let product = "YourPods"
-    static let siteURL = "https://yourpods.app/"
+    static let product = "Sillon"
 
     /// Frozen. This is a privacy decision, not a stale constant — see the note
     /// above before changing it.
@@ -44,13 +43,13 @@ enum HTTPUserAgent {
 
     /// Frozen at 1.0. Everything that is not `yourpods.app`.
     static var thirdParty: String {
-        "\(product)/\(frozenVersion) (+\(siteURL); \(platformDescriptor))"
+        "\(product)/\(frozenVersion) (\(platformDescriptor))"
     }
 
     /// Carries `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`.
     /// `yourpods.app` only.
     static var firstParty: String {
-        "\(product)/\(marketingVersion) (\(buildNumber)) (+\(siteURL); \(platformDescriptor))"
+        "\(product)/\(marketingVersion) (\(buildNumber)) (\(platformDescriptor))"
     }
 
     /// **The entry point.** Picks the string from the destination.

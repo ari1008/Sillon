@@ -204,7 +204,7 @@ final class EpisodeExportSheetLogicTests: XCTestCase {
         XCTAssertEqual(EpisodeExportCopy.saveToFolderButton, "Save to Folder")
         XCTAssertEqual(EpisodeExportCopy.chooseFolderButton, "Choose Folder…")
         XCTAssertEqual(EpisodeExportCopy.errorTitle, "Couldn’t Save")
-        XCTAssertTrue(EpisodeExportCopy.folderAlertMessage.hasPrefix("YourPods can"), "the folder alert's sentence")
+        XCTAssertTrue(EpisodeExportCopy.folderAlertMessage.hasPrefix("Sillon can"), "the folder alert's sentence")
         XCTAssertTrue(EpisodeExportCopy.folderAlertMessage.hasSuffix("Choose it again, or use Export… instead."))
         XCTAssertEqual(EpisodeExportCopy.saved(location: "Vault \u{203A} YourPods \u{203A} Hard Fork"),
                        "Saved to Vault \u{203A} YourPods \u{203A} Hard Fork")
@@ -216,7 +216,7 @@ final class EpisodeExportSheetLogicTests: XCTestCase {
         ]
         for (device, generated) in devices {
             let table: [(EpisodeNoteTranscriptSource, String)] = [
-                (.publisher, "From Podcast"), (.device, generated), (.ultra, "YourPods Ultra"),
+                (.publisher, "From Podcast"), (.device, generated), (.ultra, "Sillon Ultra"),
             ]
             for (source, expected) in table {
                 XCTAssertEqual(EpisodeExportCopy.sourceName(source, device: device), expected, "\(source) on \(device)")
@@ -240,7 +240,7 @@ final class EpisodeExportSheetLogicTests: XCTestCase {
         XCTAssertEqual(copy.chapters(8), "8 chapters")
         XCTAssertEqual(copy.showNotes, "", "show notes would only repeat the row's name")
         XCTAssertEqual(copy.transcript(.publisher), "Publisher transcript")
-        XCTAssertEqual(copy.transcript(.ultra), "Transcript (YourPods Ultra)")
+        XCTAssertEqual(copy.transcript(.ultra), "Transcript (Sillon Ultra)")
         XCTAssertEqual(copy.ultraTranscriptOnly, "Ultra transcripts can't be exported.", "the reader's own sentence, key transcript.export.ultraUnavailable")
         XCTAssertEqual(copy.translations(["Deutsch", "Français"]), "Translations: Deutsch, Français")
         XCTAssertEqual(copy.translations(["German"]), "Translations: German")

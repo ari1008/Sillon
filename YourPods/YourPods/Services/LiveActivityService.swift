@@ -22,7 +22,7 @@ final class LiveActivityService {
     
     private let logger = Logger(subsystem: "com.yourpods", category: "LiveActivity")
     
-    static let appGroupId = "group.com.asecretcompany.yourpods"
+    static let appGroupId = "group.com.ari1008.sillon"
     static let urlScheme = "yourpods"
     
     private var currentActivityId: String?
