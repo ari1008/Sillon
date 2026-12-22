@@ -69,7 +69,7 @@ struct GetStartedCard: View {
 
     @ViewBuilder private var cardIfActive: some View {
         let record = settings.getStarted
-        if record.status == .active {
+        if GetStartedReopen.isOffered, record.status == .active {
             card(currentChecklist(record))
         }
     }

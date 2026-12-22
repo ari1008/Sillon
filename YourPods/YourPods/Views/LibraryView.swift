@@ -637,7 +637,7 @@ struct LibraryView: View {
         #if os(macOS)
         return Text("Click + to search and add podcasts.")
         #else
-        return Text("Tap + to search and add podcasts.")
+        return Text(LocalizedStringResource("library.empty.sources", defaultValue: "Tap Sources to find podcasts and audiobooks.", comment: "Hint in the empty library. Sources is the name of the tab where podcasts and books are found."))
         #endif
     }
 

@@ -31,22 +31,24 @@ struct PassageReminders {
 
     /// Programme, déplace ou, sans date, retire le rappel de ce passage.
     func set(_ date: Date?, for passage: KeptPassage) async throws {
-        guard let date, date > .now else {
-            remove([passage.id])
-            return
-        }
+        guard let date else { return await remove([passage.id]) }
         let content = UNMutableNotificationContent()
         content.title = passage.episode.isEmpty ? passage.podcast : passage.episode
         content.body = passage.text
         content.sound = .default
-        let day = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+        // La minute choisie est déjà passée : le rappel vient à la suivante, au lieu de se perdre.
+        let day = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: max(date, .now.addingTimeInterval(60)))
         try await center.add(UNNotificationRequest(identifier: Self.prefix + passage.id, content: content,
                                                    trigger: UNCalendarNotificationTrigger(dateMatching: day, repeats: false)))
     }
 
-    func remove(_ ids: [String]) { center.removePendingNotificationRequests(withIdentifiers: ids.map { Self.prefix + $0 }) }
+    /// Hors du fil principal : le système fait attendre cet appel tant que sa demande d'autorisation est à l'écran.
+    func remove(_ ids: [String]) async {
+        let center = center
+        await Task.detached { center.removePendingNotificationRequests(withIdentifiers: ids.map { Self.prefix + $0 }) }.value
+    }
 
-    func removeAll() async { remove(Array(await dates().keys)) }
+    func removeAll() async { await remove(Array(await dates().keys)) }
 
     /// Demain à la même heure, à la minute.
     static func suggestion(from now: Date = .now) -> Date {
@@ -63,15 +65,27 @@ final class PassageInbox: NSObject, UNUserNotificationCenterDelegate {
     static let shared = PassageInbox()
     var opened: String?
 
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+    /// Avec une réponse explicite, et non `async` : UIKit la veut sur le fil principal et ferme l'app si elle vient d'ailleurs.
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                            withCompletionHandler completionHandler: @escaping @Sendable () -> Void) {
         let identifier = response.notification.request.identifier
-        guard response.actionIdentifier == UNNotificationDefaultActionIdentifier, identifier.hasPrefix(PassageReminders.prefix) else { return }
-        await MainActor.run { opened = String(identifier.dropFirst(PassageReminders.prefix.count)) }
+        let chosen = response.actionIdentifier == UNNotificationDefaultActionIdentifier
+        Task { @MainActor in
+            if chosen { open(identifier) }
+            completionHandler()
+        }
+    }
+
+    func open(_ identifier: String) {
+        guard identifier.hasPrefix(PassageReminders.prefix) else { return }
+        opened = String(identifier.dropFirst(PassageReminders.prefix.count))
     }
 
     /// App ouverte, un rappel s'affiche ; les nouveaux épisodes restent discrets, comme avant.
-    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        notification.request.identifier.hasPrefix(PassageReminders.prefix) ? [.banner, .list, .sound] : []
+    nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                            withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+        let isReminder = notification.request.identifier.hasPrefix(PassageReminders.prefix)
+        Task { @MainActor in completionHandler(isReminder ? [.banner, .list, .sound] : []) }
     }
 }
 

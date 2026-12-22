@@ -3,6 +3,8 @@ import os
 
 /// "Show Getting Started" (Settings → About): puts the "Get started" card back on Home and goes there.
 enum GetStartedReopen {
+    /// Cette liste vante CarPlay et l'offre payante de YourPods, que Sillon n'a pas : on ne la montre pas.
+    static let isOffered = false
     private static let logger = Logger(subsystem: "com.yourpods", category: "getStarted")
 
     /// Sets the record active (clearing the device marks: hand ticks, saw-example, saw-everywhere; never the played latch or a
@@ -44,6 +46,10 @@ struct GetStartedSettingsRow: View {
     #endif
 
     var body: some View {
+        if GetStartedReopen.isOffered { row }
+    }
+
+    private var row: some View {
         Button {
             GetStartedReopen.perform(settings: settings, navigation: navigationState)
             #if os(macOS)

@@ -75,11 +75,11 @@ extension View {
         #if os(iOS)
         if #available(iOS 27.0, *) {
             self.tabViewStyle(.sidebarAdaptable)
-                .defaultAdaptableTabBarPlacement(.sidebar)
-                .defaultTabBarPlacement(.sidebar)
+                .defaultAdaptableTabBarPlacement(.tabBar)
+                .defaultTabBarPlacement(.tabBar)
         } else {
             self.tabViewStyle(.sidebarAdaptable)
-                .defaultAdaptableTabBarPlacement(.sidebar)
+                .defaultAdaptableTabBarPlacement(.tabBar)
         }
         #else
         self.tabViewStyle(.sidebarAdaptable)

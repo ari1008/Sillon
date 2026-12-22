@@ -9,6 +9,13 @@ struct KeptPassage: Codable, Equatable, Identifiable, Sendable {
     let podcast: String
     let start: Double
 
+    /// Le début du passage : 3:49, ou 1:02:03.
+    var moment: String {
+        let total = start.isFinite ? max(0, Int(start)) : 0
+        let tail = String(format: "%02d", total % 60)
+        return total < 3600 ? "\(total / 60):\(tail)" : "\(total / 3600):\(String(format: "%02d", total / 60 % 60)):\(tail)"
+    }
+
     /// Ouvre l'app et lit le passage.
     var url: URL? {
         var link = URLComponents()

@@ -60,7 +60,7 @@ private struct NowPlayingCard: View {
         Button {
             playerManager.togglePlayPause()
         } label: {
-            VStack(spacing: 0) {
+            HStack(spacing: 0) {
                 // Album art
                 CachedAsyncImage(url: URL(string: item.displayArtworkUrl ?? "")) { image in
                     image.resizable().aspectRatio(contentMode: .fill)
@@ -70,10 +70,10 @@ private struct NowPlayingCard: View {
                 .frame(width: Self.artworkSize, height: Self.artworkSize)
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 8))
-                .padding(.top, 10)
-                .padding(.bottom, 6)
+                .padding(.leading, 10)
+                .padding(.vertical, 10)
 
-                // Thin info strip below artwork
+                // Info strip beside the artwork
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 2) {
                         // Title
@@ -123,7 +123,6 @@ private struct NowPlayingCard: View {
                         .foregroundStyle(.tint)
                 }
                 .padding(.horizontal, 12)
-                .padding(.bottom, 8)
             }
             .yourPodsGlass(role: .card, cornerRadius: 12)
             .clipShape(RoundedRectangle(cornerRadius: 12))
