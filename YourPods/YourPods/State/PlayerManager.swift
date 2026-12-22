@@ -3596,6 +3596,7 @@ final class PlayerManager {
             return
         }
         logger.info("Episode changed to: \(item.title). Triggering background sync...")
+        queueNextChapter(after: item)
         
         // Fire sync in background — don't block playback
         Task {
@@ -3621,6 +3622,15 @@ final class PlayerManager {
         pushWidgetUpdate()
     }
     
+    /// Un livre s'écoute à la suite : dès qu'un chapitre commence, le prochain attend en haut de la file. Une file
+    /// en pause d'enchaînement ou vidée par l'auditeur reste maîtresse : seul le chapitre qui commence en ajoute un.
+    private func queueNextChapter(after item: QueueItem) {
+        guard BookFeed.isBook(item.podcastUrl),
+              let book = podcastManager?.subscriptions.first(where: { $0.url == item.podcastUrl }),
+              let next = BookFeed.nextChapter(after: item.id, in: book.episodes) else { return }
+        addToQueue(next, playNext: true)
+    }
+
     /// Sync playback state with the server. If the server has a later position, seek forward.
     /// - Parameter catchesUpToServerPosition: whether a Server Wins catch-up may move the
     ///   loaded episode. The launch and episode-change pulls do, as an episode starts; the

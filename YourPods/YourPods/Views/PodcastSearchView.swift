@@ -1,7 +1,7 @@
 import SwiftUI
 import os
 
-/// Add Podcasts screen with search, add-by-link, protected feed support, and stream previews.
+/// L'écran « Sources » : les sources, une recherche dans toutes à la fois, l'ajout par lien et les flux protégés.
 struct PodcastSearchView: View {
     @Environment(SettingsManager.self) private var settings
     @Environment(NavigationState.self) private var navigationState
@@ -10,7 +10,8 @@ struct PodcastSearchView: View {
     @Environment(\.podcastImporter) private var podcastImporter
     
     @State private var searchText = ""
-    @State private var results: [PodcastSearchResult] = []
+    @State private var results: [SourceResults] = []
+    @AppStorage(SourceSelection.storageKey) private var sourceSelection = SourceSelection()
     @State private var isSearching = false
     @State private var errorMessage: String?
     @State private var searchTask: Task<Void, Never>?
@@ -53,6 +54,7 @@ struct PodcastSearchView: View {
                     }
                     
                     if searchText.isEmpty {
+                        SourceListCard()
                         if settings.showTopShowsInSearch, navigationState.searchQueryToApply == nil {
                             TopShowsSection(surface: .addPodcasts) { result in
                                 isSearchFieldFocused = false
@@ -86,19 +88,10 @@ struct PodcastSearchView: View {
                             .foregroundStyle(.red)
                             .padding()
                     } else if !results.isEmpty {
-                        VStack(spacing: 0) {
-                            ForEach(results) { result in
-                                SearchResultRow(result: result) {
-                                    isSearchFieldFocused = false
-                                    selectedResult = result
-                                }
-                                Divider()
-                                    .padding(.leading, 76)
-                            }
+                        SourceResultsList(sections: results) { result in
+                            isSearchFieldFocused = false
+                            selectedResult = result
                         }
-                        .yourPodsGlass(role: .card, cornerRadius: 12)
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .padding(.horizontal)
                     } else if searchText.count >= 2 {
                         ContentUnavailableView("No Results", systemImage: "magnifyingglass",
                                                description: Text("Try a different search term."))
@@ -148,9 +141,10 @@ struct PodcastSearchView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .miniPlayerScrollInset()
-            .navigationTitle("Add Podcasts")
+            .navigationTitle(Text(TabDestination.addPodcasts.title))
             .podcastPreview(selection: $selectedResult)
             .importSourceSheet(isPresented: $showImport)
+            .onChange(of: sourceSelection) { debounceSearch(searchText) }
         }
     }
     
@@ -216,34 +210,23 @@ struct PodcastSearchView: View {
             apiSecret: settings.podcastIndexApiSecret
         )
         
-        let provider: PodcastSearchProvider
-        switch result {
-        case .provider(let p):
-            provider = p
-        case .missingCredentials(let message):
-            errorMessage = message
-            isSearching = false
-            return
-        }
-        
-        let outcome: Result<[PodcastSearchResult], Error>
-        do {
-            outcome = .success(try await provider.search(query))
-        } catch {
-            outcome = .failure(error)
+        let found = await SourceResults.search(sourceSelection.enabled) { source in
+            switch source {
+            case .podcasts:
+                switch result {
+                case .provider(let provider): return try await provider.search(query)
+                case .missingCredentials(let message): throw SourceMessage(errorDescription: message)
+                }
+            case .librivox:
+                return try await LibriVoxCatalog().search(query)
+            }
         }
         // A search the field has moved on from (more words, or a link) writes nothing over what the field shows now.
         guard !Task.isCancelled, SearchFieldInput.classify(searchText).providerQuery == query else {
             Self.linkLog.debug("⟦GETSTARTED⟧ Search: a finished search no longer matches the field; its results are dropped")
             return
         }
-        switch outcome {
-        case .success(let found):
-            results = found
-        case .failure(let error):
-            errorMessage = error.localizedDescription
-            results = []
-        }
+        results = found
         isSearching = false
     }
 }
@@ -261,7 +244,10 @@ private struct SearchBar: View {
                 .foregroundColor(.blue)
                 .font(.title3)
             
-            TextField("Enter a podcast name", text: $text)
+            TextField(text: $text) {
+                Text(LocalizedStringResource("sources.search.prompt", defaultValue: "Podcast, book or author",
+                                             comment: "Placeholder of the field that searches every source at once."))
+            }
                 .font(.body)
                 .focused(isFocused)
                 .submitLabel(.search)
@@ -295,7 +281,7 @@ private struct SearchBar: View {
 
 /// A search result: the button that opens its preview, and beside it (never inside it) Follow, which lays the two
 /// out (`FollowRowLayout`).
-private struct SearchResultRow: View {
+struct SearchResultRow: View {
     let result: PodcastSearchResult
     let onTap: () -> Void
     
@@ -845,7 +831,7 @@ private struct PodcastPreviewSheet: View {
                     
                     // Latest Episodes with Stream + Queue Buttons
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Latest Episodes")
+                        Text(isBook ? chaptersTitle : LocalizedStringResource("Latest Episodes"))
                             .font(.headline)
                             .padding(.horizontal)
                         
@@ -861,12 +847,12 @@ private struct PodcastPreviewSheet: View {
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal)
                         } else {
-                            ForEach(previewEpisodes) { episode in
-                                previewEpisodeRow(episode)
-                                
-                                if episode.id != previewEpisodes.last?.id {
-                                    Divider()
-                                        .padding(.horizontal)
+                            LazyVStack(spacing: 12) {
+                                ForEach(previewEpisodes) { episode in
+                                    previewEpisodeRow(episode)
+                                    if episode.id != previewEpisodes.last?.id {
+                                        Divider().padding(.horizontal)
+                                    }
                                 }
                             }
                         }
@@ -895,6 +881,11 @@ private struct PodcastPreviewSheet: View {
         }
     }
     
+    private var isBook: Bool { BookFeed.isBook(result.feedUrl) }
+    private var chaptersTitle: LocalizedStringResource {
+        LocalizedStringResource("books.chapters", defaultValue: "Chapters", comment: "Heading above the chapters of an audiobook.")
+    }
+
     // MARK: - Episode Row
     
     @ViewBuilder
@@ -905,7 +896,11 @@ private struct PodcastPreviewSheet: View {
                     Text(episode.title)
                         .font(.subheadline.bold())
                         .lineLimit(2)
-                    if let pubDate = episode.pubDate {
+                    if isBook, let seconds = episode.durationSeconds {
+                        Text(Duration.seconds(seconds), format: .time(pattern: seconds >= 3600 ? .hourMinuteSecond : .minuteSecond))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    } else if let pubDate = episode.pubDate {
                         Text(pubDate, style: .date)
                             .font(.caption2)
                             .foregroundStyle(.secondary)
@@ -1108,8 +1103,9 @@ private struct PodcastPreviewSheet: View {
             guard let (podcast, episodes) = try await rssService.fetchFeed(url: result.feedUrl) else { return }
             feedDescription = podcast.description
             feedWebsite = podcast.website
-            let sorted = episodes.sorted { ($0.pubDate ?? .distantPast) > ($1.pubDate ?? .distantPast) }
-            previewEpisodes = sorted.prefix(20).map { ep in
+            // Un livre se montre en entier, dans l'ordre ; d'une émission, les derniers épisodes suffisent.
+            let sorted = isBook ? episodes : episodes.sorted { ($0.pubDate ?? .distantPast) > ($1.pubDate ?? .distantPast) }
+            previewEpisodes = sorted.prefix(isBook ? .max : 20).map { ep in
                 PreviewEpisode(
                     guid: ep.guid,
                     title: ep.title,

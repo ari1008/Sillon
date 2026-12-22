@@ -50,9 +50,11 @@ final class SearchProviderWiringGuardTests: XCTestCase {
         XCTAssertTrue(addByLink.contains("result.clearsField(fieldNow: feedUrl, added: text)"))
     }
 
-    func test_theDebounceRunsOnlyFromTheFieldsOnChange() throws {
+    /// Une source allumée ou coupée relance la recherche avec le texte du champ ; rien d'autre que le champ et elle ne le fait.
+    func test_theDebounceRunsOnlyFromTheFieldsAndTheSourcesOnChange() throws {
         let code = try Self.code()
-        XCTAssertEqual(Self.count("debounceSearch(", in: code), 2, "debounceSearch is called from somewhere other than the field")
+        XCTAssertEqual(Self.count("debounceSearch(", in: code), 3, "debounceSearch is called from somewhere other than the field and the sources")
+        XCTAssertTrue(try Self.block(after: ".onChange(of: sourceSelection)", in: code).contains("debounceSearch(searchText)"))
         XCTAssertTrue(try Self.block(after: ".onChange(of: searchText)", in: code).contains("debounceSearch(newValue)"))
     }
 
