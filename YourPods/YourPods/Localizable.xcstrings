@@ -13114,6 +13114,426 @@
         }
       }
     },
+    "icloud.choice.line": {
+      "comment": "Line under the iCloud choice.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iPhone und iPad, mit deinem Apple Account. Nichts einzurichten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your iPhone and iPad, with your Apple account. Nothing to set up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu iPhone y tu iPad, con tu cuenta de Apple. Nada que configurar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton iPhone et ton iPad, avec ton compte Apple. Rien à configurer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo iPhone e il tuo iPad, con il tuo account Apple. Niente da configurare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je iPhone en iPad, met je Apple-account. Niets in te stellen."
+          }
+        }
+      }
+    },
+    "icloud.choice.title": {
+      "comment": "Choice button: sync through the listener's own iCloud. A product name; never translated.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "iCloud"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud"
+          }
+        }
+      }
+    },
+    "icloud.error.full": {
+      "comment": "Error when iCloud has no room left.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein iCloud-Speicher ist voll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your iCloud storage is full."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu almacenamiento de iCloud está lleno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton espace iCloud est plein."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo spazio iCloud è pieno."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je iCloud-opslag is vol."
+          }
+        }
+      }
+    },
+    "icloud.error.noAccount": {
+      "comment": "Error when no iCloud account is usable on the device.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich in der App „Einstellungen“ bei iCloud an und erlaube Sillon den Zugriff."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Sign in to iCloud in the Settings app, and allow Sillon to use it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en iCloud en la app Ajustes y permite que Sillon lo use."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi à iCloud dans l’app Réglages, et autorise Sillon à l’utiliser."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi a iCloud nell’app Impostazioni e consenti a Sillon di usarlo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in bij iCloud in de app Instellingen en sta Sillon toe het te gebruiken."
+          }
+        }
+      }
+    },
+    "icloud.error.unavailable": {
+      "comment": "Error when the installed app has no right to use iCloud.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kopie von Sillon ist nicht für iCloud signiert. Installiere sie mit Xcode, um zu synchronisieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This copy of Sillon is not signed for iCloud. Install it from Xcode to sync."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia de Sillon no está firmada para iCloud. Instálala desde Xcode para sincronizar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette copie de Sillon n’est pas signée pour iCloud. Installe-la depuis Xcode pour synchroniser."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa copia di Sillon non è firmata per iCloud. Installala da Xcode per sincronizzare."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit exemplaar van Sillon is niet ondertekend voor iCloud. Installeer het via Xcode om te synchroniseren."
+          }
+        }
+      }
+    },
+    "icloud.footer": {
+      "comment": "Explains what iCloud sync carries and what it does not.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abos, LibriVox-Bücher, Positionen und Gehörtes folgen dir auf jedes Gerät mit demselben Apple Account. Deine eigenen Dateien und Downloads bleiben auf diesem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Subscriptions, LibriVox books, positions and what you have finished follow you on every device signed in to the same Apple account. Your own files and downloads stay on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las suscripciones, los libros de LibriVox, las posiciones y lo que has terminado te siguen en cada dispositivo con la misma cuenta de Apple. Tus propios archivos y descargas se quedan en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les abonnements, les livres LibriVox, les positions et ce que tu as terminé te suivent sur chaque appareil connecté au même compte Apple. Tes propres fichiers et les téléchargements restent sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iscrizioni, libri LibriVox, posizioni e ciò che hai finito ti seguono su ogni dispositivo con lo stesso account Apple. I tuoi file e i download restano su questo dispositivo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnementen, LibriVox-boeken, posities en wat je hebt afgeluisterd volgen je op elk apparaat met hetzelfde Apple-account. Je eigen bestanden en downloads blijven op dit apparaat."
+          }
+        }
+      }
+    },
+    "icloud.on": {
+      "comment": "Status: iCloud sync is on.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "On"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activée"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan"
+          }
+        }
+      }
+    },
+    "icloud.otherSync": {
+      "comment": "Shown instead of the button when another sync service is in use.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Mediathek wird bereits mit einem Server synchronisiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This library already syncs with a server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta biblioteca ya se sincroniza con un servidor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette bibliothèque se synchronise déjà avec un serveur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa libreria si sincronizza già con un server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze bibliotheek synchroniseert al met een server."
+          }
+        }
+      }
+    },
+    "icloud.title": {
+      "comment": "Settings row and screen: syncing the library through iCloud.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Sync"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "iCloud Sync"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronización con iCloud"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchro iCloud"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizzazione iCloud"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-synchronisatie"
+          }
+        }
+      }
+    },
+    "icloud.turnOn": {
+      "comment": "Button that starts setting up iCloud sync.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einschalten …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Turn On…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet aan…"
+          }
+        }
+      }
+    },
     "Import ${links} into YourPods": {
       "comment": "The sentence that forms the 'Import Podcasts' action row in the Shortcuts editor. ${links} is an inline token that must stay EXACTLY as written (it is replaced by the list the shortcut passes in) and may be moved for word order. YourPods is the product name — never translate it.",
       "localizations": {

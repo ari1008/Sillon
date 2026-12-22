@@ -1206,7 +1206,7 @@ struct SettingsView: View {
                         Text("Share Sheet").tag(ObsidianExportMode.shareSheet)
                     }
 
-                    if settings.activeProfile?.profileType == .gpodder {
+                    if settings.activeProfile?.isNextcloudLike == true {
                         TextField("Nextcloud Folder", text: Binding(
                             get: { settings.nextcloudNotesFolder },
                             set: { settings.nextcloudNotesFolder = $0 }
@@ -1235,7 +1235,7 @@ struct SettingsView: View {
                     Label("Notes", systemImage: "note.text")
                 } footer: {
                     VStack(alignment: .leading, spacing: 12) {
-                        if settings.activeProfile?.profileType == .gpodder {
+                        if settings.activeProfile?.isNextcloudLike == true {
                             Text("Obsidian vault name for one-tap export. \"Daily Note\" mode requires the Advanced URI plugin in Obsidian.\n\nNextcloud: \"Notes App API\" syncs notes into the Nextcloud Notes app (requires the Notes app on your server). \"WebDAV\" writes .md files to the folder path above.\n\nAuto-sync pushes notes on each sync cycle when enabled.")
                         } else {
                             Text("Set your Obsidian vault name to enable export. \"Per Episode\" creates one note per episode. \"Daily Note\" appends to today's daily note (requires the Advanced URI plugin). \"Share Sheet\" lets you save .md files anywhere.\n\nTo sync notes to Nextcloud, connect a Nextcloud account in Manage Profiles.")

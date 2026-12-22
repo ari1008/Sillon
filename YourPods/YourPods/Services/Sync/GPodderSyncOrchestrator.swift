@@ -170,7 +170,7 @@ struct GPodderSyncOrchestrator: SyncOrchestrator {
     private func syncNotesIfEnabled(_ podcastManager: PodcastManager, _ settingsManager: SettingsManager) async {
         if settingsManager.nextcloudNotesSyncEnabled,
            let profile = settingsManager.activeProfile,
-           profile.profileType == .gpodder,
+           profile.isNextcloudLike,
            let baseUrl = profile.baseUrl,
            let username = profile.username,
            let password = KeychainHelper.shared.password(forProfileId: profile.id) {

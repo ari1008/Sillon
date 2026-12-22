@@ -19,6 +19,7 @@ struct SettingsHomeView: View {
                 }
 
                 Section {
+                    NavigationLink { ICloudSyncView() } label: { Label { Text(ICloudSyncView.title) } icon: { Image(systemName: "icloud") } }
                     NavigationLink { BackupView() } label: { Label { Text(BackupView.title) } icon: { Image(systemName: "externaldrive") } }
                 }
 

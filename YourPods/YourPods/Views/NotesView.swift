@@ -418,12 +418,12 @@ struct NotesView: View {
 
     /// Whether the active profile is a Nextcloud/gPodder type (not gpodder.net, not YourPods Pro).
     private var isNextcloudProfile: Bool {
-        settings.activeProfile?.profileType == .gpodder
+        settings.activeProfile?.isNextcloudLike == true
     }
 
     private func syncToNextcloud() async {
         guard let profile = settings.activeProfile,
-              profile.profileType == .gpodder,
+              profile.isNextcloudLike,
               let baseUrl = profile.baseUrl,
               let username = profile.username,
               let password = KeychainHelper.shared.password(forProfileId: profile.id) else {

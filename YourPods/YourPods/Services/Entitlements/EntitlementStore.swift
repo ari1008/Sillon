@@ -249,6 +249,9 @@ final class EntitlementStore {
         macGrantHasAccess(records.macRevenueCatGrant, channel: channel, appStoreSandboxSession: appStoreSandboxSession)
     }
 
+    /// Sillon ne vend rien : la synchro y est ouverte à tous. L'app le met à vrai ; les tests gardent les règles d'origine.
+    var sellsNothing = false
+
     /// The status line's answer, for the Ultra-only mode as it is now (`ultraOnlyAccount`).
     var status: SyncAccessStatus { status(assumingUltraOnly: ultraOnlyAccount()) }
 
@@ -256,6 +259,7 @@ final class EntitlementStore {
     /// sync" asks whether it needs a Sync Unlock before it confirms the mode. `status` is this, for the live
     /// mode. Reads nothing but the records and the wired closures, and changes nothing.
     func status(assumingUltraOnly account: String?) -> SyncAccessStatus {
+        if sellsNothing { return .includedWithPurchase }
         if records.paidAppVerified || records.syncProfileAtFirstLaunch != nil { return .includedWithPurchase }
         if records.unlocks[SyncUnlockPolicy.syncUnlockProductID].map(counts) ?? false { return .unlocked }
         // In Ultra-only mode `isPro()` is the Ultra account's, and that account's verdict is its own lock memory:

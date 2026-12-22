@@ -92,10 +92,16 @@ targets:
         SKIP_INSTALL: false
         INSTALL_PATH: "$(LOCAL_APPS_DIR)"
         SWIFT_OBJC_BRIDGING_HEADER: YourPods/YourPods/Utilities/BridgingHeader.h
+        # Sans iCloud au simulateur : il n'y est pas signé, et SwiftData voudrait y mettre les bases des tests.
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": YourPods/YourPodsSimulateur.entitlements
     entitlements:
       path: YourPods/YourPods.entitlements
       properties:
         com.apple.developer.siri: true
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.ari1008.sillon
+        com.apple.developer.icloud-services:
+          - CloudKit
         com.apple.security.application-groups:
           - group.com.ari1008.sillon
     info:

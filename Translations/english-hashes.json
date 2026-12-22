@@ -6522,6 +6522,106 @@
     "nl"
    ]
   },
+  "icloud.choice.line": {
+   "english": "e3d0972b526cace8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.choice.title": {
+   "english": "c1076eecac8c58a7",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.error.full": {
+   "english": "4075313aad350d77",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.error.noAccount": {
+   "english": "f82448d3c31f44a5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.error.unavailable": {
+   "english": "ab7ec4f7c55b3c8c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.footer": {
+   "english": "dd1aad80f73c5145",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.on": {
+   "english": "130011756125313c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.otherSync": {
+   "english": "2d7fe1706d6b6089",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.title": {
+   "english": "f18c29046022a69c",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "icloud.turnOn": {
+   "english": "22d082cac6355465",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "import.a11y.announce.ready": {
    "english": "22548df7d56efcff",
    "languages": [
