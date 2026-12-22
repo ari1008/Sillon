@@ -76,7 +76,7 @@ final class TranscriptGenerationEnvironmentTests: XCTestCase {
     func test_macScenesInjectOneSharedOptionalPresentationFacade() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let app = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/YourPodsApp.swift"), encoding: .utf8)
-        let main = try XCTUnwrap(app.range(of: "WindowGroup(id: \"main\") {"))
+        let main = try XCTUnwrap(app.range(of: " mainWindow {"))
         let settings = try XCTUnwrap(app.range(of: "Settings {", range: main.upperBound..<app.endIndex))
         let search = try XCTUnwrap(app.range(of: "Window(\"Transcript Search\", id: \"transcript-search\")", range: settings.upperBound..<app.endIndex))
         let captions = try XCTUnwrap(app.range(of: "Window(Text(String(localized: \"captions.title\"", range: search.upperBound..<app.endIndex))

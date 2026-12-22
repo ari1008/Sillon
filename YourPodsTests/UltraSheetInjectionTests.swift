@@ -238,7 +238,7 @@ final class UltraSheetInjectionTests: XCTestCase {
     /// is outside the sheet's reach; this is the second seed.
     static func appRootUnlockProblems(in source: String) -> [String] {
         let scenes: [(context: String, from: String, to: String?)] = [
-            ("mainWindow", "WindowGroup(id: \"main\") {", "Settings {"),
+            ("mainWindow", " mainWindow {", "Settings {"),
             ("settingsWindow", "Settings {", "Window(\"Transcript Search\""),
             ("transcriptSearchWindow", "Window(\"Transcript Search\"", "id: \"live-captions\") {"),
             ("liveCaptionsWindow", "id: \"live-captions\") {", nil),
@@ -482,7 +482,7 @@ final class UltraSheetInjectionTests: XCTestCase {
         func app(mainSeedAfter: Bool, settingsSeedAfter: Bool = true) -> String {
             """
             var body: some Scene {
-                WindowGroup(id: "main") {
+                mainWindow {
                     ContentView()
                         .environment(\\.ultraStore, ultraStore)
                         .macUnlockSheet(context: .mainWindow, presenter: p, purchases: q)

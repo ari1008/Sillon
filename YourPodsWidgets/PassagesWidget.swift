@@ -41,7 +41,7 @@ private struct PassagesWidgetView: View {
     private var count: Int {
         switch family {
         case .systemLarge: 5
-        case .systemMedium: 2
+        case .systemMedium: 3
         default: 1
         }
     }
@@ -60,7 +60,7 @@ private struct PassagesWidgetView: View {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(shown) { passage in
                     if let url = passage.url {
-                        Link(destination: url) { PassageView(passage: passage, lines: 2) }
+                        Link(destination: url) { PassageView(passage: passage, lines: family == .systemMedium ? 1 : 2) }
                     }
                 }
                 Spacer(minLength: 0)
@@ -76,7 +76,7 @@ private struct PassageView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: passage.text).font(.caption.weight(.medium)).lineLimit(lines)
-            Text(verbatim: passage.episode).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+            Text(verbatim: "\(passage.moment) · \(passage.episode)").font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

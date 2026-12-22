@@ -108,8 +108,8 @@ struct CaptionsPanel: View {
     }
 
     private func locale() async -> Locale? {
-        guard #available(iOS 26, macOS 26, *), audio != nil, SpeechTranscriber.isAvailable else { return nil }
-        return MacSpeechLocalePolicy.locale(feedLanguage: language ?? Locale.current.identifier, supported: await SpeechTranscriber.supportedLocales)
+        guard #available(iOS 26, macOS 26, *), audio != nil else { return nil }
+        return await SpeechListener.locale(for: language)
     }
 
     private func listen(_ locale: Locale) async {

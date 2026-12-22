@@ -249,7 +249,8 @@ struct NotesView: View {
     /// Nothing to undo: a skipped write still marks the note deleted in this context, so the row
     /// stays hidden and the pending change commits on the next successful save. The service logs the skip.
     private func deleteNote(_ annotation: Annotation) {
-        PassageReminders().remove([annotation.annotationId])
+        let id = annotation.annotationId
+        Task { await PassageReminders().remove([id]) }
         _ = annotationService.deleteAnnotation(id: annotation.annotationId)
     }
 
@@ -276,6 +277,15 @@ struct NotesView: View {
             }
         }
     }
+
+    /// Le moment de la note, ou le passage qu'elle garde.
+    private func moment(of note: Annotation) -> String {
+        guard let clip = NoteEpisodeLink.clip(transcriptStartSec: note.transcriptStartSec, transcriptEndSec: note.transcriptEndSec) else { return formatTime(note.timestampSec) }
+        return "\(formatTime(Double(clip.startSec))) – \(formatTime(Double(clip.endSec)))"
+    }
+
+    /// Sans serveur qui reçoit les notes, aucune n'attend d'être envoyée.
+    private var notesGoToAServer: Bool { settings.activeProfile?.profileType == .yourpodsPro || isNextcloudProfile }
 
     private func noteRow(_ annotation: Annotation, isLimitParked: Bool) -> some View {
         Button {
@@ -313,7 +323,7 @@ struct NotesView: View {
                     }
 
                     HStack(spacing: 8) {
-                        Text(formatTime(annotation.timestampSec))
+                        Text(verbatim: moment(of: annotation))
                             .font(.caption2.monospacedDigit())
                             .foregroundStyle(.secondary)
 
@@ -330,7 +340,7 @@ struct NotesView: View {
                                 .lineLimit(1)
                         }
 
-                        if annotation.isDirty {
+                        if annotation.isDirty, notesGoToAServer {
                             unsyncedIcon(isLimitParked: isLimitParked)
                         }
                     }
@@ -339,7 +349,7 @@ struct NotesView: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Note at \(formatTime(annotation.timestampSec)): \(annotation.noteText)")
-        .accessibilityValue(NotesRowAccessibility.value(colorName: spokenColorName(of: annotation), isDirty: annotation.isDirty, isLimitParked: isLimitParked))
+        .accessibilityValue(NotesRowAccessibility.value(colorName: spokenColorName(of: annotation), isDirty: annotation.isDirty && notesGoToAServer, isLimitParked: isLimitParked))
         .contextMenu {
             Button { share(annotation) } label: { Label("Share Note", systemImage: "square.and.arrow.up") }
             #if os(macOS)

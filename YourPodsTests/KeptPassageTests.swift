@@ -31,7 +31,10 @@ final class KeptPassageTests: XCTestCase {
         XCTAssertEqual(dates["a"], date.addingTimeInterval(3600))
         try await reminders.set(nil, for: passage("a"))
         try await reminders.set(.now.addingTimeInterval(-60), for: passage("b"))
-        XCTAssertEqual(center.requests.map(\.identifier), ["episode.1"], "une date passée ne se programme pas")
+        let late = await reminders.dates()
+        XCTAssertGreaterThan(try XCTUnwrap(late["b"]), .now, "une minute déjà passée glisse à la suivante")
+        await reminders.remove(["b"])
+        XCTAssertEqual(center.requests.map(\.identifier), ["episode.1"])
         try await reminders.set(date, for: passage("c"))
         await reminders.removeAll()
         XCTAssertEqual(center.requests.map(\.identifier), ["episode.1"])
@@ -56,6 +59,10 @@ final class KeptPassageTests: XCTestCase {
         XCTAssertTrue(KeptPassages.shown([], count: 1, at: now).isEmpty)
     }
 
+    func test_moment_readsLikeAClock() {
+        XCTAssertEqual([0, 229.9, 3723, .nan].map { KeptPassage(id: "a", text: "", episode: "", podcast: "", start: $0).moment }, ["0:00", "3:49", "1:02:03", "0:00"])
+    }
+
     func test_onlyNotesWithAnExcerpt_arePassages_andEveryChangeIsAnnounced() throws {
         let container = try ModelContainer(for: Annotation.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
         let service = AnnotationService(modelContext: container.mainContext)
@@ -69,5 +76,20 @@ final class KeptPassageTests: XCTestCase {
         XCTAssertTrue(service.deleteAnnotation(id: kept.annotationId))
         XCTAssertNil(KeptPassage(kept))
         XCTAssertEqual(changes, 3)
+    }
+
+    /// La forme `async` rend sa réponse hors du fil principal : UIKit ferme l'app quand on touche la notification.
+    @MainActor func test_touchingAReminder_opensItsPassage_andAnswersOnTheMainThread() throws {
+        let inbox = PassageInbox()
+        inbox.open("episode.42")
+        XCTAssertNil(inbox.opened)
+        inbox.open(PassageReminders.prefix + "42")
+        XCTAssertEqual(inbox.opened, "42")
+        for name in ["userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:", "userNotificationCenter:willPresentNotification:withCompletionHandler:"] {
+            XCTAssertTrue(inbox.responds(to: Selector((name))))
+        }
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("YourPods/YourPods/Services/PassageReminders.swift")
+        XCTAssertFalse(try String(contentsOf: file, encoding: .utf8).contains("UNNotificationResponse) async"))
     }
 }

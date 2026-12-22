@@ -164,9 +164,42 @@ struct SpeechAnalyzerTranscriptEngine: MacSpeechTranscribing {
     }
 }
 
+/// Ce qui transcrit sur cet appareil : le modèle récent, ou celui de la dictée quand le matériel ne permet pas le premier.
+@available(iOS 26, macOS 26, *)
+enum SpeechListener {
+    case speech(SpeechTranscriber)
+    case dictation(DictationTranscriber)
+
+    init(locale: Locale) {
+        self = SpeechTranscriber.isAvailable
+            ? .speech(SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange]))
+            : .dictation(DictationTranscriber(locale: locale, contentHints: [], transcriptionOptions: [.punctuation], reportingOptions: [], attributeOptions: [.audioTimeRange]))
+    }
+
+    var module: any SpeechModule {
+        switch self {
+        case .speech(let transcriber): transcriber
+        case .dictation(let transcriber): transcriber
+        }
+    }
+
+    /// La langue à écouter, ou rien si cet appareil ne sait pas l'écrire.
+    static func locale(for language: String?) async -> Locale? {
+        let supported = SpeechTranscriber.isAvailable ? await SpeechTranscriber.supportedLocales : await DictationTranscriber.supportedLocales
+        return MacSpeechLocalePolicy.locale(feedLanguage: language ?? Locale.current.identifier, supported: supported)
+    }
+
+    func forEachFinal(_ body: (AttributedString, CMTimeRange) throws -> Void) async throws {
+        switch self {
+        case .speech(let transcriber): for try await result in transcriber.results where result.isFinal { try body(result.text, result.range) }
+        case .dictation(let transcriber): for try await result in transcriber.results where result.isFinal { try body(result.text, result.range) }
+        }
+    }
+}
+
 @available(iOS 26, macOS 26, *)
 private actor LiveMacSpeechSession: MacSpeechSession {
-    private let transcriber: SpeechTranscriber
+    private let listener: SpeechListener
     private let analyzer: SpeechAnalyzer
     private let installationProgress = SpeechProgressObservation()
     private let preparationProgress = SpeechProgressObservation()
@@ -178,20 +211,20 @@ private actor LiveMacSpeechSession: MacSpeechSession {
 
     init(locale: Locale, wordByWord: Bool = false) {
         self.wordByWord = wordByWord
-        transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [.audioTimeRange])
-        analyzer = SpeechAnalyzer(modules: [transcriber], options: .init(priority: .background, modelRetention: .whileInUse))
+        listener = SpeechListener(locale: locale)
+        analyzer = SpeechAnalyzer(modules: [listener.module], options: .init(priority: .background, modelRetention: .whileInUse))
     }
 
-    func isAvailable() async throws -> Bool { SpeechTranscriber.isAvailable }
+    func isAvailable() async throws -> Bool { true }
 
     func assetsInstalled() async throws -> Bool {
         try Task.checkCancellation()
-        return await AssetInventory.status(forModules: [transcriber]) == .installed
+        return await AssetInventory.status(forModules: [listener.module]) == .installed
     }
 
     func installAssets(progress: @escaping @Sendable (TranscriptGenerationProgress) -> Void) async throws {
         try Task.checkCancellation()
-        guard let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) else { return }
+        guard let request = try await AssetInventory.assetInstallationRequest(supporting: [listener.module]) else { return }
         installationProgress.observe(request.progress, phase: .installingLanguageAsset, progress: progress)
         defer { installationProgress.stopObserving() }
         try await withTaskCancellationHandler {
@@ -215,7 +248,7 @@ private actor LiveMacSpeechSession: MacSpeechSession {
 
     func bestFormat(considering natural: AVAudioFormat) async throws -> AVAudioFormat? {
         try Task.checkCancellation()
-        return await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [transcriber], considering: natural)
+        return await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [listener.module], considering: natural)
     }
 
     func prepare(format: AVAudioFormat, progress: @escaping @Sendable (TranscriptGenerationProgress) -> Void) async throws {
@@ -231,20 +264,19 @@ private actor LiveMacSpeechSession: MacSpeechSession {
 
     func startCollectingResults(progress: @escaping @Sendable (TranscriptGenerationProgress) -> Void) async {
         guard !cancelled else { return }
-        let transcriber = transcriber
+        let listener = listener
         let duration = audioDuration, wordByWord = wordByWord
         collector = Task {
             var finalResults: [SpeechResultSnapshot] = []
             do {
-                for try await result in transcriber.results {
+                try await listener.forEachFinal { text, range in
                     try Task.checkCancellation()
-                    guard result.isFinal else { continue }
-                    let snapshot = SpeechResultSnapshot(isFinal: result.isFinal, text: String(result.text.characters),
-                                                        start: result.range.start.seconds, duration: result.range.duration.seconds)
-                    guard let cue = SpeechResultMapper.cues(from: [snapshot]).first else { continue }
+                    let snapshot = SpeechResultSnapshot(isFinal: true, text: String(text.characters),
+                                                        start: range.start.seconds, duration: range.duration.seconds)
+                    guard let cue = SpeechResultMapper.cues(from: [snapshot]).first else { return }
                     if wordByWord {
-                        finalResults += SpeechResultMapper.words(result.text.runs.map { run in
-                            (String(result.text[run.range].characters), run.audioTimeRange.map { $0.start.seconds...max($0.start.seconds, $0.end.seconds) })
+                        finalResults += SpeechResultMapper.words(text.runs.map { run in
+                            (String(text[run.range].characters), run.audioTimeRange.map { $0.start.seconds...max($0.start.seconds, $0.end.seconds) })
                         }, in: snapshot)
                     } else { finalResults.append(snapshot) }
                     let fraction = duration.flatMap { $0 > 0 ? cue.end / $0 : nil }

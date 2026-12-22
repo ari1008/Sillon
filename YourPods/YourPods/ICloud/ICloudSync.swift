@@ -327,5 +327,5 @@ final class ICloudSyncProtocol: URLProtocol, @unchecked Sendable {
 extension ServerProfile {
     var isICloud: Bool { ICloudSync.isAddress(baseUrl) }
     /// Un vrai serveur Nextcloud ou gPodder, avec un compte : c'est là que les notes peuvent partir.
-    var isNextcloudLike: Bool { profileType == .gpodder && !isICloud }
+    var isNextcloudLike: Bool { profileType == .gpodder && !isLocal && !isICloud }
 }

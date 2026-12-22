@@ -204,6 +204,45 @@ struct AddEditNoteSheet: View {
                     }
                 }
 
+                // Clip range
+                Section {
+                    Toggle(isOn: Binding(get: { draft.hasClip }, set: { setClip($0) })) {
+                        Label("Clip Range", systemImage: "waveform.badge.minus")
+                    }
+                    if draft.hasClip {
+                        LabeledContent {
+                            clipBound(.clipStart)
+                                .accessibilityLabel(String(localized: "a11y.note.clip.start", defaultValue: "Clip start",
+                                                           comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode begins."))
+                        } label: {
+                            Text(String(localized: "note.clip.start", defaultValue: "Start",
+                                        comment: "Label of the field in the note editor holding where the note's clip of the episode begins."))
+                        }
+                        LabeledContent {
+                            clipBound(.clipEnd)
+                                .accessibilityLabel(String(localized: "a11y.note.clip.end", defaultValue: "Clip end",
+                                                           comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode ends."))
+                        } label: {
+                            Text(String(localized: "note.clip.end", defaultValue: "End",
+                                        comment: "Label of the field in the note editor holding where the note's clip of the episode ends."))
+                        }
+                        if let audio = passageAudio, typedDraft.clipIsValid {
+                            Button {
+                                commitAllTimeFields()
+                                passagePlayer.toggle("note", audio: audio, from: draft.clipStartSec, to: draft.clipEndSec, over: playerManager)
+                            } label: {
+                                PassageListenLabel(isPlaying: passagePlayer.playing != nil)
+                            }
+                        }
+                    }
+                } footer: {
+                    if draft.hasClip, let clipFooter {
+                        Text(clipFooter)
+                    }
+                }
+
+                if settingsManager.passageRemindersEnabled { reminderSection }
+
                 // Color
                 Section {
                     HStack(spacing: 12) {
@@ -280,45 +319,6 @@ struct AddEditNoteSheet: View {
                     Text(String(localized: "note.time.label", defaultValue: "Time",
                                 comment: "Header of the section in the note editor holding the moment in the episode the note points to, typed as 1:02:03."))
                 }
-
-                // Clip range
-                Section {
-                    Toggle(isOn: Binding(get: { draft.hasClip }, set: { setClip($0) })) {
-                        Label("Clip Range", systemImage: "waveform.badge.minus")
-                    }
-                    if draft.hasClip {
-                        LabeledContent {
-                            clipBound(.clipStart)
-                                .accessibilityLabel(String(localized: "a11y.note.clip.start", defaultValue: "Clip start",
-                                                           comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode begins."))
-                        } label: {
-                            Text(String(localized: "note.clip.start", defaultValue: "Start",
-                                        comment: "Label of the field in the note editor holding where the note's clip of the episode begins."))
-                        }
-                        LabeledContent {
-                            clipBound(.clipEnd)
-                                .accessibilityLabel(String(localized: "a11y.note.clip.end", defaultValue: "Clip end",
-                                                           comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode ends."))
-                        } label: {
-                            Text(String(localized: "note.clip.end", defaultValue: "End",
-                                        comment: "Label of the field in the note editor holding where the note's clip of the episode ends."))
-                        }
-                        if let audio = passageAudio, typedDraft.clipIsValid {
-                            Button {
-                                commitAllTimeFields()
-                                passagePlayer.toggle("note", audio: audio, from: draft.clipStartSec, to: draft.clipEndSec, over: playerManager)
-                            } label: {
-                                PassageListenLabel(isPlaying: passagePlayer.playing != nil)
-                            }
-                        }
-                    }
-                } footer: {
-                    if draft.hasClip, let clipFooter {
-                        Text(clipFooter)
-                    }
-                }
-
-                if settingsManager.passageRemindersEnabled { reminderSection }
             }
             .navigationTitle(existingAnnotation != nil ? "Edit Note" : "Add Note")
             #if os(iOS)
@@ -708,6 +708,12 @@ struct AddEditNoteSheet: View {
     private func setClip(_ on: Bool) {
         commitTimeField(.time)
         draft.setHasClip(on, durationSec: draftDurationSec)
+        if on, existingAnnotation == nil {
+            // On garde ce qu'on vient d'entendre, pas ce qui va suivre.
+            let heard = NoteExcerpt.window(around: draft.timestampSec, duration: draftDurationSec)
+            draft.clipStartSec = heard.lowerBound.rounded()
+            draft.clipEndSec = heard.upperBound.rounded()
+        }
         if on {
             clipStartText = NoteTimeText.format(draft.clipStartSec)
             clipEndText = NoteTimeText.format(draft.clipEndSec)

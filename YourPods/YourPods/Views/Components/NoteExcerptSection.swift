@@ -89,8 +89,8 @@ struct NoteExcerptSection: View {
                 }
             }
         }
-        guard #available(iOS 26, macOS 26, *), let audio, AudioPiece.canCut(to: audio, duration: duration), SpeechTranscriber.isAvailable,
-              let locale = MacSpeechLocalePolicy.locale(feedLanguage: language ?? Locale.current.identifier, supported: await SpeechTranscriber.supportedLocales) else {
+        guard #available(iOS 26, macOS 26, *), let audio, AudioPiece.canCut(to: audio, duration: duration),
+              let locale = await SpeechListener.locale(for: language) else {
             phase = .unavailable
             return
         }

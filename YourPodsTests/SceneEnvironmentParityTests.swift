@@ -12,7 +12,7 @@ final class SceneEnvironmentParityTests: XCTestCase {
         root.deleteLastPathComponent()
         let source = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/YourPodsApp.swift"), encoding: .utf8)
         let body = try XCTUnwrap(source.range(of: "var body: some Scene {"))
-        let window = try XCTUnwrap(source.range(of: "WindowGroup(id: \"main\") {", range: body.upperBound..<source.endIndex))
+        let window = try XCTUnwrap(source.range(of: " mainWindow {", range: body.upperBound..<source.endIndex))
         let settings = try XCTUnwrap(source.range(of: "Settings {", range: window.upperBound..<source.endIndex),
                                      "the Mac has a Settings scene")
         func injections(_ text: Substring) -> Set<String> {
@@ -33,7 +33,7 @@ final class SceneEnvironmentParityTests: XCTestCase {
         let app = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/YourPodsApp.swift"), encoding: .utf8)
         let lifecycle = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/Mac/MacMenuBarLifecycle.swift"), encoding: .utf8)
         let host = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/Mac/MacMenuBarLiveSource.swift"), encoding: .utf8)
-        XCTAssertTrue(app.contains("WindowGroup(id: \"main\") {"))
+        XCTAssertTrue(app.contains(" mainWindow {"))
         XCTAssertTrue(app.contains("MacMenuBarWindowHost(lifecycle: macMenuBarLifecycle, gate: macFeatureGate, settings: settingsManager)"))
         XCTAssertTrue(lifecycle.contains("if let mainWindow { mainWindow.makeKeyAndOrderFront(nil) }"))
         XCTAssertTrue(lifecycle.contains("else { recreateMainWindow?() }"))

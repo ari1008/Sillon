@@ -19986,6 +19986,48 @@
         }
       }
     },
+    "library.empty.sources": {
+      "comment": "Hint in the empty library. Sources is the name of the tab where podcasts and books are found.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Quellen“, um Podcasts und Hörbücher zu finden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Tap Sources to find podcasts and audiobooks."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca Fuentes para encontrar pódcasts y audiolibros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche Sources pour trouver des podcasts et des livres audio."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca Fonti per trovare podcast e audiolibri."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op Bronnen om podcasts en luisterboeken te vinden."
+          }
+        }
+      }
+    },
     "library.filter.books": {
       "comment": "Library filter chip limiting the list to audiobooks. Keep it short — these are small pills in a horizontal row.",
       "extractionState": "extracted_with_value",

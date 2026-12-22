@@ -1658,8 +1658,13 @@ struct YourPodsApp: App {
     }
     #endif
     
+    /// SwiftUI peut redemander le contenu de la fenêtre hors du fil principal, quand l'app passe en arrière-plan : Swift ferme alors l'app,
+    /// car ce contenu appartient au fil principal. On le construit donc ici, et la fenêtre ne fait que le rendre.
+    private func mainWindow<Content: View>(@ViewBuilder _ content: () -> Content) -> WindowGroup<Content> { Self.window(showing: content()) }
+    nonisolated private static func window<Content: View>(showing content: Content) -> WindowGroup<Content> { WindowGroup(id: "main") { content } }
+
     var body: some Scene {
-        WindowGroup(id: "main") {
+        mainWindow {
             if launchPersistence.isMacTestHost {
                 EmptyView()
             } else {
