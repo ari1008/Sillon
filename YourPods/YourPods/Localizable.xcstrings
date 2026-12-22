@@ -4391,6 +4391,48 @@
         }
       }
     },
+    "Back": {
+      "comment": "Button that goes back to the previous page.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug"
+          }
+        }
+      }
+    },
     "Background refresh runs only while YourPods is open.": {
       "comment": "Mac-only footer under Background Refresh. On the Mac, refresh runs only while the app is running; nothing launches it in the background. A footer, so a full sentence is fine.",
       "localizations": {
