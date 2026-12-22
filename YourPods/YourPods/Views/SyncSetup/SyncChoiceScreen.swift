@@ -1,8 +1,7 @@
 import SwiftUI
 
 /// Screen 2: keep it on this device (Vault Mode) or sync to other devices. Screen 2b:
-/// which sync, YourPods or my own server. An entry with no local choice opens on 2b. The one-time Sync Unlock is stated
-/// in the footer of both.
+/// which sync, iCloud or my own server. An entry with no local choice opens on 2b.
 struct SyncChoiceScreen: View {
     let flow: SyncSetupFlow
 
@@ -11,12 +10,10 @@ struct SyncChoiceScreen: View {
             VStack(spacing: 16) {
                 if flow.step == .chooseSync {
                     SyncSetupHeader(title: SyncChoiceCopy.chooseSyncTitle, subtitle: SyncChoiceCopy.chooseSyncSubtitle)
-                    SyncChoiceButton(title: SyncChoiceCopy.yourPodsTitle, line: SyncChoiceCopy.yourPodsLine,
-                                     tag: flow.yourPodsAlreadyAdded ? SyncChoiceCopy.alreadyAdded : SyncChoiceCopy.syncUnlockTag,
-                                     symbol: "cloud",
-                                     isEnabled: !flow.yourPodsAlreadyAdded && !flow.isWorking) { flow.chooseYourPods() }
+                    SyncChoiceButton(title: ICloudSync.choiceTitle, line: ICloudSync.choiceLine, tag: nil, symbol: "icloud",
+                                     isEnabled: !flow.isWorking) { Task { await flow.chooseICloud() } }
                     SyncChoiceButton(title: SyncChoiceCopy.ownServerTitle, line: SyncChoiceCopy.ownServerLine,
-                                     tag: SyncChoiceCopy.syncUnlockTag, symbol: "server.rack",
+                                     tag: nil, symbol: "server.rack",
                                      isEnabled: !flow.isWorking) { flow.chooseOwnServer() }
                 } else {
                     SyncSetupHeader(title: SyncChoiceCopy.chooseTitle, subtitle: SyncChoiceCopy.chooseSubtitle)
@@ -24,11 +21,10 @@ struct SyncChoiceScreen: View {
                                      tag: SyncChoiceCopy.localTag, symbol: Self.localSymbol,
                                      isEnabled: !flow.isWorking) { flow.chooseLocal() }
                     SyncChoiceButton(title: SyncChoiceCopy.syncTitle, line: SyncChoiceCopy.syncLine,
-                                     tag: SyncChoiceCopy.syncUnlockTag, symbol: "arrow.triangle.2.circlepath",
+                                     tag: nil, symbol: "arrow.triangle.2.circlepath",
                                      isEnabled: !flow.isWorking) { flow.chooseSync() }
                 }
                 if let error = flow.errorMessage { SyncSetupErrorLine(message: error) }
-                SyncUnlockFooter()
             }
             .padding()
             .frame(maxWidth: 520)

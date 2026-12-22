@@ -14,7 +14,6 @@ struct OwnServerListScreen: View {
                                      tag: nil, symbol: SyncChoiceCopy.serverSymbol(kind),
                                      isEnabled: !flow.isWorking) { flow.pickServer(kind) }
                 }
-                SyncUnlockFooter()
             }
             .padding()
             .frame(maxWidth: 520)

@@ -302,6 +302,7 @@ struct YourPodsApp: App {
         }
 
         LocalBookProtocol.register()
+        ICloudSyncProtocol.register()
         // Avant toute lecture des réglages et avant l'ouverture de la base, que la sauvegarde remplace.
         launchPersistence.performLaunchWrites { BackupService.live.applyWaitingRestore() }
 
@@ -351,16 +352,16 @@ struct YourPodsApp: App {
         var liveStoreURL: URL?
         let opened: Result<ModelContainer, Error> = launchPersistence.openContainer(inMemory: {
             Result {
-                let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+                let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
                 return try ModelContainer(for: schema, configurations: [config])
             }
         }, durable: {
             let storeURL = Self.modelStoreURL()
             #if os(macOS)
             // The Mac app has a second group for agent IPC. Keep the library and its health probe on the original store.
-            let config = ModelConfiguration(schema: schema, url: storeURL)
+            let config = ModelConfiguration(schema: schema, url: storeURL, cloudKitDatabase: .none)
             #else
-            let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+            let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false, cloudKitDatabase: .none)
             #endif
             liveStoreURL = storeURL
 
@@ -598,6 +599,7 @@ struct YourPodsApp: App {
         // ── Sync Unlock gate ──
         // Created before any profile is wired. It reads only records already on the device: no network.
         let entitlements = EntitlementStore(defaults: launchDefaults, appStore: StoreKitAppStoreClient())
+        entitlements.sellsNothing = true
         entitlements.isPro = { [weak subscriptions] in subscriptions?.isPro ?? false }
         entitlements.profileAccounts = {
             Set(ServerProfile.loadSaved().filter { $0.profileType == .yourpodsPro && !$0.isLocal }

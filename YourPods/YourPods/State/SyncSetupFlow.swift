@@ -365,6 +365,21 @@ final class SyncSetupFlow {
         step = .yourPods(nil)
     }
 
+    /// iCloud : rien à saisir, la connexion se fait tout de suite.
+    func chooseICloud() async {
+        guard !isWorking else { return }
+        errorMessage = nil
+        await working {
+            do {
+                try await services.connectServer(ICloudSync.form(deviceID: ICloudSync.newDeviceID()), target: target)
+                end(.connected)
+            } catch {
+                Self.logger.error("⟦setup⟧ connecting iCloud failed: \(error.localizedDescription)")
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
     /// Opens the own-server list.
     func chooseOwnServer() {
         errorMessage = nil

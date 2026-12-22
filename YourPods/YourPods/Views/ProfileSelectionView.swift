@@ -804,6 +804,10 @@ private struct ProfileRow: View {
                         .font(.caption2)
                         .foregroundStyle(.purple)
                 }
+            } else if profile.isICloud {
+                Text(ICloudSyncView.title)
+                    .font(.caption2)
+                    .foregroundStyle(.blue)
             } else if profile.profileType == .gpodderNet {
                 Text("gpodder.net · Public sync service")
                     .font(.caption2)
@@ -818,6 +822,7 @@ private struct ProfileRow: View {
 
     private var profileIcon: String {
         if profile.isLocal { return "lock.iphone" }
+        if profile.isICloud { return "icloud" }
         switch profile.profileType {
         case .yourpodsPro: return "star.circle"
         case .gpodderNet: return "globe"
@@ -826,7 +831,7 @@ private struct ProfileRow: View {
     }
     
     private var profileColor: Color {
-        if profile.isLocal { return .blue }
+        if profile.isLocal || profile.isICloud { return .blue }
         switch profile.profileType {
         case .yourpodsPro: return .purple
         case .gpodderNet: return .orange
