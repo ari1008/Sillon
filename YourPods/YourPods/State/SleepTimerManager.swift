@@ -36,6 +36,11 @@ final class SleepTimerManager {
     /// `PlayerManager.isMeantToPlay`; the default keeps a timer with no source pausing at its deadline as before.
     @ObservationIgnored var isMeantToPlay: @MainActor () -> Bool = { true }
 
+    /// Le temps d'écoute qui reste dans le chapitre en cours, à la vitesse de lecture ; nil sans chapitre, ou dans le dernier.
+    @ObservationIgnored var secondsLeftInChapter: @MainActor () -> TimeInterval? = { nil }
+    /// Vrai quand le compte à rebours suit la fin du chapitre : une pause l'arrête, un saut dans le chapitre l'ajuste.
+    private(set) var stopsAtChapterEnd = false
+
     /// What the last tick (or the start) saw of `isMeantToPlay`, and when. The deadline is wall-clock time and keeps running
     /// while iOS suspends a paused app; when the listener resumes, the overdue tick finds the deadline long passed. Only an
     /// overdue tick (`overdueAfter` past the deadline, or after a gap since the last tick that only a suspension makes)
@@ -95,8 +100,33 @@ final class SleepTimerManager {
         self.timer = timer
     }
     
+    /// S'arrêter à la fin du chapitre en cours.
+    func startEndOfChapter() {
+        guard let left = secondsLeftInChapter() else { return }
+        start(minutes: 0, automatically: false)
+        stopsAtChapterEnd = true
+        follow(chapter: left)
+    }
+
+    /// Recale l'échéance sur la fin du chapitre. Au changement de chapitre, le temps qui reste remonte : c'est la fin.
+    private func followChapter() {
+        guard isMeantToPlay() else {
+            deadline = now().addingTimeInterval(TimeInterval(max(1, remainingSeconds)))
+            return
+        }
+        guard let left = secondsLeftInChapter() else { return }
+        // Près de la fin, l'échéance déjà posée reste : le chapitre suivant ne doit pas la repousser.
+        if remainingSeconds > 2 || left <= 2 { follow(chapter: left) }
+    }
+
+    private func follow(chapter left: TimeInterval) {
+        deadline = now().addingTimeInterval(left)
+        remainingSeconds = max(1, Int(left.rounded(.up)))
+    }
+
     /// Reads the time left to the deadline: called by the timer each second, and directly by tests.
     func tick() {
+        if isActive, stopsAtChapterEnd { followChapter() }
         guard isActive, let deadline else { return }
         let tickAt = now()
         let sawPlaybackBefore = lastTickSawPlayback
@@ -128,6 +158,7 @@ final class SleepTimerManager {
         remainingSeconds = 0
         selectedMinutes = 0
         stopAfterCurrentEpisode = false
+        stopsAtChapterEnd = false
         isAutomaticallyArmed = false
     }
 
@@ -141,6 +172,7 @@ final class SleepTimerManager {
     /// Extend the active timer by additional minutes.
     func extend(minutes: Int) {
         guard isActive else { return }
+        stopsAtChapterEnd = false   // prolongée, elle redevient une durée
         remainingSeconds += minutes * 60
         deadline = deadline?.addingTimeInterval(TimeInterval(minutes * 60))
         selectedMinutes += minutes

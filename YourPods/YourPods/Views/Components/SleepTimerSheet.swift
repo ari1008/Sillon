@@ -157,6 +157,27 @@ struct SleepTimerSheet: View {
                     }
                 }
                 
+                if sleepTimer.secondsLeftInChapter() != nil {
+                    Button {
+                        sleepTimer.startEndOfChapter()
+                        TipsCenter.shared.record(.sleepTimerStartedFromSheet)
+                        dismiss()
+                    } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: "list.bullet").font(.title3)
+                            Text(LocalizedStringResource("sleepTimer.endOfChapter", defaultValue: "End of Chapter",
+                                                         comment: "Sleep timer choice that stops playback when the current chapter ends."))
+                                .font(.subheadline.bold())
+                                .multilineTextAlignment(.center)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Color.indigo.opacity(0.25))
+                        .foregroundColor(.indigo)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                }
+
                 ForEach(SleepTimerManager.presets, id: \.self) { minutes in
                     Button {
                         sleepTimer.start(minutes: minutes)

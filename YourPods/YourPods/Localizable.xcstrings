@@ -5104,6 +5104,90 @@
         }
       }
     },
+    "book.resume": {
+      "comment": "Button that goes on with an audiobook where the listener stopped.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Resume"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprendi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hervatten"
+          }
+        }
+      }
+    },
+    "book.start": {
+      "comment": "Button that starts an audiobook at its first chapter.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buch beginnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Start the Book"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar el libro"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer le livre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizia il libro"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin het boek"
+          }
+        }
+      }
+    },
     "books.chapters": {
       "comment": "Heading above the chapters of an audiobook.",
       "extractionState": "extracted_with_value",
@@ -10217,37 +10301,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hier ist keine MP3- oder M4B-Datei."
+            "value": "Hier ist keine Audiodatei."
           }
         },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "There is no MP3 or M4B file here."
+            "value": "There is no audio file here."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aquí no hay ningún archivo MP3 o M4B."
+            "value": "Aquí no hay ningún archivo de audio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il n’y a aucun fichier MP3 ou M4B ici."
+            "value": "Il n’y a aucun fichier audio ici."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Qui non c’è nessun file MP3 o M4B."
+            "value": "Qui non c’è nessun file audio."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hier staat geen MP3- of M4B-bestand."
+            "value": "Hier staat geen audiobestand."
           }
         }
       }
@@ -10343,37 +10427,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "MP3-, M4A- und M4B-Dateien ohne Kopierschutz. Zusammen gewählte MP3-Dateien werden ein Buch, in der Reihenfolge der Titel."
+            "value": "MP3, M4B, M4A, MP4, AAC, FLAC, WAV und weitere Dateien ohne Kopierschutz. Zusammen gewählte Dateien werden ein Buch, in der Reihenfolge der Titel."
           }
         },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "MP3, M4A and M4B files without copy protection. MP3 files chosen together become one book, in track order."
+            "value": "MP3, M4B, M4A, MP4, AAC, FLAC, WAV and other files without copy protection. Files chosen together become one book, in track order."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivos MP3, M4A y M4B sin protección anticopia. Los MP3 elegidos juntos forman un solo libro, en el orden de las pistas."
+            "value": "Archivos MP3, M4B, M4A, MP4, AAC, FLAC, WAV y otros sin protección anticopia. Los archivos elegidos juntos forman un solo libro, en el orden de las pistas."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers MP3, M4A et M4B sans protection. Les MP3 choisis ensemble forment un seul livre, dans l’ordre des pistes."
+            "value": "Fichiers MP3, M4B, M4A, MP4, AAC, FLAC, WAV et autres, sans protection. Les fichiers choisis ensemble forment un seul livre, dans l’ordre des pistes."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "File MP3, M4A e M4B senza protezione anticopia. Gli MP3 scelti insieme formano un solo libro, nell’ordine delle tracce."
+            "value": "File MP3, M4B, M4A, MP4, AAC, FLAC, WAV e altri senza protezione anticopia. I file scelti insieme formano un solo libro, nell’ordine delle tracce."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "MP3-, M4A- en M4B-bestanden zonder kopieerbeveiliging. MP3’s die je samen kiest, worden één boek, op volgorde van de tracks."
+            "value": "MP3-, M4B-, M4A-, MP4-, AAC-, FLAC-, WAV- en andere bestanden zonder kopieerbeveiliging. Bestanden die je samen kiest, worden één boek, op volgorde van de tracks."
           }
         }
       }
@@ -17634,6 +17718,48 @@
         }
       }
     },
+    "library.filter.books": {
+      "comment": "Library filter chip limiting the list to audiobooks. Keep it short — these are small pills in a horizontal row.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bücher"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Books"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libri"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boeken"
+          }
+        }
+      }
+    },
     "Links": {
       "comment": "Parameter name of the 'Import Podcasts' Shortcuts action: the list of podcast web links (Apple Podcasts links or podcast addresses) the shortcut passes in.",
       "localizations": {
@@ -24016,6 +24142,48 @@
         }
       }
     },
+    "sleepTimer.endOfChapter": {
+      "comment": "Sleep timer choice that stops playback when the current chapter ends.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapitelende"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "End of Chapter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin del capítulo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin du chapitre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine del capitolo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einde van hoofdstuk"
+          }
+        }
+      }
+    },
     "source.files": {
       "comment": "Name of the source that holds the audiobook files the user imported.",
       "extractionState": "extracted_with_value",
@@ -24065,37 +24233,37 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine eigenen MP3- und M4B-Bücher"
+            "value": "Deine eigenen Bücher: MP3, M4B, MP4 …"
           }
         },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "Your own MP3 and M4B books"
+            "value": "Your own books: MP3, M4B, MP4…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tus propios libros MP3 y M4B"
+            "value": "Tus propios libros: MP3, M4B, MP4…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tes propres livres MP3 et M4B"
+            "value": "Tes propres livres : MP3, M4B, MP4…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "I tuoi libri MP3 e M4B"
+            "value": "I tuoi libri: MP3, M4B, MP4…"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je eigen MP3- en M4B-boeken"
+            "value": "Je eigen boeken: MP3, M4B, MP4…"
           }
         }
       }
@@ -46636,6 +46804,119 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$lld afl. · %2$@"
+          }
+        }
+      }
+    },
+    "%lld chapters": {
+      "comment": "Heading above the chapters of an audiobook, with how many there are. Plural rules are handled by the catalog.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld chapter"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld chapters"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Kapitel"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Kapitel"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld capítulo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld capítulos"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld chapitre"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld chapitres"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld capitolo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld capitoli"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hoofdstuk"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hoofdstukken"
+                }
+              }
+            }
           }
         }
       }

@@ -62,6 +62,16 @@
     "nl"
    ]
   },
+  "%lld chapters": {
+   "english": "f07cbfc2e3feeebc",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "%lld ep \u00b7 %@": {
    "english": "07c8d18056703bc7",
    "languages": [
@@ -3902,6 +3912,26 @@
     "nl"
    ]
   },
+  "book.resume": {
+   "english": "d640c7421da06661",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "book.start": {
+   "english": "7c2472856bb0bc63",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "bookSite.adding": {
    "english": "1a12376460449d06",
    "languages": [
@@ -5703,7 +5733,7 @@
    ]
   },
   "files.error.noAudio": {
-   "english": "ddbec125bb0aa96b",
+   "english": "3f387da43de83448",
    "languages": [
     "de",
     "es",
@@ -5733,7 +5763,7 @@
    ]
   },
   "files.help": {
-   "english": "386906386316499b",
+   "english": "56e1359f86935f7c",
    "languages": [
     "de",
     "es",
@@ -7504,6 +7534,16 @@
   },
   "library.filter.all": {
    "english": "a52ace420f2175d0",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "library.filter.books": {
+   "english": "9da7f76bc81d2f4e",
    "languages": [
     "de",
     "es",
@@ -11402,6 +11442,16 @@
     "nl"
    ]
   },
+  "sleepTimer.endOfChapter": {
+   "english": "5f99e5ea647b3fbb",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "source.files": {
    "english": "a1acceda30088109",
    "languages": [
@@ -11413,7 +11463,7 @@
    ]
   },
   "source.files.summary": {
-   "english": "9cf1f3550571a842",
+   "english": "8f5f547ff50938df",
    "languages": [
     "de",
     "es",

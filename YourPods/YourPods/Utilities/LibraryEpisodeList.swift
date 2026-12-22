@@ -39,6 +39,7 @@ enum LibraryEpisodeList {
         guard !isHidden(ep.guid) else { return false }
         switch filter {
         case .all:        return !ep.isStale
+        case .books:      return !ep.isStale && BookFeed.isBook(ep.podcastUrl ?? "")
         case .downloaded: return EpisodeFilterPredicate.isDownloaded(ep, isDownloaded: isDownloaded)
         case .unplayed:   return EpisodeFilterPredicate.isUnplayed(ep, isHidden: { isHidden($0.guid) })
         case .inProgress: return EpisodeFilterPredicate.isInProgress(ep)

@@ -102,4 +102,42 @@ final class LocalBookTests: XCTestCase {
         store.remove(id: "..")
         XCTAssertEqual(store.books().map(\.id), [books[1].id])
     }
+
+    // MARK: - Formats et chapitres
+
+    private func fixture(_ name: String) -> URL {
+        URL(filePath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/livres/\(name)")
+    }
+
+    func test_everyFormatTheDeviceReads_isAccepted() async throws {
+        for name in ["son.mp3", "son.wav", "son.aiff", "son.flac", "son.ac3", "son.opus", "sans-chapitres.mp4"] {
+            do {
+                let books = try await store.add([fixture(name)])
+                XCTAssertEqual(books.first?.chapters.count, 1, name)
+                XCTAssertGreaterThan(books.first?.chapters.first?.seconds ?? 0, 0, name)
+            } catch { XCTFail("\(name) : \(error)") }
+        }
+    }
+
+    func test_aVideoWithoutSound_isRefused() async throws {
+        do { _ = try await store.add([fixture("muet.mp4")]); XCTFail("accepté") }
+        catch { XCTAssertEqual(error as? LocalBookStore.ImportError, .unreadable("muet.mp4")) }
+    }
+
+    func test_filesWithTheirOwnChapters_areWholeBooks_andKeepThem() async throws {
+        let books = try await store.add([fixture("chapitres.mp4"), fixture("chapitres.m4b"), fixture("son.mp3"), fixture("sans-chapitres.mp4")])
+        XCTAssertEqual(books.map(\.chapters.count).sorted(), [1, 1, 2], "deux livres entiers, et un livre avec les deux autres fichiers")
+        for book in books where book.title == "Le Horla" {
+            XCTAssertEqual(book.author, "Guy de Maupassant")
+            let feed = book.asFeed().episodes[0]
+            let episode = Episode(guid: feed.guid ?? "", title: "")
+            episode.audioUrl = feed.audioUrl
+            var item = try XCTUnwrap(QueueItem.from(episode: episode))
+            item.localFileUrl = store.file(forGuid: item.id)
+            let chapters = await EmbeddedChapterExtractor().chapters(for: item)
+            XCTAssertEqual(chapters.map { $0.title }, ["8 mai", "12 mai", "Fin"], book.chapters[0].file)
+            XCTAssertEqual(chapters.map { Int($0.startTime.rounded()) }, [0, 3, 6])
+        }
+        XCTAssertEqual(books.filter { $0.title == "Le Horla" }.count, 2)
+    }
 }

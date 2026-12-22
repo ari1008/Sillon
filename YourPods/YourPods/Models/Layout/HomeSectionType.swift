@@ -71,7 +71,7 @@ enum HomeSectionType: String, CaseIterable {
         case .unplayed:   return "unplayed"
         case .inProgress: return "inProgress"
         case .favorites:  return "favorites"
-        case .all, .groups: return nil
+        case .all, .groups, .books: return nil
         }
     }
 }

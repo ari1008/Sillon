@@ -24,7 +24,7 @@ struct LocalFilesView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(isImporting)
-                Text(LocalizedStringResource("files.help", defaultValue: "MP3, M4A and M4B files without copy protection. MP3 files chosen together become one book, in track order.",
+                Text(LocalizedStringResource("files.help", defaultValue: "MP3, M4B, M4A, MP4, AAC, FLAC, WAV and other files without copy protection. Files chosen together become one book, in track order.",
                                              comment: "Explains which files can be imported as an audiobook, and how several files are grouped."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -43,7 +43,7 @@ struct LocalFilesView: View {
         .contentMargins(.vertical, 16, for: .scrollContent)
         .miniPlayerScrollInset()
         .navigationTitle(Text(AudioSource.files.title))
-        .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.audio, .folder], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $isChoosing, allowedContentTypes: [.audiovisualContent, .folder], allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls): Task { await add(urls) }
             case .failure(let failure): error = failure.localizedDescription

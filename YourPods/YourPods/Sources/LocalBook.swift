@@ -70,7 +70,9 @@ struct LocalBook: Codable, Equatable, Sendable {
 /// Le dossier des livres de l'utilisateur. Un sous-dossier par livre : ses fichiers, sa couverture et sa fiche.
 struct LocalBookStore: Sendable {
     static let shared = LocalBookStore(root: URL.applicationSupportDirectory.appendingPathComponent("Livres", isDirectory: true))
-    static let audioExtensions: Set<String> = ["mp3", "m4a", "m4b", "aac", "wav", "flac"]
+    /// Ce qu'on accepte d'essayer. C'est ensuite l'appareil qui dit s'il sait lire le fichier.
+    static let audioExtensions: Set<String> = ["mp3", "m4a", "m4b", "aac", "wav", "flac", "mp4", "m4v", "mov", "aif", "aiff", "caf",
+                                               "ac3", "ec3", "opus", "ogg", "oga"]
 
     enum ImportError: LocalizedError, Equatable {
         case noAudio, protected(String), unreadable(String)
@@ -78,7 +80,7 @@ struct LocalBookStore: Sendable {
         var errorDescription: String? {
             switch self {
             case .noAudio:
-                String(localized: "files.error.noAudio", defaultValue: "There is no MP3 or M4B file here.",
+                String(localized: "files.error.noAudio", defaultValue: "There is no audio file here.",
                        comment: "Error after choosing files to import as an audiobook when none is an audio file.")
             case .protected(let name):
                 String(localized: "files.error.protected", defaultValue: "“\(name)” is copy-protected and can’t be played here.",
@@ -136,16 +138,18 @@ struct LocalBookStore: Sendable {
 
     // MARK: - Import
 
-    /// Copie les fichiers choisis et rend les livres ajoutés : un par fichier M4B, et un seul pour tous les autres fichiers
-    /// choisis ensemble. Un dossier compte pour les fichiers qu'il contient. Rien n'est gardé d'un livre qui échoue.
+    /// Copie les fichiers choisis et rend les livres ajoutés : un par fichier qui est un livre entier (M4B, ou fichier avec ses
+    /// propres chapitres), et un seul pour tous les autres fichiers choisis ensemble. Un dossier compte pour les fichiers qu'il contient. Rien n'est gardé d'un livre qui échoue.
     func add(_ urls: [URL]) async throws -> [LocalBook] {
         let opened = urls.filter { $0.startAccessingSecurityScopedResource() }
         defer { opened.forEach { $0.stopAccessingSecurityScopedResource() } }
 
         let files = urls.flatMap(Self.audioFiles(at:))
         guard !files.isEmpty else { throw ImportError.noAudio }
-        let whole = files.filter { $0.pathExtension.lowercased() == "m4b" }
-        let parts = files.filter { $0.pathExtension.lowercased() != "m4b" }
+        var whole: [URL] = [], parts: [URL] = []
+        for file in files {
+            if await Self.isWholeBook(file) { whole.append(file) } else { parts.append(file) }
+        }
 
         var added: [LocalBook] = []
         do {
@@ -160,6 +164,12 @@ struct LocalBookStore: Sendable {
     func remove(id: String) {
         guard UUID(uuidString: id) != nil else { return }
         try? FileManager.default.removeItem(at: folder(id))
+    }
+
+    private static func isWholeBook(_ url: URL) async -> Bool {
+        if url.pathExtension.lowercased() == "m4b" { return true }
+        guard ["mp4", "m4a", "m4v", "mov"].contains(url.pathExtension.lowercased()) else { return false }
+        return (try? await AVURLAsset(url: url).load(.availableChapterLocales))?.isEmpty == false
     }
 
     private static func audioFiles(at url: URL) -> [URL] {
@@ -230,7 +240,8 @@ struct LocalBookStore: Sendable {
         guard let (duration, isProtected, isPlayable, metadata) = try? await asset.load(.duration, .hasProtectedContent, .isPlayable, .metadata)
         else { throw ImportError.unreadable(name) }
         guard !isProtected else { throw ImportError.protected(name) }
-        guard isPlayable, duration.seconds.isFinite, duration.seconds > 0 else { throw ImportError.unreadable(name) }
+        let hasSound = (try? await asset.loadTracks(withMediaType: .audio))?.isEmpty == false
+        guard isPlayable, hasSound, duration.seconds.isFinite, duration.seconds > 0 else { throw ImportError.unreadable(name) }
 
         func text(_ identifiers: AVMetadataIdentifier...) async -> String? {
             for identifier in identifiers {

@@ -343,6 +343,11 @@ struct PodcastDetailView: View {
                     }
                 }
             
+                if BookFeed.isBook(podcast.url) {
+                    Section { BookProgressRow(podcast: podcast) }
+                    BookFileChapters(podcast: podcast)
+                }
+
                 // Controls
                 Section {
                     Toggle(isOn: Bindable(settingsManager).hidePlayedEpisodes) {
@@ -421,7 +426,7 @@ struct PodcastDetailView: View {
                 }
             
                 // Episodes
-                Section("\(visibleEpisodes.count) episodes") {
+                Section(BookFeed.isBook(podcast.url) ? "\(visibleEpisodes.count) chapters" : "\(visibleEpisodes.count) episodes") {
                     ForEach(visibleEpisodes) { episode in
                         let isHidden = podcastManager.episodeActionSync.isHidden(guid: episode.guid)
                         DownloadObservingEpisodeRow(
