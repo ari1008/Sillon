@@ -27,7 +27,15 @@ struct ICloudSyncView: View {
                         Label(LocalizedStringResource("icloud.turnOn", defaultValue: "Turn On…", comment: "Button that starts setting up iCloud sync."),
                               systemImage: "icloud")
                     }
-                    .sheet(isPresented: $isConnecting) { setup(vault) }
+                    .sheet(isPresented: $isConnecting) {
+                        setup(vault)
+                            .environment(downloadManager)
+                            .environment(entitlements)
+                            .environment(playerManager)
+                            .environment(podcastManager)
+                            .environment(settings)
+                            .environment(subscriptionManager)
+                    }
                 } else {
                     Text(LocalizedStringResource("icloud.otherSync", defaultValue: "This library already syncs with a server.",
                                                  comment: "Shown instead of the button when another sync service is in use."))
@@ -45,8 +53,6 @@ struct ICloudSyncView: View {
         SyncSetupView(entry: .connectVault(profileID: vault.id, podcastCount: podcastManager.subscriptions.count, hasYourPodsProfile: false)) { _ in
             isConnecting = false
         }
-        .environment(settings).environment(podcastManager).environment(playerManager)
-        .environment(downloadManager).environment(subscriptionManager).environment(entitlements)
     }
 }
 #endif

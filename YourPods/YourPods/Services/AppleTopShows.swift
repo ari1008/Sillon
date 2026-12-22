@@ -36,51 +36,53 @@ actor AppleTopShows {
         self.resolver = AppleShowResolver(session: session)
     }
 
-    func load(region: String?) async throws -> Chart {
+    /// Le classement général, ou celui d'une catégorie.
+    func load(region: String?, category: PodcastCategory? = nil) async throws -> Chart {
         try Task.checkCancellation()
         let market = Self.marketCode(region)
-        if let chart = charts[market] { return chart }
+        let key = category.map { "\(market)/\($0.rawValue)" } ?? market
+        if let chart = charts[key] { return chart }
 
         // The two surfaces share a load until the last visible consumer leaves.
-        var load = loads[market] ?? Load(task: Task { try await fetchChart(market: market) })
+        var load = loads[key] ?? Load(task: Task { try await fetchChart(market: market, category: category) })
         load.consumers += 1
-        loads[market] = load
+        loads[key] = load
         let id = load.id
         let task = load.task
         let result = await withTaskCancellationHandler {
             await task.result
         } onCancel: {
-            Task { await self.cancelConsumer(market: market, id: id) }
+            Task { await self.cancelConsumer(key: key, id: id) }
         }
-        if loads[market]?.id == id {
-            loads[market] = nil
-            if case .success(let chart) = result { charts[market] = chart }
+        if loads[key]?.id == id {
+            loads[key] = nil
+            if case .success(let chart) = result { charts[key] = chart }
         }
         try Task.checkCancellation()
         return try result.get()
     }
 
-    private func cancelConsumer(market: String, id: UUID) {
-        guard var load = loads[market], load.id == id else { return }
+    private func cancelConsumer(key: String, id: UUID) {
+        guard var load = loads[key], load.id == id else { return }
         load.consumers -= 1
         if load.consumers == 0 {
-            loads[market] = nil
+            loads[key] = nil
             load.task.cancel()
         } else {
-            loads[market] = load
+            loads[key] = load
         }
     }
 
-    private func fetchChart(market requestedMarket: String) async throws -> Chart {
+    private func fetchChart(market requestedMarket: String, category: PodcastCategory?) async throws -> Chart {
         let market: String
         let entries: [Entry]
         do {
-            entries = try await fetchEntries(market: requestedMarket)
+            entries = try await fetchEntries(market: requestedMarket, category: category)
             market = requestedMarket
         } catch where requestedMarket != Self.fallbackMarket {
             try Task.checkCancellation()
             market = Self.fallbackMarket
-            entries = try await fetchEntries(market: market)
+            entries = try await fetchEntries(market: market, category: category)
         }
 
         var seenIDs = Set<Int>()
@@ -110,8 +112,10 @@ actor AppleTopShows {
         return Chart(market: market, shows: shows)
     }
 
-    private func fetchEntries(market: String) async throws -> [Entry] {
-        let address = "https://rss.marketingtools.apple.com/api/v2/\(market)/podcasts/top/\(Self.chartSize)/podcasts.json"
+    private func fetchEntries(market: String, category: PodcastCategory?) async throws -> [Entry] {
+        // Le flux récent d'Apple n'a pas de catégories ; celui d'iTunes, plus ancien, en a.
+        let address = category.map { "https://itunes.apple.com/\(market)/rss/toppodcasts/limit=\(Self.chartSize)/genre=\($0.rawValue)/json" }
+            ?? "https://rss.marketingtools.apple.com/api/v2/\(market)/podcasts/top/\(Self.chartSize)/podcasts.json"
         guard let url = URL(string: address) else { throw URLError(.badURL) }
         var request = URLRequest(url: url, timeoutInterval: 8)
         request.applyYourPodsUserAgent()
@@ -119,6 +123,7 @@ actor AppleTopShows {
         guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
             throw URLError(.badServerResponse)
         }
+        if category != nil { return try JSONDecoder().decode(CategoryResponse.self, from: data).feed.entry?.map(\.asEntry) ?? [] }
         return try JSONDecoder().decode(Response.self, from: data).feed.results
     }
 
@@ -139,6 +144,30 @@ actor AppleTopShows {
         let feed: Feed
     }
 
+    /// Le flux d'iTunes range chaque valeur dans un « label ».
+    private struct CategoryResponse: Decodable {
+        struct Feed: Decodable { let entry: [Row]? }
+        struct Label: Decodable { let label: String? }
+        struct Identifier: Decodable {
+            struct Attributes: Decodable {
+                let id: String?
+                private enum CodingKeys: String, CodingKey { case id = "im:id" }
+            }
+            let attributes: Attributes?
+        }
+        struct Row: Decodable {
+            let id: Identifier?
+            let name, artist: Label?
+            let images: [Label]?
+            private enum CodingKeys: String, CodingKey { case id, name = "im:name", artist = "im:artist", images = "im:image" }
+
+            var asEntry: Entry {
+                Entry(id: id?.attributes?.id.flatMap { Int($0) }, name: name?.label, artistName: artist?.label, artworkUrl100: images?.last?.label)
+            }
+        }
+        let feed: Feed
+    }
+
     private struct Entry: Decodable {
         let id: Int?
         let name: String?
@@ -146,6 +175,13 @@ actor AppleTopShows {
         let artworkUrl100: String?
 
         private enum CodingKeys: String, CodingKey { case id, name, artistName, artworkUrl100 }
+
+        init(id: Int?, name: String?, artistName: String?, artworkUrl100: String?) {
+            self.id = id
+            self.name = name
+            self.artistName = artistName
+            self.artworkUrl100 = artworkUrl100
+        }
 
         init(from decoder: Decoder) throws {
             let fields = try? decoder.container(keyedBy: CodingKeys.self)
