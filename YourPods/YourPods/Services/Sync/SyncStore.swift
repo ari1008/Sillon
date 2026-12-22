@@ -1315,7 +1315,7 @@ actor SyncStore {
 
             // Set markedPlayedBefore to now so we don't flood the queue with back catalog
             podcast.effectiveSettings.markedPlayedBefore = Date()
-            if BookFeed.isBook(url) { BookFeed.applyDefaults(to: podcast) }
+            if BookFeed.keepsEveryChapter(url) { BookFeed.applyDefaults(to: podcast) }
 
             context.insert(podcast)
 

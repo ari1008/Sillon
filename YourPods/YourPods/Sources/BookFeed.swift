@@ -10,7 +10,11 @@ enum BookFeed {
 
     static func isBook(_ feedURL: String) -> Bool {
         ArchiveBook.identifier(fromFeedURL: feedURL) != nil || LocalBook.id(fromFeedURL: feedURL) != nil
+            || ExtensionAddress(feedURL)?.kind == .book
     }
+
+    /// Vrai aussi pour les livres d'un rayon que l'on suit : on ne cache pas la moitié d'un livre parce qu'il a paru avant.
+    static func keepsEveryChapter(_ feedURL: String) -> Bool { isBook(feedURL) || ExtensionAddress(feedURL) != nil }
 
     /// Les chapitres n'ont pas de date de parution. On leur en donne une par minute, dans l'ordre du livre : les listes,
     /// triées par date, restent dans l'ordre de lecture.
@@ -20,7 +24,7 @@ enum BookFeed {
 
     /// Les réglages d'un livre que l'on ajoute : dans l'ordre, et aucun chapitre caché avec le temps.
     static func applyDefaults(to podcast: Podcast) {
-        podcast.effectiveSettings.episodeSortOrder = .oldestFirst
+        if isBook(podcast.url) { podcast.effectiveSettings.episodeSortOrder = .oldestFirst }
         podcast.effectiveSettings.autoHideUnplayedDays = 0
     }
 

@@ -116,12 +116,14 @@ final class LibriVoxTests: XCTestCase {
 
     func test_search_showsEverySource_evenWhenOneFails() async {
         struct Broken: Error {}
-        let answers = await SourceResults.search([.podcasts, .librivox]) { source in
-            if source == .podcasts { throw Broken() }
-            return [PodcastSearchResult(title: "Livre", feedUrl: "u", artworkUrl: nil, author: nil, genre: nil, description: nil, websiteUrl: nil)]
-        }
-        XCTAssertEqual(answers.map(\.source), [.podcasts, .librivox])
+        let answers = await SourceResults.search("mot", in: [
+            SearchTarget(id: "a", title: "A") { _ in throw Broken() },
+            SearchTarget(id: "b", title: "B") { query in
+                [PodcastSearchResult(title: "Livre \(query)", feedUrl: "u", artworkUrl: nil, author: nil, genre: nil, description: nil, websiteUrl: nil)]
+            }
+        ])
+        XCTAssertEqual(answers.map(\.id), ["a", "b"])
         XCTAssertNotNil(answers[0].error)
-        XCTAssertEqual(answers[1].results.map(\.title), ["Livre"])
+        XCTAssertEqual(answers[1].results.map(\.title), ["Livre mot"])
     }
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "audiocite",
+    "name": "Audiocité",
+    "version": 1,
+    "language": "fr",
+    "summary": "Plus de 8 000 livres audio gratuits en français",
+    "domains": ["audiocite.net", "archive.org"],
+    "script": "audiocite.js"
+  },
+  {
+    "id": "internet-archive",
+    "name": "Internet Archive",
+    "version": 1,
+    "language": "fr",
+    "summary": "Livres audio en français, déposés par leurs lecteurs",
+    "domains": ["archive.org"],
+    "script": "internet-archive.js"
+  }
+]

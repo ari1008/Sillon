@@ -75,26 +75,40 @@ struct SourceSelection: RawRepresentable, Equatable, Sendable {
     }
 }
 
+/// Une source que la recherche interroge : l'une de celles de l'app, ou une extension.
+struct SearchTarget: Identifiable, Sendable {
+    let id: String
+    let title: String
+    let search: @Sendable (String) async throws -> [PodcastSearchResult]
+}
+
+extension SearchTarget {
+    init(_ held: InstalledExtension, library: ExtensionLibrary = .shared) {
+        self.init(id: "extension.\(held.id)", title: held.info.name) { query in
+            try await library.runner(for: held.id).search(query).items.compactMap { $0.asSearchResult(from: held.info) }
+        }
+    }
+}
+
 /// Ce qu'une source a répondu à une recherche. Une source en panne n'empêche pas de voir les autres.
 struct SourceResults: Identifiable, Sendable {
-    let source: AudioSource
+    let id: String
+    let title: String
     var results: [PodcastSearchResult] = []
     var error: String?
-    var id: AudioSource { source }
 
     /// Interroge toutes les sources en même temps et rend les réponses dans l'ordre des sources.
-    static func search(_ sources: [AudioSource],
-                       using query: @escaping @Sendable (AudioSource) async throws -> [PodcastSearchResult]) async -> [SourceResults] {
+    static func search(_ query: String, in sources: [SearchTarget]) async -> [SourceResults] {
         await withTaskGroup(of: SourceResults.self) { group in
             for source in sources {
                 group.addTask {
-                    do { return SourceResults(source: source, results: try await query(source)) }
-                    catch { return SourceResults(source: source, error: error.localizedDescription) }
+                    do { return SourceResults(id: source.id, title: source.title, results: try await source.search(query)) }
+                    catch { return SourceResults(id: source.id, title: source.title, error: error.localizedDescription) }
                 }
             }
-            var answers: [AudioSource: SourceResults] = [:]
-            for await answer in group { answers[answer.source] = answer }
-            return sources.compactMap { answers[$0] }
+            var answers: [String: SourceResults] = [:]
+            for await answer in group { answers[answer.id] = answer }
+            return sources.compactMap { answers[$0.id] }
         }
     }
 }

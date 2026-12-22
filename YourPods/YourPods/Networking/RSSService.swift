@@ -102,7 +102,13 @@ final class RSSService: Sendable {
             return book.asFeed()
         }
         if let book = ArchiveBook.identifier(fromFeedURL: sanitizedUrl) {
-            return try await fetchBook(identifier: book, url: sanitizedUrl)
+            return try await fetchBook(url: sanitizedUrl) { try await ArchiveBook.fetch(identifier: book, session: session) }
+        }
+        if let address = ExtensionAddress(sanitizedUrl) {
+            return try await fetchBook(url: sanitizedUrl, refreshInterval: ExtensionFeed.refreshInterval(for: address)) {
+                await ExtensionStore.shared.check()
+                return try await ExtensionFeed(address: address, session: session).fetch()
+            }
         }
         guard let url = URL(string: sanitizedUrl) else {
             throw RSSError.invalidURL
@@ -186,12 +192,13 @@ final class RSSService: Sendable {
         return result
     }
 
-    /// Un livre d'Internet Archive. La date de la dernière lecture tient lieu de validateur : relu dans la semaine, il est
+    /// Un livre d'Internet Archive ou d'une extension. La date de la dernière lecture tient lieu de validateur : relu dans la semaine, il est
     /// « inchangé », comme un flux qui répond 304.
-    private func fetchBook(identifier: String, url: String) async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])? {
-        if let read = await FeedValidatorStore.shared.validator(for: url, authFingerprint: nil),
-           read.storedAt > Date().addingTimeInterval(-BookFeed.refreshInterval) { return nil }
-        let book = try await ArchiveBook.fetch(identifier: identifier, session: session)
+    private func fetchBook(url: String, refreshInterval: TimeInterval = BookFeed.refreshInterval,
+                           read: () async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])) async throws -> (podcast: ParsedPodcast, episodes: [ParsedEpisode])? {
+        if let last = await FeedValidatorStore.shared.validator(for: url, authFingerprint: nil),
+           last.storedAt > Date().addingTimeInterval(-refreshInterval) { return nil }
+        let book = try await read()
         let now = Date()
         await FeedValidatorStore.shared.remember(
             ConditionalCacheEntry(etag: "livre-\(Int(now.timeIntervalSince1970))", lastModified: nil, storedAt: now), for: url)
