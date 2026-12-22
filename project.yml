@@ -94,7 +94,6 @@ targets:
     entitlements:
       path: YourPods/YourPods.entitlements
       properties:
-        com.apple.developer.carplay-audio: true
         com.apple.developer.siri: true
         com.apple.security.application-groups:
           - group.com.ari1008.sillon
