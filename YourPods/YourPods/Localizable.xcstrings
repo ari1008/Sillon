@@ -10049,6 +10049,762 @@
         }
       }
     },
+    "extensions.error.damaged": {
+      "comment": "Error when a downloaded extension does not match what its list announced.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Erweiterung ist nicht vollständig angekommen. Versuche es in ein paar Minuten erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The extension didn’t arrive complete. Try again in a few minutes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La extensión no ha llegado completa. Inténtalo de nuevo en unos minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’extension n’est pas arrivée entière. Réessaie dans quelques minutes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’estensione non è arrivata completa. Riprova tra qualche minuto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De extensie is niet volledig aangekomen. Probeer het over een paar minuten opnieuw."
+          }
+        }
+      }
+    },
+    "extensions.error.forbidden": {
+      "comment": "Error when an extension tries to contact a site it did not announce. The placeholder is a domain name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Erweiterung wollte %@ erreichen, ohne es anzugeben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The extension tried to reach %@, which it didn’t declare."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La extensión ha intentado contactar con %@, que no había declarado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’extension a voulu joindre %@, qu’elle n’a pas déclaré."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’estensione ha cercato di contattare %@, che non aveva dichiarato."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De extensie wilde %@ bereiken, maar had dat niet opgegeven."
+          }
+        }
+      }
+    },
+    "extensions.error.notAList": {
+      "comment": "Error after adding the address of a list of extensions.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Adresse führt nicht zu einer Liste von Erweiterungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This address doesn’t lead to a list of extensions."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta dirección no lleva a una lista de extensiones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette adresse ne mène pas à une liste d’extensions."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo indirizzo non porta a un elenco di estensioni."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit adres leidt niet naar een lijst met extensies."
+          }
+        }
+      }
+    },
+    "extensions.error.notInstalled": {
+      "comment": "Error when a book or feed needs an extension that is not installed here. The placeholder is the extension's identifier.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiere die Erweiterung „%@“ auf diesem Gerät unter „Quellen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Install the “%@” extension on this device, from Sources."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instala la extensión «%@» en este dispositivo, desde Fuentes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installe l’extension « %@ » sur cet appareil, depuis Sources."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa l’estensione “%@” su questo dispositivo, da Fonti."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeer de extensie ‘%@’ op dit apparaat, via Bronnen."
+          }
+        }
+      }
+    },
+    "extensions.error.timeout": {
+      "comment": "Error when an extension did not finish in time.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Seite hat zu lange nicht geantwortet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The site took too long to answer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sitio ha tardado demasiado en responder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le site a mis trop de temps à répondre."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sito ha impiegato troppo tempo a rispondere."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De site deed er te lang over om te antwoorden."
+          }
+        }
+      }
+    },
+    "extensions.error.tooRecent": {
+      "comment": "Error when a list of extensions uses a format this version of the app does not know.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Liste benötigt eine neuere Version von Sillon."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This list needs a newer version of Sillon."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta lista necesita una versión más reciente de Sillon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette liste demande une version plus récente de Sillon."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo elenco richiede una versione più recente di Sillon."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor deze lijst is een nieuwere versie van Sillon nodig."
+          }
+        }
+      }
+    },
+    "extensions.error.unreadable": {
+      "comment": "Error when an extension returns something the app cannot use.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Seite hat sich geändert, und die Erweiterung kann sie nicht mehr lesen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The site has changed, and the extension can no longer read it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sitio ha cambiado y la extensión ya no puede leerlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le site a changé et l’extension ne sait plus le lire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il sito è cambiato e l’estensione non riesce più a leggerlo."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De site is veranderd en de extensie kan hem niet meer lezen."
+          }
+        }
+      }
+    },
+    "extensions.follow": {
+      "comment": "Button that follows a category, an author or a search, so new books arrive in the library.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuen Büchern folgen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Follow New Books"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir los libros nuevos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre les nouveautés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui i nuovi libri"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe boeken volgen"
+          }
+        }
+      }
+    },
+    "extensions.follow.footer": {
+      "comment": "Explains the button that follows a category, an author or a search.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Bücher erscheinen in deiner Mediathek wie Podcast-Folgen, mit Mitteilungen und automatischem Download, wenn du sie einschaltest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "New books arrive in your library like the episodes of a podcast, with notifications and automatic download if you turn them on."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los libros nuevos llegan a tu biblioteca como los episodios de un podcast, con avisos y descarga automática si los activas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux livres arrivent dans ta bibliothèque comme les épisodes d’un podcast, avec notifications et téléchargement automatique si tu les actives."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I nuovi libri arrivano nella tua libreria come le puntate di un podcast, con notifiche e download automatico se li attivi."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe boeken komen in je bibliotheek zoals afleveringen van een podcast, met meldingen en automatische download als je die aanzet."
+          }
+        }
+      }
+    },
+    "extensions.footer": {
+      "comment": "Explains what an extension can and cannot do.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Erweiterung kann nur die Seiten erreichen, die sie angibt. Sie sieht weder deine Mediathek noch deine Passwörter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "An extension can only contact the sites it declares. It sees neither your library nor your passwords."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una extensión solo puede contactar con los sitios que declara. No ve ni tu biblioteca ni tus contraseñas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une extension ne peut joindre que les sites qu’elle déclare. Elle ne voit ni ta bibliothèque ni tes mots de passe."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un’estensione può contattare solo i siti che dichiara. Non vede né la tua libreria né le tue password."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een extensie kan alleen de sites bereiken die ze opgeeft. Ze ziet je bibliotheek en je wachtwoorden niet."
+          }
+        }
+      }
+    },
+    "extensions.install": {
+      "comment": "Button that installs an extension.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Install"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installa"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeren"
+          }
+        }
+      }
+    },
+    "extensions.install.message": {
+      "comment": "Asked before installing an extension. The placeholder is the list of sites it may contact.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Erweiterung kontaktiert: %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This extension will contact: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta extensión contactará con: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette extension joindra : %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa estensione contatterà: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze extensie maakt contact met: %@."
+          }
+        }
+      }
+    },
+    "extensions.installed": {
+      "comment": "Heading above the installed extensions.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Installed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instaladas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installées"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installate"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geïnstalleerd"
+          }
+        }
+      }
+    },
+    "extensions.list.add": {
+      "comment": "Button that adds the address of a list of extensions.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add a List"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir una lista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une liste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi un elenco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijst toevoegen"
+          }
+        }
+      }
+    },
+    "extensions.list.remove": {
+      "comment": "Button that removes a list of extensions added by the user.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Liste entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Remove This List"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar esta lista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer cette liste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi questo elenco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze lijst verwijderen"
+          }
+        }
+      }
+    },
+    "extensions.summary": {
+      "comment": "One line under Extensions in the list of sources. Audiocité is the name of a site.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten wie Audiocité mit einem Tippen hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Add sites like Audiocité in one tap"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade sitios como Audiocité con un toque"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter des sites comme Audiocité d’un geste"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi siti come Audiocité con un tocco"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg sites zoals Audiocité toe met één tik"
+          }
+        }
+      }
+    },
+    "extensions.title": {
+      "comment": "Title of the screen that installs extensions, small scripts that let the app read a site.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Extensions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensiones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensions"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estensioni"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extensies"
+          }
+        }
+      }
+    },
+    "extensions.update": {
+      "comment": "Button that updates an extension.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Update"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre à jour"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijwerken"
+          }
+        }
+      }
+    },
     "Failed: %@": {
       "comment": "A download that failed. Argument 1 is the reason, already translated, such as 'No connection'.",
       "localizations": {

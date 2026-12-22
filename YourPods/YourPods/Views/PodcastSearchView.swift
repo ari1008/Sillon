@@ -145,6 +145,7 @@ struct PodcastSearchView: View {
             .podcastPreview(selection: $selectedResult)
             .importSourceSheet(isPresented: $showImport)
             .onChange(of: sourceSelection) { debounceSearch(searchText) }
+            .onChange(of: ExtensionStore.shared.installed) { debounceSearch(searchText) }
         }
     }
     
@@ -210,21 +211,24 @@ struct PodcastSearchView: View {
             apiSecret: settings.podcastIndexApiSecret
         )
         
-        let found = await SourceResults.search(sourceSelection.enabled) { source in
-            switch source {
-            case .podcasts:
-                switch result {
-                case .provider(let provider): return try await provider.search(query)
-                case .missingCredentials(let message): throw SourceMessage(errorDescription: message)
+        let targets = sourceSelection.enabled.map { source in
+            SearchTarget(id: source.rawValue, title: String(localized: source.title)) { query in
+                switch source {
+                case .podcasts:
+                    switch result {
+                    case .provider(let provider): return try await provider.search(query)
+                    case .missingCredentials(let message): throw SourceMessage(errorDescription: message)
+                    }
+                case .librivox:
+                    return try await LibriVoxCatalog().search(query)
+                case .litterature:
+                    return []
+                case .files:
+                    return LocalBookStore.shared.books(matching: query).map(\.asSearchResult)
                 }
-            case .librivox:
-                return try await LibriVoxCatalog().search(query)
-            case .litterature:
-                return []
-            case .files:
-                return LocalBookStore.shared.books(matching: query).map(\.asSearchResult)
             }
-        }
+        } + ExtensionStore.shared.installed.filter(\.isEnabled).map { SearchTarget($0) }
+        let found = await SourceResults.search(query, in: targets)
         // A search the field has moved on from (more words, or a link) writes nothing over what the field shows now.
         guard !Task.isCancelled, SearchFieldInput.classify(searchText).providerQuery == query else {
             Self.linkLog.debug("⟦GETSTARTED⟧ Search: a finished search no longer matches the field; its results are dropped")

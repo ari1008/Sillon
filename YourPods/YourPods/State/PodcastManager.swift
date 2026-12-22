@@ -1687,7 +1687,7 @@ final class PodcastManager {
     /// starred is neither hidden nor recorded pending, on top of the newest `keepRecent`. See `listenerHasTouched(_:)`
     /// for where an import finds that out. The first-subscribe path leaves it off, like the web's Search subscribe.
     func autoHideOldEpisodes(for podcast: Podcast, keepRecent: Int, pushToServer: Bool = true, sparingListenerState: Bool = false) {
-        guard !BookFeed.isBook(podcast.url) else { return }   // tous les chapitres d'un livre se lisent
+        guard !BookFeed.keepsEveryChapter(podcast.url) else { return }   // tous les chapitres d'un livre se lisent
         // The keep count is a synced setting, so any client can write any integer. A
         // negative one passed the guard below and trapped in `dropFirst`.
         guard keepRecent >= 0 else {
@@ -2754,6 +2754,7 @@ final class PodcastManager {
         }
         guard removed else { return false }
         if let book = LocalBook.id(fromFeedURL: url) { LocalBookStore.shared.remove(id: book) }
+        if let address = ExtensionAddress(url) { FollowedBooks.shared.forget(address) }
         // An explicit unsubscribe is a removal event. Observation only.
         onSubscriptionsLeftLibrary?([url], .userUnsubscribed)
         // This validator described rows we just deleted; do not permit a

@@ -5632,6 +5632,186 @@
     "nl"
    ]
   },
+  "extensions.error.damaged": {
+   "english": "156a53f9cd4c5a30",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.forbidden": {
+   "english": "4fc9a5f58d7070c4",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.notAList": {
+   "english": "8c5fec971cb69e50",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.notInstalled": {
+   "english": "c87f0174674cc5c0",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.timeout": {
+   "english": "9fec1ee536596e54",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.tooRecent": {
+   "english": "547c51dfab0d5cfe",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.error.unreadable": {
+   "english": "27d0ca1c40fe93e7",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.follow": {
+   "english": "355bdde48cd83087",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.follow.footer": {
+   "english": "9f4ad7bd27a5a291",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.footer": {
+   "english": "463dcdfeb30211fe",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.install": {
+   "english": "569ca49f4aaf7846",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.install.message": {
+   "english": "db939e9b4c8bf7e4",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.installed": {
+   "english": "f8b32f4e92bd84ce",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.list.add": {
+   "english": "c1c16cd5a5a92210",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.list.remove": {
+   "english": "fe764b7b62c31a49",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.summary": {
+   "english": "5308602980dd767f",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.title": {
+   "english": "fe3436af86b47d22",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "extensions.update": {
+   "english": "c1c1009d3f37ec05",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "favorites.stored.a11y": {
    "english": "6afb3afe842578b6",
    "languages": [

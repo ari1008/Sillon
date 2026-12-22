@@ -3,6 +3,7 @@ import SwiftUI
 /// La liste des sources, montrée tant que rien n'est cherché. L'interrupteur dit si la recherche interroge la source.
 struct SourceListCard: View {
     @AppStorage(SourceSelection.storageKey) private var selection = SourceSelection()
+    @State private var extensions = ExtensionStore.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -14,8 +15,31 @@ struct SourceListCard: View {
             VStack(spacing: 0) {
                 ForEach(AudioSource.allCases) { source in
                     row(source)
-                    if source != AudioSource.allCases.last { Divider().padding(.leading, 68) }
+                    Divider().padding(.leading, 68)
                 }
+                ForEach(extensions.installed) { held in
+                    HStack(spacing: 12) {
+                        NavigationLink { ExtensionBrowseView(info: held.info) } label: {
+                            label(Text(verbatim: held.info.name), summary: Text(verbatim: held.info.summary ?? held.info.domains.joined(separator: ", ")),
+                                  systemImage: "globe", browsable: true)
+                        }
+                        .buttonStyle(.plain)
+                        Toggle(isOn: Binding(get: { held.isEnabled }, set: { extensions.setEnabled($0, for: held.id) })) { Text(verbatim: held.info.name) }
+                            .labelsHidden()
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 10)
+                    Divider().padding(.leading, 68)
+                }
+                NavigationLink { ExtensionListView() } label: {
+                    label(Text(.extensionsTitle),
+                          summary: Text(LocalizedStringResource("extensions.summary", defaultValue: "Add sites like Audiocité in one tap",
+                                                                comment: "One line under Extensions in the list of sources. Audiocité is the name of a site.")),
+                          systemImage: "puzzlepiece.extension", browsable: true)
+                }
+                .buttonStyle(.plain)
+                .padding(.horizontal)
+                .padding(.vertical, 10)
             }
             .yourPodsGlass(role: .card, cornerRadius: 12)
             .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -26,6 +50,7 @@ struct SourceListCard: View {
                 .foregroundStyle(.secondary)
                 .padding(.horizontal)
         }
+        .task { await extensions.check() }
     }
 
     private func row(_ source: AudioSource) -> some View {
@@ -50,15 +75,19 @@ struct SourceListCard: View {
     }
 
     private func label(_ source: AudioSource, browsable: Bool) -> some View {
+        label(Text(source.title), summary: Text(source.summary), systemImage: source.systemImage, browsable: browsable)
+    }
+
+    private func label(_ title: Text, summary: Text, systemImage: String, browsable: Bool) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: source.systemImage)
+            Image(systemName: systemImage)
                 .font(.title3)
                 .foregroundStyle(Color.accentColor)
                 .frame(width: 40)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(source.title).font(.subheadline.bold())
-                Text(source.summary).font(.caption).foregroundStyle(.secondary)
+                title.font(.subheadline.bold())
+                summary.font(.caption).foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
             if browsable {
@@ -82,7 +111,7 @@ struct SourceResultsList: View {
         LazyVStack(alignment: .leading, spacing: 20) {
             ForEach(sections) { section in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(section.source.title)
+                    Text(verbatim: section.title)
                         .font(.headline)
                         .accessibilityAddTraits(.isHeader)
                         .padding(.horizontal)
