@@ -294,18 +294,20 @@ final class ICloudSyncProtocol: URLProtocol, @unchecked Sendable {
         let since = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "since" }?.value.flatMap(Int.init) ?? 0
         let body = request.httpBody ?? request.httpBodyStream.map(Self.read) ?? Data()
         let server = Self.server
+        // Concurrency-safety: URLSession attend la réponse ou `stopLoading` ; personne d'autre ne touche à cet objet entre-temps.
+        nonisolated(unsafe) let loader = self
         work = Task {
             do {
                 let answer = try await server.answer(path: url.path(), since: since, body: body)
                 guard !Task.isCancelled, let response = HTTPURLResponse(url: url, statusCode: answer == nil ? 404 : 200, httpVersion: nil,
                                                                         headerFields: ["Content-Type": "application/json"]) else { return }
-                client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
-                client?.urlProtocol(self, didLoad: answer ?? Data())
-                client?.urlProtocolDidFinishLoading(self)
+                loader.client?.urlProtocol(loader, didReceive: response, cacheStoragePolicy: .notAllowed)
+                loader.client?.urlProtocol(loader, didLoad: answer ?? Data())
+                loader.client?.urlProtocolDidFinishLoading(loader)
             } catch {
                 // URLSession ne garde d'une erreur Swift que son numéro : le texte voyage à part.
                 let readable = NSError(domain: "Sillon.iCloud", code: 1, userInfo: [NSLocalizedDescriptionKey: error.localizedDescription])
-                if !Task.isCancelled { client?.urlProtocol(self, didFailWithError: readable) }
+                if !Task.isCancelled { loader.client?.urlProtocol(loader, didFailWithError: readable) }
             }
         }
     }
