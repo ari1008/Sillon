@@ -302,6 +302,8 @@ struct YourPodsApp: App {
         }
 
         LocalBookProtocol.register()
+        // Avant toute lecture des réglages et avant l'ouverture de la base, que la sauvegarde remplace.
+        launchPersistence.performLaunchWrites { BackupService.live.applyWaitingRestore() }
 
         // Before anything can read `InstallIdentity.installId`.
         InstallIdentity.recordDeviceFacts()

@@ -19,6 +19,10 @@ struct SettingsHomeView: View {
                 }
 
                 Section {
+                    NavigationLink { BackupView() } label: { Label { Text(BackupView.title) } icon: { Image(systemName: "externaldrive") } }
+                }
+
+                Section {
                     categoryLink(.about)
                 }
             }

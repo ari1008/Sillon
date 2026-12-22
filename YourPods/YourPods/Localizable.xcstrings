@@ -4432,6 +4432,636 @@
         }
       }
     },
+    "backup.confirm.action": {
+      "comment": "Button that confirms restoring a backup.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Restore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet terug"
+          }
+        }
+      }
+    },
+    "backup.confirm.message": {
+      "comment": "Message of the alert before restoring. The argument is the date and time of the backup.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App wird auf den Stand vom %@ zurückgesetzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The app will go back to how it was on %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app volverá a estar como el %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app reviendra à son état du %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app tornerà com’era il %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De app wordt weer zoals op %@."
+          }
+        }
+      }
+    },
+    "backup.confirm.title": {
+      "comment": "Title of the alert before a backup replaces the app's data.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles ersetzen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Replace Everything?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Sustituir todo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout remplacer ?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituire tutto?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles vervangen?"
+          }
+        }
+      }
+    },
+    "backup.error.notABackup": {
+      "comment": "Error after choosing a file to restore that is not a backup.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei ist keine Sillon-Sicherung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This file isn’t a Sillon backup."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo no es una copia de Sillon."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier n’est pas une sauvegarde de Sillon."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo file non è un backup di Sillon."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit bestand is geen reservekopie van Sillon."
+          }
+        }
+      }
+    },
+    "backup.error.store": {
+      "comment": "Error when a backup could not be made because the library file could not be read.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Mediathek konnte nicht kopiert werden. Versuche es noch einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The library couldn’t be copied. Try again."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo copiar la biblioteca. Inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bibliothèque n’a pas pu être copiée. Réessaie."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile copiare la libreria. Riprova."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De bibliotheek kon niet worden gekopieerd. Probeer het opnieuw."
+          }
+        }
+      }
+    },
+    "backup.error.tooRecent": {
+      "comment": "Error after choosing a backup made by a later version of the app.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Sicherung stammt aus einer neueren Version von Sillon. Aktualisiere zuerst die App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "This backup comes from a newer version of Sillon. Update the app first."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta copia viene de una versión más reciente de Sillon. Actualiza antes la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette sauvegarde vient d’une version plus récente de Sillon. Mets d’abord l’app à jour."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo backup viene da una versione più recente di Sillon. Aggiorna prima l’app."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze reservekopie komt uit een nieuwere versie van Sillon. Werk eerst de app bij."
+          }
+        }
+      }
+    },
+    "backup.footer": {
+      "comment": "Explains what a backup file contains.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Datei mit Mediathek, Positionen, Verlauf, Favoriten, Playlists, Notizen, Statistik und Einstellungen. Sie enthält keine Audiodateien und keine Passwörter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "One file with your library, positions, history, favorites, playlists, notes, statistics and settings. It holds no audio and no passwords."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo archivo con tu biblioteca, posiciones, historial, favoritos, listas, notas, estadísticas y ajustes. No contiene audio ni contraseñas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul fichier avec ta bibliothèque, tes positions, ton historique, tes favoris, tes playlists, tes notes, tes statistiques et tes réglages. Il ne contient ni son ni mot de passe."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un solo file con libreria, posizioni, cronologia, preferiti, playlist, note, statistiche e impostazioni. Non contiene audio né password."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén bestand met je bibliotheek, posities, geschiedenis, favorieten, afspeellijsten, notities, statistieken en instellingen. Er zitten geen audio en geen wachtwoorden in."
+          }
+        }
+      }
+    },
+    "backup.make": {
+      "comment": "Button that makes a backup file of the whole app.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung erstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Make a Backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hacer una copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faire une sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un backup"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een reservekopie"
+          }
+        }
+      }
+    },
+    "backup.quit": {
+      "comment": "Button that quits the app so that a backup is applied at the next launch.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sillon schließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Close Sillon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar Sillon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer Sillon"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi Sillon"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluit Sillon"
+          }
+        }
+      }
+    },
+    "backup.restore": {
+      "comment": "Button that opens the file picker to choose a backup to restore.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung wiederherstellen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Restore a Backup…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar una copia…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer une sauvegarde…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina un backup…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet een reservekopie terug…"
+          }
+        }
+      }
+    },
+    "backup.restore.footer": {
+      "comment": "Explains what restoring a backup does.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der jetzige Inhalt der App wird ersetzt und beiseitegelegt, damit du zurückkannst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "What is in the app now is replaced, and kept aside so you can go back."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que hay ahora en la app se sustituye y se guarda aparte para poder volver atrás."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qu’il y a maintenant dans l’app est remplacé, et mis de côté pour pouvoir revenir en arrière."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il contenuto attuale dell’app viene sostituito e messo da parte, così puoi tornare indietro."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat nu in de app staat wordt vervangen en apart bewaard, zodat je terug kunt."
+          }
+        }
+      }
+    },
+    "backup.save": {
+      "comment": "Button that opens the share sheet for the backup file just made.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung speichern oder senden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Save or Send the Backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar o enviar la copia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer ou envoyer la sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva o invia il backup"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar of verstuur de reservekopie"
+          }
+        }
+      }
+    },
+    "backup.title": {
+      "comment": "Title of the screen that makes and restores backups.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Backup"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauvegarde"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reservekopie"
+          }
+        }
+      }
+    },
+    "backup.undo": {
+      "comment": "Button that restores the state saved just before the last restore.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zum Stand vor der letzten Wiederherstellung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Go Back to Before the Last Restore"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a antes de la última restauración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir à avant la dernière restauration"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna a prima dell’ultimo ripristino"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug naar vóór de laatste terugzetting"
+          }
+        }
+      }
+    },
+    "backup.waiting": {
+      "comment": "Shown after choosing a backup: it is applied at the next launch.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sicherung ist bereit. Schließe Sillon und öffne es wieder, um fertigzustellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The backup is ready. Close Sillon and open it again to finish."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La copia está lista. Cierra Sillon y vuelve a abrirlo para terminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sauvegarde est prête. Ferme Sillon et rouvre-le pour terminer."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il backup è pronto. Chiudi Sillon e riaprilo per finire."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De reservekopie staat klaar. Sluit Sillon en open het opnieuw om af te ronden."
+          }
+        }
+      }
+    },
     "books.chapters": {
       "comment": "Heading above the chapters of an audiobook.",
       "extractionState": "extracted_with_value",
