@@ -15,6 +15,9 @@ final class AnnotationService {
     /// this service.
     let limitParking: NotesLimitParking
 
+    /// Une note a été écrite, modifiée ou effacée : le widget des passages suit.
+    var onChange: (@MainActor () -> Void)?
+
     init(modelContext: ModelContext, limitParking: NotesLimitParking = NotesLimitParking(defaults: .standard)) {
         self.modelContext = modelContext
         self.limitParking = limitParking
@@ -89,6 +92,7 @@ final class AnnotationService {
             return nil
         }
         logger.info("Created annotation \(annotation.annotationId) for episode \(episodeUrl)")
+        onChange?()
         return annotation
     }
 
@@ -171,6 +175,7 @@ final class AnnotationService {
             return false
         }
         logger.info("Updated annotation \(id)")
+        onChange?()
         return true
     }
 
@@ -193,6 +198,7 @@ final class AnnotationService {
             return false
         }
         logger.info("Soft-deleted annotation \(id)")
+        onChange?()
         return true
     }
 
@@ -438,6 +444,7 @@ final class AnnotationService {
             logger.info("Annotation delta: \(revived) locally deleted note(s) revived by a later edit from another device")
         }
         logger.info("Applied \(items.count) annotation delta items (inserted=\(inserted) updated=\(updated) tombstoned=\(tombstoned))")
+        onChange?()
         return merged
     }
 

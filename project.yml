@@ -62,6 +62,8 @@ targets:
         type: file
       - path: YourPodsWidgets/WidgetPlaybackBridge.swift
         type: file
+      - path: YourPodsWidgets/KeptPassages.swift
+        type: file
       - path: YourPodsWidgets/PlaybackTimelinePlan.swift
         type: file
       - path: YourPods/PrivacyInfo.xcprivacy

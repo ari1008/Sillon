@@ -1,5 +1,6 @@
 #if os(iOS)
 import UIKit
+import UserNotifications
 
 /// The app's `UIApplicationDelegate`. Its only job is the background-download
 /// handshake — every other part of the lifecycle belongs to SwiftUI.
@@ -28,6 +29,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         willFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         SuspensionGuard.installApplication(application)
+        UNUserNotificationCenter.current().delegate = PassageInbox.shared
         return true
     }
 

@@ -542,6 +542,20 @@ struct SettingsView: View {
                         }
                     }
 
+                    Toggle(isOn: Binding(get: { settings.passageRemindersEnabled }, set: { isOn in
+                        settings.passageRemindersEnabled = isOn
+                        if !isOn { Task { await PassageReminders().removeAll() } }
+                    })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(LocalizedStringResource("settings.passageReminders.title", defaultValue: "Passage Reminders",
+                                                         comment: "Name of the setting that lets saved passages have a reminder."))
+                            Text(LocalizedStringResource("settings.passageReminders.explanation", defaultValue: "You choose them passage by passage. Turning this off deletes the ones already scheduled.",
+                                                         comment: "One-line explanation under the Passage Reminders switch."))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
                     // Global defaults for both audio effects. A podcast's own
                     // override wins; nil there means inherit these.
                     Toggle("Trim Silence", isOn: Binding(

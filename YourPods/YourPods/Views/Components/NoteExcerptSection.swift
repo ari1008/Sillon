@@ -9,10 +9,14 @@ struct NoteExcerptSection: View {
     let language: String?
     let moment: TimeInterval
     let duration: TimeInterval?
+    /// Le passage que l'on a réglé soi-même, s'il y en a un.
+    var chosen: ClosedRange<TimeInterval>?
     @Binding var excerpt: NoteExcerpt?
 
     @Environment(\.transcriptPresentation) private var presentation
     @State private var phase = Phase.looking
+    @State private var isRemoved = false
+    private static let longest: TimeInterval = 300
 
     private enum Phase { case looking, needsModel(Locale), listening, nothing, unavailable }
 
@@ -24,7 +28,7 @@ struct NoteExcerptSection: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .italic()
-                    Button(role: .destructive) { self.excerpt = nil; phase = .unavailable } label: {
+                    Button(role: .destructive) { self.excerpt = nil; isRemoved = true; phase = .unavailable } label: {
                         Text(LocalizedStringResource("note.excerpt.remove", defaultValue: "Remove Excerpt", comment: "Button that removes the quoted text from a new note."))
                     }
                 } header: { title }
@@ -56,14 +60,24 @@ struct NoteExcerptSection: View {
                 }
             }
         }
-        .task { await look() }
+        .task(id: chosen) {
+            if let chosen {
+                guard !isRemoved, chosen.upperBound - chosen.lowerBound <= Self.longest else { return }
+                // Le réglage se fait en plusieurs touches : on attend qu'il se pose.
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled else { return }
+                excerpt = nil
+                phase = .looking
+            }
+            await look()
+        }
     }
 
     private var title: Text {
         Text(LocalizedStringResource("note.excerpt.title", defaultValue: "Excerpt", comment: "Heading above the text of what was being said at a bookmark."))
     }
 
-    private var window: ClosedRange<TimeInterval> { NoteExcerpt.window(around: moment, duration: duration) }
+    private var window: ClosedRange<TimeInterval> { chosen ?? NoteExcerpt.window(around: moment, duration: duration) }
 
     private func look() async {
         guard excerpt == nil, case .looking = phase else { return }

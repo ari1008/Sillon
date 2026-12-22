@@ -5,6 +5,7 @@ import SwiftUI
 struct YourPodsWidgetBundle: WidgetBundle {
     var body: some Widget {
         PlaybackWidget()
+        PassagesWidget()
         YourPodsNowPlayingWidget()
         YourPodsComplicationWidget()
     }

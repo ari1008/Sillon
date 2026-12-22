@@ -830,6 +830,47 @@
         }
       }
     },
+    "No passages yet": {
+      "comment": "Shown in the saved passages widget when nothing was saved. Very little room.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Passagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "No passages yet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay pasajes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun passage gardé"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora nessun passaggio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen passages"
+          }
+        }
+      }
+    },
     "Nothing Playing": {
       "comment": "Empty-state title shown in the full-screen player, and in the Home Screen widget, when no episode is loaded. Very little room in the widget.",
       "localizations": {
@@ -1112,6 +1153,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wachtrij is leeg"
+          }
+        }
+      }
+    },
+    "Saved Passages": {
+      "comment": "Name of the widget that shows saved passages, in the widget gallery.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Passagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Saved Passages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasajes guardados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passages gardés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaggi salvati"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaarde passages"
           }
         }
       }
@@ -1478,6 +1560,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spoel 30 seconden vooruit."
+          }
+        }
+      }
+    },
+    "The passages you kept from your podcasts and books.": {
+      "comment": "Description of the saved passages widget, in the widget gallery.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Passagen, die du aus deinen Podcasts und Büchern behalten hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The passages you kept from your podcasts and books."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los pasajes que guardaste de tus podcasts y libros."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les passages que tu as gardés de tes podcasts et de tes livres."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I passaggi che hai conservato dai tuoi podcast e libri."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De passages die je bewaarde uit je podcasts en boeken."
           }
         }
       }
