@@ -58,6 +58,8 @@ struct SourceListCard: View {
             switch source {
             case .podcasts:
                 label(source, browsable: false)
+            case .radios:
+                NavigationLink { RadioView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
             case .librivox:
                 NavigationLink { LibriVoxBrowseView() } label: { label(source, browsable: true) }.buttonStyle(.plain)
             case .litterature:

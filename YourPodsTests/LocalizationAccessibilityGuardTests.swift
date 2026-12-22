@@ -274,6 +274,8 @@ final class LocalizationAccessibilityGuardTests: XCTestCase {
         // String(localized: "a11y.note.color.*") keys, or "" for a note with no colour) with one of two String(localized:) sync states.
         // Body read before approving: no other branch exists.
         "YourPods/YourPods/Views/NotesView.swift": ["message", "NotesRowAccessibility.value("],
+        // RadioFavoriteButton.title(isKept:) returns one of two String(localized:) values.
+        "YourPods/YourPods/Radio/RadioViews.swift": ["Self.title("],
         // Body is two `String(localized:)` calls — an "Off" key and a value key that wraps
         // `DurationFormatting.spoken`, so VoiceOver reads "one minute left" rather than the
         // stepper row's "1m". Two keys rather than one because zero is not a small duration

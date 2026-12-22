@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Un endroit où chercher de quoi écouter. L'écran « Sources » les liste, et la recherche les interroge toutes ensemble.
 enum AudioSource: String, CaseIterable, Identifiable, Sendable {
-    case podcasts, librivox, litterature, files
+    case podcasts, radios, librivox, litterature, files
 
     var id: String { rawValue }
 
@@ -11,6 +11,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .podcasts:
             LocalizedStringResource("source.podcasts", defaultValue: "Podcasts",
                                     comment: "Name of the source that searches the podcast directory.")
+        case .radios:
+            LocalizedStringResource("source.radios", defaultValue: "Live Radio",
+                                    comment: "Name of the source that plays live radio stations.")
         case .librivox:
             LocalizedStringResource("source.librivox", defaultValue: "LibriVox",
                                     comment: "Name of LibriVox, the library of free public-domain audiobooks. A proper noun: do not translate.")
@@ -28,6 +31,9 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
         case .podcasts:
             LocalizedStringResource("source.podcasts.summary", defaultValue: "Every podcast in the directory",
                                     comment: "One line under the Podcasts source.")
+        case .radios:
+            LocalizedStringResource("source.radios.summary", defaultValue: "Stations from every country, live",
+                                    comment: "One line under the Live Radio source.")
         case .librivox:
             LocalizedStringResource("source.librivox.summary", defaultValue: "Free audiobooks, read by volunteers",
                                     comment: "One line under the LibriVox source.")
@@ -43,6 +49,7 @@ enum AudioSource: String, CaseIterable, Identifiable, Sendable {
     var systemImage: String {
         switch self {
         case .podcasts: "dot.radiowaves.left.and.right"
+        case .radios: "radio"
         case .librivox: "books.vertical"
         case .litterature: "book"
         case .files: "folder"

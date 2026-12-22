@@ -230,7 +230,7 @@ final class MotionGuardTests: XCTestCase {
     }
 
     /// The note row's VoiceOver value: its colour, then its sync state.
-    private static let noteRowValue = ".accessibilityValue(NotesRowAccessibility.value(colorName: spokenColorName(of: annotation), isDirty: annotation.isDirty, isLimitParked: isLimitParked))"
+    private static let noteRowValue = ".accessibilityValue(NotesRowAccessibility.value(colorName: spokenColorName(of: annotation), isDirty: annotation.isDirty && notesGoToAServer, isLimitParked: isLimitParked))"
 
     private static var boundaryRequirements: [String: [BoundaryRequirement]] {
         let views = "YourPods/YourPods/Views/"

@@ -806,15 +806,22 @@ struct YourPodsApp: App {
         let sleepTimer = SleepTimerManager()
         sleepTimer.onTimerExpired = { [weak player] in
             _ = player?.pauseIfMeantToPlay(source: "sleep timer")
+            RadioPlayer.shared.pause()
         }
         // A deadline that passed while paused (the app suspended) must not pause a play the listener has just started.
-        sleepTimer.isMeantToPlay = { [weak player] in player?.isMeantToPlay ?? false }
+        sleepTimer.isMeantToPlay = { [weak player] in player?.isMeantToPlay ?? false || RadioPlayer.shared.isMeantToPlay }
         sleepTimer.secondsLeftInChapter = { [weak player, weak audio, weak chapterCoord] in
-            guard let position = player?.currentPosition,
+            guard !RadioPlayer.shared.isActive, let position = player?.currentPosition,
                   let next = chapterCoord?.chapters.map(\.startTime).filter({ $0 > position }).min() else { return nil }
             return (next - position) / max(0.1, Double(audio?.playbackRate ?? 1))
         }
         _sleepTimerManager = State(initialValue: sleepTimer)
+
+        // La radio et l'épisode ne jouent jamais ensemble : le dernier lancé l'emporte.
+        let radio = RadioPlayer.shared
+        radio.pauseEpisode = { [weak player] in _ = player?.pauseIfMeantToPlay(source: "radio") }
+        radio.onClose = { [weak audio] in audio?.reclaimNowPlaying() }
+        audio.radio = radio
 
         // Contextual tips: bound now so the Settings switch works from the first frame; TipKit is configured by the root `.task`.
         TipsCenter.shared.bind(settings: settings)

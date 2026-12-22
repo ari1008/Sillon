@@ -240,7 +240,7 @@ final class SleepTimerManagerTests: XCTestCase {
     func test_appWiring_readsThePlayersMeantToPlay() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let app = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/YourPodsApp.swift"), encoding: .utf8)
-        XCTAssertTrue(app.contains("sleepTimer.isMeantToPlay = { [weak player] in player?.isMeantToPlay ?? false }"),
+        XCTAssertTrue(app.contains("sleepTimer.isMeantToPlay = { [weak player] in player?.isMeantToPlay ?? false || RadioPlayer.shared.isMeantToPlay }"),
                       "the sleep timer must read PlayerManager.isMeantToPlay")
         let player = try String(contentsOf: root.appendingPathComponent("YourPods/YourPods/State/PlayerManager.swift"),
                                 encoding: .utf8)
