@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "Extensions de Sillon",
+  "extensions": [
+    {
+      "id": "audiocite",
+      "name": "Audiocité",
+      "version": 1,
+      "language": "fr",
+      "summary": "Plus de 8 000 livres audio gratuits en français",
+      "domains": [
+        "audiocite.net",
+        "archive.org"
+      ],
+      "script": "audiocite.js",
+      "sha256": "79c1485ee97592f840dad722805be6bdef771d12f3d396b2edf7910ffc634477"
+    },
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "version": 1,
+      "language": "fr",
+      "summary": "Livres audio en français, déposés par leurs lecteurs",
+      "domains": [
+        "archive.org"
+      ],
+      "script": "internet-archive.js",
+      "sha256": "ab88b69500cffaaba3bb9429599c23f03558ec6af1139fdd1ff872395a468103"
+    }
+  ]
+}
