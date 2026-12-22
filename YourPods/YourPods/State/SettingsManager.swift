@@ -1798,6 +1798,17 @@ final class SettingsManager: Sendable {
         }
     }
 
+    /// Proposer un rappel sur les passages gardés. Chaque rappel reste à activer passage par passage.
+    var passageRemindersEnabled: Bool {
+        get {
+            access(keyPath: \.passageRemindersEnabled)
+            return defaults.object(forKey: PassageReminders.enabledKey) as? Bool ?? true
+        }
+        set {
+            withMutation(keyPath: \.passageRemindersEnabled) { defaults.set(newValue, forKey: PassageReminders.enabledKey) }
+        }
+    }
+
     /// Les sous-titres dans le lecteur.
     var captionsEnabled: Bool {
         get {

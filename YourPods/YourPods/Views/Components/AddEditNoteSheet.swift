@@ -104,6 +104,11 @@ struct AddEditNoteSheet: View {
     /// Ce qui se disait à cet instant, pour une note que l'on crée sans avoir choisi de passage.
     @State private var excerpt: NoteExcerpt?
     @State private var lookupRevision = 0
+    @State private var passagePlayer = PassagePlayer()
+    /// La date du rappel, ou rien ; et celle qui était prévue à l'ouverture.
+    @State private var reminder: Date?
+    @State private var originalReminder: Date?
+    @State private var remindersRefused = false
 
     /// `name` is the **stored** colour identifier — it is compared against
     /// `selectedColor` and persisted with the note, so it must never be
@@ -182,7 +187,7 @@ struct AddEditNoteSheet: View {
                         episodeID: episodeGuid.map { TranscriptEpisodeID(feedURL: podcastUrl, guid: $0) },
                         audio: episodeGuid.flatMap { downloadManager.localUrl(for: $0) } ?? URL(string: episodeUrl),
                         language: podcastManager.subscriptions.first { $0.url == podcastUrl }?.language,
-                        moment: timestampSec, duration: durationSec, excerpt: $excerpt)
+                        moment: timestampSec, duration: durationSec, chosen: chosenPassage, excerpt: $excerpt)
                 }
 
                 // Note text
@@ -283,7 +288,7 @@ struct AddEditNoteSheet: View {
                     }
                     if draft.hasClip {
                         LabeledContent {
-                            timeField(.clipStart, trailing: true)
+                            clipBound(.clipStart)
                                 .accessibilityLabel(String(localized: "a11y.note.clip.start", defaultValue: "Clip start",
                                                            comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode begins."))
                         } label: {
@@ -291,12 +296,20 @@ struct AddEditNoteSheet: View {
                                         comment: "Label of the field in the note editor holding where the note's clip of the episode begins."))
                         }
                         LabeledContent {
-                            timeField(.clipEnd, trailing: true)
+                            clipBound(.clipEnd)
                                 .accessibilityLabel(String(localized: "a11y.note.clip.end", defaultValue: "Clip end",
                                                            comment: "VoiceOver label of the field in the note editor holding where the note's clip of the episode ends."))
                         } label: {
                             Text(String(localized: "note.clip.end", defaultValue: "End",
                                         comment: "Label of the field in the note editor holding where the note's clip of the episode ends."))
+                        }
+                        if let audio = passageAudio, typedDraft.clipIsValid {
+                            Button {
+                                commitAllTimeFields()
+                                passagePlayer.toggle("note", audio: audio, from: draft.clipStartSec, to: draft.clipEndSec, over: playerManager)
+                            } label: {
+                                PassageListenLabel(isPlaying: passagePlayer.playing != nil)
+                            }
                         }
                     }
                 } footer: {
@@ -304,6 +317,8 @@ struct AddEditNoteSheet: View {
                         Text(clipFooter)
                     }
                 }
+
+                if settingsManager.passageRemindersEnabled { reminderSection }
             }
             .navigationTitle(existingAnnotation != nil ? "Edit Note" : "Add Note")
             #if os(iOS)
@@ -368,6 +383,12 @@ struct AddEditNoteSheet: View {
                 clipStartText = NoteTimeText.format(draft.clipStartSec)
                 clipEndText = NoteTimeText.format(draft.clipEndSec)
             }
+            .task {
+                guard let id = existingAnnotation?.annotationId, originalReminder == nil else { return }
+                originalReminder = await PassageReminders().dates()[id]
+                if reminder == nil { reminder = originalReminder }
+            }
+            .onDisappear { passagePlayer.stop() }
             .onChange(of: focusedTimeField) { old, new in
                 if let old, old != new { commitTimeField(old) }
             }
@@ -474,16 +495,18 @@ struct AddEditNoteSheet: View {
         if let existing = existingAnnotation {
             // Only what moved is sent, so an edit here cannot undo a change another device made to the time or clip.
             let moved = draft.changes(from: originalDraft)
-            return service.updateAnnotation(
+            guard service.updateAnnotation(
                 id: existing.annotationId,
                 noteText: trimmedText,
                 color: selectedColor,
                 tags: parsedTags,
                 timestampSec: moved.timestampSec,
                 clip: moved.clip
-            )
+            ) else { return false }
+            saveReminder(for: existing)
+            return true
         } else {
-            return service.createAnnotation(
+            guard let created = service.createAnnotation(
                 episodeUrl: episodeUrl,
                 podcastUrl: podcastUrl,
                 episodeGuid: episodeGuid,
@@ -501,8 +524,72 @@ struct AddEditNoteSheet: View {
                 artUrl: artUrl,
                 durationSec: durationSec,
                 transcriptUrl: transcriptUrl
-            ) != nil
+            ) else { return false }
+            saveReminder(for: created)
+            return true
         }
+    }
+
+    // MARK: - Rappel et réécoute
+
+    @ViewBuilder
+    private var reminderSection: some View {
+        Section {
+            Toggle(isOn: Binding(get: { reminder != nil }, set: { wanted in
+                reminder = wanted ? PassageReminders.suggestion() : nil
+                guard wanted else { return }
+                Task {
+                    remindersRefused = await !PassageReminders().isAllowed()
+                    if remindersRefused { reminder = nil }
+                }
+            })) {
+                Label { Text(LocalizedStringResource("note.reminder.title", defaultValue: "Remind Me", comment: "Switch in the note editor that schedules a notification about this passage.")) } icon: { Image(systemName: "bell") }
+            }
+            if let date = reminder {
+                DatePicker(selection: Binding(get: { date }, set: { reminder = $0 }), in: Date.now...) {
+                    Text(LocalizedStringResource("note.reminder.date", defaultValue: "Date", comment: "Label of the date and time picker for a passage reminder."))
+                }
+            }
+        } footer: {
+            if remindersRefused {
+                Text(LocalizedStringResource("note.reminder.refused", defaultValue: "Allow notifications for Sillon in the device’s Settings to be reminded.", comment: "Shown under the reminder switch when the system refused notifications. Sillon is the app's name."))
+            } else if reminder != nil {
+                Text(LocalizedStringResource("note.reminder.footer", defaultValue: "The reminder opens the app at this passage.", comment: "Explains what a passage reminder does once opened."))
+            }
+        }
+    }
+
+    private func saveReminder(for note: Annotation) {
+        // Un rappel déjà prévu reprend aussi le texte et le titre du moment.
+        guard settingsManager.passageRemindersEnabled, reminder != nil || originalReminder != nil else { return }
+        let passage = KeptPassage(anyNote: note), date = reminder
+        Task {
+            do { try await PassageReminders().set(date, for: passage) } catch { Self.logger.error("Rappel non programmé : \(error.localizedDescription)") }
+        }
+    }
+
+    private var passageAudio: URL? { episodeGuid.flatMap { downloadManager.localUrl(for: $0) } ?? URL(string: episodeUrl) }
+
+    /// Le passage réglé à la main : l'extrait écrit est alors le sien, et non celui des secondes d'avant.
+    private var chosenPassage: ClosedRange<TimeInterval>? {
+        guard draft != originalDraft, draft.hasClip, draft.clipIsValid else { return nil }
+        return draft.clipStartSec...draft.clipEndSec
+    }
+
+    /// Un bord du passage : l'heure à taper, et cinq secondes de plus ou de moins d'un geste.
+    private func clipBound(_ field: TimeField) -> some View {
+        HStack {
+            timeField(field, trailing: true)
+            Stepper("") { nudge(field, by: 5) } onDecrement: { nudge(field, by: -5) }
+                .labelsHidden()
+        }
+    }
+
+    private func nudge(_ field: TimeField, by seconds: Double) {
+        commitTimeField(field)
+        let path = keyPath(for: field)
+        draft[keyPath: path] = min(max(0, draft[keyPath: path] + seconds), draftDurationSec.flatMap { $0 > 0 ? $0 : nil } ?? .infinity)
+        text(for: field).wrappedValue = NoteTimeText.format(draft[keyPath: path])
     }
 
     // MARK: - Time and clip fields

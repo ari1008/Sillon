@@ -20980,6 +20980,258 @@
         }
       }
     },
+    "note.passage.listen": {
+      "comment": "Button that plays the saved stretch of an episode.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passage anhören"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Listen to the Passage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escuchar el pasaje"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écouter le passage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascolta il passaggio"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passage beluisteren"
+          }
+        }
+      }
+    },
+    "note.passage.stop": {
+      "comment": "Button that stops playing the saved stretch of an episode.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopp"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Stop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ferma"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "note.reminder.date": {
+      "comment": "Label of the date and time picker for a passage reminder.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Date"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        }
+      }
+    },
+    "note.reminder.footer": {
+      "comment": "Explains what a passage reminder does once opened.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Erinnerung öffnet die App an dieser Stelle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The reminder opens the app at this passage."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El recordatorio abre la app en este pasaje."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rappel ouvre l’app à ce passage."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il promemoria apre l’app in questo punto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De herinnering opent de app bij deze passage."
+          }
+        }
+      }
+    },
+    "note.reminder.refused": {
+      "comment": "Shown under the reminder switch when the system refused notifications. Sillon is the app's name.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube Mitteilungen für Sillon in den Einstellungen des Geräts, um erinnert zu werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Allow notifications for Sillon in the device’s Settings to be reminded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite las notificaciones de Sillon en los Ajustes del dispositivo para recibir recordatorios."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorise les notifications de Sillon dans les Réglages de l’appareil pour recevoir le rappel."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti le notifiche di Sillon nelle Impostazioni del dispositivo per ricevere il promemoria."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sta meldingen voor Sillon toe in de Instellingen van het apparaat om herinnerd te worden."
+          }
+        }
+      }
+    },
+    "note.reminder.title": {
+      "comment": "Switch in the note editor that schedules a notification about this passage.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Remind Me"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordármelo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me le rappeler"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricordamelo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herinner mij"
+          }
+        }
+      }
+    },
     "note.time.label": {
       "comment": "Header of the section in the note editor holding the moment in the episode the note points to, typed as 1:02:03.",
       "extractionState": "extracted_with_value",
@@ -25591,6 +25843,90 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vertaling"
+          }
+        }
+      }
+    },
+    "settings.passageReminders.explanation": {
+      "comment": "One-line explanation under the Passage Reminders switch.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du wählst sie Passage für Passage. Beim Ausschalten werden geplante Erinnerungen gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "You choose them passage by passage. Turning this off deletes the ones already scheduled."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los eliges pasaje por pasaje. Al desactivarlo se borran los ya programados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu les choisis passage par passage. Couper ce réglage efface ceux déjà prévus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Li scegli passaggio per passaggio. Disattivandolo si eliminano quelli già programmati."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kiest ze per passage. Uitschakelen verwijdert de al geplande herinneringen."
+          }
+        }
+      }
+    },
+    "settings.passageReminders.title": {
+      "comment": "Name of the setting that lets saved passages have a reminder.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungen an Passagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Passage Reminders"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordatorios de pasajes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels des passages"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promemoria dei passaggi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herinneringen aan passages"
           }
         }
       }

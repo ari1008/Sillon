@@ -9222,6 +9222,66 @@
     "nl"
    ]
   },
+  "note.passage.listen": {
+   "english": "41bc34051807f3e8",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.passage.stop": {
+   "english": "cae7d57bc067a514",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.reminder.date": {
+   "english": "99c40ab405926cb5",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.reminder.footer": {
+   "english": "5967c2b0031630b1",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.reminder.refused": {
+   "english": "0f6798e6ba0e24ac",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "note.reminder.title": {
+   "english": "8b407015b4514001",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "note.time.label": {
    "english": "33b93476cf597a33",
    "languages": [
@@ -10954,6 +11014,26 @@
   },
   "settings.pane.translation": {
    "english": "6fbd766b1a71cc4d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "settings.passageReminders.explanation": {
+   "english": "a995e47e87f2bf5d",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "settings.passageReminders.title": {
+   "english": "44e88f2d16dee7fb",
    "languages": [
     "de",
     "es",
@@ -20376,8 +20456,28 @@
   }
  },
  "YourPodsWidgets/Localizable.xcstrings": {
+  "No passages yet": {
+   "english": "44c1b7db9dc24482",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
   "Open YourPods to start listening": {
    "english": "6610a1bd4d5d51cf",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "Saved Passages": {
+   "english": "92036a7f345dc3c3",
    "languages": [
     "de",
     "es",
@@ -20398,6 +20498,16 @@
   },
   "Skip forward %lld seconds": {
    "english": "5ad3216c2324ad62",
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "nl"
+   ]
+  },
+  "The passages you kept from your podcasts and books.": {
+   "english": "d100e19a5c7c7289",
    "languages": [
     "de",
     "es",

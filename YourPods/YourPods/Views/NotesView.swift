@@ -25,6 +25,8 @@ struct NotesView: View {
     @State private var editingAnnotation: Annotation? = nil
     @State private var exportURL: URL? = nil
     @State private var isSyncingNextcloud = false
+    @State private var passagePlayer = PassagePlayer()
+    @State private var reminders: [String: Date] = [:]
     @State private var nextcloudSyncMessage: String? = nil
 
     private var annotationService: AnnotationService {
@@ -70,7 +72,7 @@ struct NotesView: View {
                     ForEach(snapshot.groups, id: \.episodeUrl) { group in
                         Section {
                             ForEach(group.annotations, id: \.annotationId) { annotation in
-                                noteRow(annotation, isLimitParked: limitParkedEpisodes.contains(annotation.episodeUrl))
+                                passageRow(annotation, isLimitParked: limitParkedEpisodes.contains(annotation.episodeUrl))
                             }
                             .onDelete { indexSet in
                                 for idx in indexSet {
@@ -187,6 +189,9 @@ struct NotesView: View {
                     }
             }
         }
+        // À l'ouverture, puis chaque fois que l'éditeur se referme.
+        .task(id: editingAnnotation == nil) { reminders = settings.passageRemindersEnabled ? await PassageReminders().dates() : [:] }
+        .onDisappear { passagePlayer.stop() }
         .sheet(item: $editingAnnotation) { annotation in
             AddEditNoteSheet(
                 episodeUrl: annotation.episodeUrl,
@@ -244,12 +249,34 @@ struct NotesView: View {
     /// Nothing to undo: a skipped write still marks the note deleted in this context, so the row
     /// stays hidden and the pending change commits on the next successful save. The service logs the skip.
     private func deleteNote(_ annotation: Annotation) {
+        PassageReminders().remove([annotation.annotationId])
         _ = annotationService.deleteAnnotation(id: annotation.annotationId)
     }
 
     // MARK: - Note Row
 
     @ViewBuilder
+    private func passageRow(_ annotation: Annotation, isLimitParked: Bool) -> some View {
+        HStack(alignment: .top) {
+            noteRow(annotation, isLimitParked: isLimitParked)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            if let clip = NoteEpisodeLink.clip(transcriptStartSec: annotation.transcriptStartSec, transcriptEndSec: annotation.transcriptEndSec),
+               let audio = annotation.episodeGuid.flatMap({ downloadManager.localUrl(for: $0) }) ?? URL(string: annotation.episodeUrl) {
+                Button {
+                    passagePlayer.toggle(annotation.annotationId, audio: audio, from: Double(clip.startSec), to: Double(clip.endSec), over: playerManager)
+                } label: {
+                    PassageListenLabel(isPlaying: passagePlayer.playing == annotation.annotationId)
+                        .labelStyle(.iconOnly)
+                        .font(.title2)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .macTooltip(String(localized: "note.passage.listen", defaultValue: "Listen to the Passage", comment: "Button that plays the saved stretch of an episode."))
+            }
+        }
+    }
+
     private func noteRow(_ annotation: Annotation, isLimitParked: Bool) -> some View {
         Button {
             editingAnnotation = annotation
@@ -269,6 +296,21 @@ struct NotesView: View {
                         .lineLimit(3)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
+
+                    if let quote = annotation.transcriptText, !quote.isEmpty {
+                        Text(verbatim: quote)
+                            .font(.caption)
+                            .italic()
+                            .foregroundStyle(.secondary)
+                            .lineLimit(3)
+                            .multilineTextAlignment(.leading)
+                    }
+
+                    if let date = reminders[annotation.annotationId] {
+                        Label { Text(date, format: .dateTime.day().month().hour().minute()) } icon: { Image(systemName: "bell") }
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
 
                     HStack(spacing: 8) {
                         Text(formatTime(annotation.timestampSec))

@@ -1666,9 +1666,14 @@ struct YourPodsApp: App {
                 ZStack {
                     ContentView()
                         .id(viewTreeId)
+                        .modifier(PassageOpener())
                         // Deep link handler for Live Activity + yourpods:// URLs
                         .onOpenURL { url in
                             // "Open in YourPods" and Mac Dock drops hand over a file.
+                            if let passage = KeptPassage.id(in: url) {   // le widget des passages
+                                PassageInbox.shared.opened = passage
+                                return
+                            }
                             if url.isFileURL {
                                 if LocalBookStore.audioExtensions.contains(url.pathExtension.lowercased()) {
                                     Task {
@@ -1819,6 +1824,8 @@ struct YourPodsApp: App {
                     // migrateAnnotationIdCasingIfNeeded().
                     migrateAnnotationIdCasingIfNeeded()
                     healAnnotationSyncCasingIfNeeded()
+                    podcastManager.annotationService.onChange = { [weak podcastManager] in podcastManager?.annotationService.publishPassages() }
+                    podcastManager.annotationService.publishPassages()
                     // One-time: clear played flags the pre-26.9 hide primitive
                     // forged. At launch rather than lazily from the podcast screen,
                     // because the app icon badge and Home's counts read played
