@@ -296,6 +296,8 @@ private struct RadioLogo: View {
 /// Où en est la radio : le titre annoncé, « En direct », ou ce qui l'empêche.
 private struct RadioStatus: View {
     let player: RadioPlayer
+    /// Faux là où la barre de temps le montre déjà.
+    var showsDelay = true
 
     var body: some View {
         switch player.state {
@@ -303,9 +305,95 @@ private struct RadioStatus: View {
         case .failed: Text(LocalizedStringResource("radio.failed", defaultValue: "This station isn’t answering.", comment: "Shown when a live radio station could not be played."))
         case .idle, .paused: Text(LocalizedStringResource("radio.paused", defaultValue: "Paused", comment: "Shown when a live radio station is paused."))
         case .playing:
-            if let title = player.title { Text(verbatim: title).lineLimit(1) }
+            if let shift = player.shift, !shift.isLive, showsDelay || player.title == nil { RadioDelay(behind: shift.behind) }
+            else if let title = player.title { Text(verbatim: title).lineLimit(1) }
             else { Text(LocalizedStringResource("radio.live", defaultValue: "Live", comment: "Shown while a live radio station plays.")) }
         }
+    }
+}
+
+/// « En direct » n'est plus vrai : de combien on est en retard.
+private struct RadioDelay: View {
+    let behind: Int
+
+    static func text(_ seconds: Int) -> String {
+        "−" + Duration.seconds(seconds).formatted(.time(pattern: seconds < 3600 ? .minuteSecond : .hourMinuteSecond))
+    }
+
+    var body: some View {
+        Text(LocalizedStringResource("radio.behind", defaultValue: "\(Self.text(behind)) behind live", comment: "How far a radio station is played behind the live broadcast. The placeholder is a time such as −5:30."))
+            .monospacedDigit()
+    }
+}
+
+/// Reculer, avancer, et revenir au direct.
+private struct RadioTimeline: View {
+    let player: RadioPlayer
+    @State private var dragged: Double?
+
+    private static func title(behind: Double) -> String {
+        Int(behind) < RadioShift.live ? String(localized: "radio.live", defaultValue: "Live", comment: "Shown while a live radio station plays.") : RadioDelay.text(Int(behind))
+    }
+
+    var body: some View {
+        if let shift = player.shift, shift.reach > 0 {
+            let reach = Double(shift.reach)
+            let behind = dragged ?? Double(shift.behind)
+            VStack(spacing: 0) {
+                Slider(value: Binding { reach - min(behind, reach) } set: { dragged = reach - $0 }, in: 0...reach)
+                // La fin du geste n'est pas toujours annoncée, et VoiceOver n'en a pas : on part dès que le curseur s'arrête.
+                .task(id: dragged) {
+                    guard let target = dragged, (try? await Task.sleep(for: .milliseconds(300))) != nil else { return }
+                    player.seek(behind: target)
+                    dragged = nil
+                }
+                .accessibilityLabel(String(localized: "radio.timeline", defaultValue: "Position in the Broadcast", comment: "Slider that moves back and forward in a live radio broadcast."))
+                .accessibilityValue(Self.title(behind: behind))
+                HStack {
+                    Text(verbatim: RadioDelay.text(Int(Int(behind) < RadioShift.live ? reach : behind))).font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    Spacer()
+                    Button { player.goLive() } label: {
+                        HStack(spacing: 5) {
+                            Circle().fill(shift.isLive ? Color.red : .secondary).frame(width: 7, height: 7)
+                            if shift.isLive { Text(LocalizedStringResource("radio.live", defaultValue: "Live", comment: "Shown while a live radio station plays.")) }
+                            else { Text(LocalizedStringResource("radio.golive", defaultValue: "Back to Live", comment: "Button that returns to the live broadcast of a radio station.")) }
+                        }
+                        .font(.caption.bold())
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(shift.isLive)
+                }
+            }
+            .frame(maxWidth: 460)
+        }
+    }
+}
+
+private struct RadioSkipButton: View {
+    let player: RadioPlayer
+    let isForward: Bool
+    let size: CGFloat
+
+    private static func title(isForward: Bool) -> String {
+        isForward ? String(localized: "radio.forward", defaultValue: "Forward 30 Seconds", comment: "Button that moves forward in a radio broadcast.")
+            : String(localized: "radio.back", defaultValue: "Back 15 Seconds", comment: "Button that moves back in a radio broadcast.")
+    }
+
+    var body: some View {
+        let isOff = player.shift == nil || isForward && player.shift?.isLive == true
+        Button { player.skip(isForward ? 30 : -15) } label: {
+            Image(systemName: isForward ? "goforward.30" : "gobackward.15")
+                .font(.system(size: size))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(isOff)
+        .opacity(isOff ? 0.35 : 1)
+        .accessibilityLabel(Self.title(isForward: isForward))
+        .macTooltip(Self.title(isForward: isForward))
     }
 }
 
@@ -352,6 +440,7 @@ struct RadioBar: View {
                 if sleepTimer.isActive {
                     Text(verbatim: sleepTimer.formattedRemaining).font(.caption.monospacedDigit()).foregroundStyle(.indigo)
                 }
+                if player.shift != nil { RadioSkipButton(player: player, isForward: false, size: 20) }
                 RadioPlayButton(player: player, size: 22)
                 Button { player.close() } label: {
                     Image(systemName: "xmark").font(.footnote.bold()).foregroundStyle(.secondary).frame(width: 40, height: 44).contentShape(Rectangle())
@@ -386,15 +475,20 @@ private struct RadioPlayerSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 18) {
+            VStack(spacing: 10) {
                 if let station = player.station {
-                    RadioLogo(urls: station.logos, size: 132)
+                    RadioLogo(urls: station.logos, size: 96)
                     VStack(spacing: 6) {
                         Text(verbatim: station.name).font(.title2.bold())
-                        RadioStatus(player: player).font(.body).foregroundStyle(.secondary)
+                        RadioStatus(player: player, showsDelay: false).font(.body).foregroundStyle(.secondary)
                     }
                     .multilineTextAlignment(.center)
-                    RadioPlayButton(player: player, size: 44)
+                    RadioTimeline(player: player)
+                    HStack(spacing: 24) {
+                        RadioSkipButton(player: player, isForward: false, size: 28)
+                        RadioPlayButton(player: player, size: 36)
+                        RadioSkipButton(player: player, isForward: true, size: 28)
+                    }
                     HStack(spacing: 28) {
                         Button { showsTimer = true } label: {
                             HStack(spacing: 6) {

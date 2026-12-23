@@ -100,7 +100,12 @@ final class RadioTests: XCTestCase {
         var onEvent: ((RadioStreamEvent) -> Void)?
         var started: [URL] = []
         var isOn = false
+        var canWait = false, resumed = 0, sought: [Double] = []
         func start(_ url: URL) { started.append(url); isOn = true }
+        func pause() -> Bool { canWait }
+        func resume() { resumed += 1 }
+        func seek(behind: Double) { sought.append(behind) }
+        func rest() { isOn = false }
         func stop() { isOn = false }
     }
 
@@ -203,6 +208,181 @@ final class RadioTests: XCTestCase {
         XCTAssertEqual(RadioPlayer.readable("StromaÃ© - SantÃ©", station: "X"), "Stromaé - Santé")
         XCTAssertEqual(RadioPlayer.readable("Stromaé - Santé", station: "X"), "Stromaé - Santé")
         for junk in ["", " - ", "RTL", "rtl", "https://rtl.fr", "{\"a\":1}", "12"] { XCTAssertNil(RadioPlayer.readable(junk, station: "RTL"), junk) }
+    }
+
+    // MARK: - Revenir en arrière
+
+    private func playing(_ stream: FakeStream, behind: Int = 0, reach: Int = 300) async -> RadioPlayer {
+        let radio = Self.player(stream)
+        stream.canWait = true
+        radio.play(Self.station("RTL"))
+        await until("started") { stream.isOn }
+        stream.onEvent?(.playing)
+        stream.onEvent?(.shift(RadioShift(behind: behind, reach: reach)))
+        return radio
+    }
+
+    func test_aKeptStation_waitsWhilePaused_andResumesWhereItWas() async {
+        let stream = FakeStream(), radio = await playing(stream)
+        radio.pause()
+        XCTAssertTrue(stream.isOn, "still kept while paused")
+        stream.onEvent?(.shift(RadioShift(behind: 120, reach: 420)))
+        XCTAssertEqual(radio.shift?.behind, 120, "the delay grows on screen during the pause")
+        radio.resume()
+        await until("resumed") { stream.resumed == 1 }
+        XCTAssertEqual(stream.started.count, 1, "no new connection")
+        stream.onEvent?(.playing)
+        XCTAssertEqual(radio.shift, RadioShift(behind: 120, reach: 420))
+    }
+
+    func test_aKeptStationLostWhilePaused_joinsTheAirOnResume() async {
+        let stream = FakeStream(), radio = await playing(stream)
+        radio.pause()
+        stream.onEvent?(.ended)
+        XCTAssertEqual(radio.state, .paused)
+        XCTAssertNil(radio.shift)
+        radio.resume()
+        await until("restarted") { stream.started.count == 2 }
+    }
+
+    func test_skipping_staysBetweenTheOldestMomentAndTheAir() async {
+        let stream = FakeStream(), radio = await playing(stream, reach: 40)
+        radio.skip(-15)
+        radio.skip(-60)
+        radio.skip(30)
+        radio.skip(30)
+        XCTAssertEqual(stream.sought, [15, 40, 10, 0])
+        radio.seek(behind: 25)
+        radio.goLive()
+        XCTAssertEqual(radio.shift?.isLive, true)
+    }
+
+    func test_goingLive_whilePaused_playsAgain() async {
+        let stream = FakeStream(), radio = await playing(stream, behind: 100)
+        radio.pause()
+        radio.goLive()
+        await until("resumed") { stream.resumed == 1 }
+        XCTAssertEqual(stream.sought, [0])
+        XCTAssertTrue(radio.isMeantToPlay)
+    }
+
+    func test_anotherStation_forgetsThePlaceInTheFirstOne() async {
+        let stream = FakeStream(), radio = await playing(stream, behind: 100)
+        radio.play(Self.station("Nova", stream: "https://n.fr/live"))
+        XCTAssertNil(radio.shift)
+    }
+
+    func test_theLockScreen_movesInTheBroadcast() async {
+        let stream = FakeStream(), radio = await playing(stream, behind: 100), audio = AudioManager()
+        audio.radio = radio
+        audio.handleRemoteSkipBackward(15)
+        audio.handleRemoteSkipForward(30)
+        audio.handleRemoteChangePlaybackPosition(250)
+        XCTAssertEqual(stream.sought, [115, 85, 50])
+    }
+
+    func test_stationsThatOfferFourHours_useThatStream() {
+        func long(_ text: String) -> String? { RadioStation.longer(URL(string: text)!)?.pathComponents[2] }
+        XCTAssertEqual(long("http://icecast.rtl.fr/rtl-1-44-128?listen=web"), "grouprtl")
+        XCTAssertEqual(long("http://icecast.rtl2.fr/rtl2-1-44-128"), "grouprtl2")
+        XCTAssertEqual(long("https://live.m6radio.quortex.io/webX/grouprtl/national/short/audio-64000/index.m3u8"), "grouprtl")
+        XCTAssertEqual(long("https://live.m6radio.quortex.io/webX/groupfun/national/long/index.m3u8"), "groupfun")
+        XCTAssertNil(long("https://live.m6radio.quortex.io/webX/webradio/rtl/201/audio-64000/index.m3u8"))
+        XCTAssertNil(long("https://audio.bfmtv.com/rmcradio_128.mp3"))
+    }
+
+    // MARK: - L'enregistreur
+
+    /// Une trame MP3 de 128 kbit/s à 44,1 kHz : 417 octets, 26 ms.
+    nonisolated private static let frame: [UInt8] = [0xFF, 0xFB, 0x90, 0x00] + [UInt8](repeating: 0x55, count: 413)
+
+    func test_frames_areFoundAcrossCutsAndNoise() {
+        var mp3 = RadioFrames(kind: .mp3)
+        let stream: [UInt8] = [0x12, 0xFF, 0xFB, 0x34] + (0..<10).flatMap { _ in Self.frame }
+        let found = stride(from: 0, to: stream.count, by: 100).flatMap { mp3.add(Array(stream[$0..<min($0 + 100, stream.count)])) }
+        XCTAssertEqual(found.count, 10)
+        XCTAssertTrue(found.allSatisfy { Array($0.data) == Self.frame })
+        XCTAssertEqual(found[0].seconds, 1152 / 44100, accuracy: 0.0001)
+        var aac = RadioFrames(kind: .aac)
+        let adts: [UInt8] = [0xFF, 0xF1, 0x50, 0x80, 0x02, 0x1F, 0xFC] + [UInt8](repeating: 1, count: 9)
+        let whole = aac.add(adts + adts + adts)
+        XCTAssertEqual(whole.map(\.data.count), [16, 16, 16])
+        XCTAssertEqual(whole[0].seconds, 1024 / 44100, accuracy: 0.0001)
+    }
+
+    func test_titles_areTakenOutOfTheSound() {
+        let text = Array("StreamTitle='L'After - RMC';StreamUrl='';".utf8), size = (text.count + 15) / 16
+        let block: [UInt8] = [UInt8(size)] + text + [UInt8](repeating: 0, count: size * 16 - text.count)
+        let stream = [UInt8](repeating: 1, count: 10) + block + [UInt8](repeating: 2, count: 10) + [UInt8(0)] + [UInt8](repeating: 3, count: 4)
+        var icy = RadioTitles(interval: 10), sound: [UInt8] = [], titles: [String] = []
+        for byte in stream {
+            let part = icy.add([byte])
+            sound += part.audio
+            titles += part.titles
+        }
+        XCTAssertEqual(sound, [UInt8](repeating: 1, count: 10) + [UInt8](repeating: 2, count: 10) + [UInt8](repeating: 3, count: 4))
+        XCTAssertEqual(titles, ["L'After - RMC"])
+    }
+
+    func test_playlists_areReadOrRefused() throws {
+        let base = URL(string: "https://a.fr/x/live.m3u8?t=1")!
+        let list = try XCTUnwrap(RadioPlaylist("#EXTM3U\r\n#EXT-X-TARGETDURATION:5\r\n#EXT-X-MEDIA-SEQUENCE:7\r\n#EXTINF:3.84,\r\na.ts?z=1\r\n#EXT-X-DISCONTINUITY\r\n#EXTINF:4,x\r\n/b.ts\r\n", at: base))
+        XCTAssertEqual(list.pieces, [.init(number: 7, url: URL(string: "https://a.fr/x/a.ts?z=1")!, seconds: 3.84, breaks: false),
+                                     .init(number: 8, url: URL(string: "https://a.fr/b.ts")!, seconds: 4, breaks: true)])
+        XCTAssertTrue(list.isKeepable)
+        let master = RadioPlaylist("#EXTM3U\n#EXT-X-STREAM-INF:AVERAGE-BANDWIDTH=1,BANDWIDTH=64000\nlow.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=192000\nhigh.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=900000\nhuge.m3u8", at: base)
+        XCTAssertEqual(master?.variant?.lastPathComponent, "high.m3u8")
+        XCTAssertEqual(RadioPlaylist("#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI=\"k\"\n#EXTINF:4,\na.ts", at: base)?.isKeepable, false)
+        XCTAssertNil(RadioPlaylist("<html>", at: base))
+    }
+
+    private final class FakeRadio: URLProtocol, @unchecked Sendable {
+        override class func canInit(with request: URLRequest) -> Bool { true }
+        override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+        override func startLoading() {
+            let type = request.url!.path() == "/ogg" ? "application/ogg" : "audio/mpeg"
+            client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: ["Content-Type": type])!, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, didLoad: Data([[UInt8]](repeating: RadioTests.frame, count: 400).joined()))
+        }
+        override func stopLoading() {}
+    }
+
+    private static func recorder(_ path: String) -> RadioRecorder {
+        let settings = URLSessionConfiguration.ephemeral
+        settings.protocolClasses = [FakeRadio.self]
+        return RadioRecorder(source: URL(string: "https://a.fr/\(path)")!, session: URLSession(configuration: settings))
+    }
+
+    func test_theBroadcast_isKept_thenServedToThisDeviceOnly_thenErased() async throws {
+        let recorder = Self.recorder("mp3")
+        let isKept = await recorder.begin()
+        XCTAssertTrue(isKept)
+        let server = try RadioServer(recorder: recorder), opened = await server.open()
+        let address = try XCTUnwrap(opened)
+        XCTAssertEqual(address.host(), "127.0.0.1")
+        let list = String(decoding: try await URLSession.shared.data(from: address).0, as: UTF8.self)
+        XCTAssertTrue(list.contains("#EXT-X-MEDIA-SEQUENCE:0"))
+        XCTAssertTrue(list.contains("#EXT-X-PROGRAM-DATE-TIME:"))
+        let pieces = try XCTUnwrap(RadioPlaylist(list, at: address)).pieces
+        XCTAssertGreaterThan(pieces.count, 3)
+        let (sound, _) = try await URLSession.shared.data(from: pieces[1].url)
+        XCTAssertEqual(sound.prefix(73), RadioRecorder.stamp(pieces[0].seconds))
+        XCTAssertEqual((sound.count - 73) % 417, 0, "whole frames only")
+        let stranger = URL(string: "/guess/live.m3u8", relativeTo: address)!
+        let (_, refused) = try await URLSession.shared.data(from: stranger)
+        XCTAssertEqual((refused as? HTTPURLResponse)?.statusCode, 404)
+        let kept = await recorder.segments
+        let offset = await recorder.offset(of: kept[2].date.addingTimeInterval(0.5))
+        XCTAssertEqual(try XCTUnwrap(offset), kept[0].seconds + kept[1].seconds + 0.5, accuracy: 0.001)
+        await recorder.end()
+        let after = await recorder.file("0.mp3")
+        XCTAssertNil(after)
+        server.close()
+    }
+
+    func test_aSoundThatCannotBeKept_isLeftToTheSystem() async {
+        let isKept = await Self.recorder("ogg").begin()
+        XCTAssertFalse(isKept)
     }
 
     // MARK: - L'épisode et la radio
