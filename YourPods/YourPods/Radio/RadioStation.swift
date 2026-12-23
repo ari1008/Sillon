@@ -44,6 +44,18 @@ extension RadioStation {
         return URL(string: "https://upload.wikimedia.org/wikipedia/\(parts[1])/thumb/\(parts[2])/\(parts[3])/\(parts[4])/250px-\(parts[4]).png")
     }
 
+    /// RTL, RTL2 et Fun Radio publient aussi un flux qui remonte quatre heures en arrière.
+    static func longer(_ stream: URL) -> URL? {
+        let host = stream.host()?.lowercased() ?? "", path = stream.path().lowercased()
+        var name: String?
+        if ["icecast.rtl.fr", "icecast.rtl2.fr", "icecast.funradio.fr"].contains(host) {
+            name = ["/rtl-": "grouprtl", "/rtl2-": "grouprtl2", "/fun-": "groupfun"].first { path.hasPrefix($0.key + "1-44-") }?.value
+        } else if host == "live.m6radio.quortex.io" {
+            name = ["grouprtl", "grouprtl2", "groupfun"].first { path.contains("/\($0)/national/") }
+        }
+        return name.flatMap { URL(string: "https://live.m6radio.quortex.io/webpHJPXnXrN7B6J7Q8mcqmxP/\($0)/national/long/audio-64000/index.m3u8") }
+    }
+
     /// L'annuaire a souvent plusieurs fiches pour une même radio : une seule reste, à la place de la plus écoutée, avec un logo et une
     /// adresse chiffrée si l'une des fiches en a.
     static func merged(_ stations: [RadioStation]) -> [RadioStation] {

@@ -23976,6 +23976,90 @@
         }
       }
     },
+    "radio.back": {
+      "comment": "Button that moves back in a radio broadcast.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 Sekunden zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back 15 Seconds"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retroceder 15 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reculer de 15 secondes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro di 15 secondi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 seconden terug"
+          }
+        }
+      }
+    },
+    "radio.behind": {
+      "comment": "How far a radio station is played behind the live broadcast. The placeholder is a time such as −5:30.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hinter live"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%@ behind live"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ respecto al directo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sur le direct"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rispetto alla diretta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ achter live"
+          }
+        }
+      }
+    },
     "radio.close": {
       "comment": "Button that stops a live radio station and gives the player back to the episode.",
       "extractionState": "extracted_with_value",
@@ -24266,6 +24350,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Favorieten"
+          }
+        }
+      }
+    },
+    "radio.forward": {
+      "comment": "Button that moves forward in a radio broadcast.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 Sekunden vor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Forward 30 Seconds"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanzar 30 segundos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancer de 30 secondes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti di 30 secondi"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 seconden vooruit"
           }
         }
       }
@@ -24942,6 +25068,48 @@
         }
       }
     },
+    "radio.golive": {
+      "comment": "Button that returns to the live broadcast of a radio station.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück zu live"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Back to Live"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver al directo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revenir au direct"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna alla diretta"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug naar live"
+          }
+        }
+      }
+    },
     "radio.home.title": {
       "comment": "Heading on the Home screen above the live radio stations the listener kept.",
       "extractionState": "extracted_with_value",
@@ -25148,6 +25316,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Naam van een zender"
+          }
+        }
+      }
+    },
+    "radio.timeline": {
+      "comment": "Slider that moves back and forward in a live radio broadcast.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position in der Sendung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Position in the Broadcast"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posición en la emisión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position dans l’émission"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione nella trasmissione"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Positie in de uitzending"
           }
         }
       }

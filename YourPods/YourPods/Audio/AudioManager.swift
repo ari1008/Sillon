@@ -1133,7 +1133,13 @@ final class AudioManager {
     /// Only the remote entry points call it, never `seek(to:)` itself, so the owner's own calls into
     /// the engine cannot loop back here.
     private func remoteSeek(_ request: RemoteSeek) {
-        guard !radioHoldsPlayer else { return }
+        if let radio, radio.isActive {
+            switch request {
+            case .to(let seconds): radio.seek(behind: Double(radio.shift?.reach ?? 0) - seconds)
+            case .relative(let delta): radio.skip(delta)
+            }
+            return
+        }
         if let onRemoteSeek {
             onRemoteSeek(request)
             return
@@ -3806,7 +3812,7 @@ private let isRunningTests = NSClassFromString("XCTestCase") != nil
     
     /// Execute a configurable remote command action (AirPods, lock screen).
     func executeRemoteAction(_ action: RemoteCommandAction) {
-        guard !radioHoldsPlayer else { return }
+        guard !radioHoldsPlayer || action == .skipBack || action == .skipForward else { return }
         switch action {
         case .skipBack:
             // The loaded show's distance, else the global: AirPods double-tap and the lock screen's previous.
